@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PlaceDetailView } from '@/components/PlaceDetailView';
+import { getPlaceSnapshotBySlug } from '@/domain/store';
+import { OPERATIONAL_BLOCKER_LABELS, QUEUE_STATUS_META } from '@/domain/types';
+
+const slug = Astro.params.slug || '';
+const nowMs = Date.now();
+const placeSnapshot = await getPlaceSnapshotBySlug(slug, nowMs);
+
+if (!placeSnapshot) {
+  return Astro.redirect('/');
+}
+
+Astro.response.headers.set(
+  'Cache-Control',
+  'public, s-maxage=30, stale-while-revalidate=120'
+);
+
+const statusMeta = QUEUE_STATUS_META[placeSnapshot.resolvedStatus];
+const title = `${placeSnapshot.place.name} — ${statusMeta.label} | CrowdQ PH`;
+const blockerSummary = placeSnapshot.activeBlockers
+  .map((b) => OPERATIONAL_BLOCKER_LABELS[b])
+  .join(', ');
+const descriptionParts = [
+  `${placeSnapshot.place.municipality}, Bataan.`,
+  placeSnapshot.activeReportCount > 0
+    ? `${statusMeta.label} (${placeSnapshot.activeReportCount} recent report${placeSnapshot.activeReportCount === 1 ? '' : 's'}).`
+    : 'No recent reports in the last 90 minutes.',
+];
+if (blockerSummary) {
+  descriptionParts.push(`Advisories: ${blockerSummary}.`);
+}
+if (placeSnapshot.latestNote) {
+  descriptionParts.push(`Latest note: "${placeSnapshot.latestNote}"`);
+}
+const description = descriptionParts.join(' ');
+---
+
+<BaseLayout title={title} description={description}>
+  <PlaceDetailView
+    client:load
+    initialPlaceSnapshot={placeSnapshot}
+    generatedAtMs={nowMs}
+  />
+</BaseLayout>

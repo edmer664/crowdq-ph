@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CrowdQBoard } from '@/components/CrowdQBoard';
+import { getBoardSnapshot } from '@/domain/store';
+
+Astro.response.headers.set(
+  'Cache-Control',
+  'public, s-maxage=30, stale-while-revalidate=120'
+);
+
+const snapshot = await getBoardSnapshot();
+const title = 'CrowdQ PH — Bataan Live Queue & Service Board';
+const description =
+  'Check real-time crowdsourced queue lengths and service advisories for Bataan hospitals, animal bite clinics, government agencies, municipal halls, and barangay halls.';
+---
+
+<BaseLayout title={title} description={description}>
+  <CrowdQBoard client:load initialSnapshot={snapshot} />
+</BaseLayout>
