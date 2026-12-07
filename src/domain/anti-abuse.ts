@@ -7,6 +7,7 @@ export const DAILY_PLACE_CREATION_LIMIT = 2;
 export const DAILY_SUBNET_PLACE_CREATION_LIMIT = 5;
 export const MIN_REPORT_WEIGHT = 0.25;
 export const MAX_REPORT_WEIGHT = 1.0;
+export const MAX_AGENT_REPORT_WEIGHT = 0.75;
 
 function parseValidIpv4(ip: string): string[] | null {
   const octets = ip.split(".");

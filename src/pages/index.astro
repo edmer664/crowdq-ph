@@ -11,9 +11,29 @@ Astro.response.headers.set(
 const snapshot = await getBoardSnapshot();
 const title = 'CrowdQ PH — Bataan Live Queue & Service Board';
 const description =
-  'Check real-time crowdsourced queue lengths and service advisories for Bataan hospitals, animal bite clinics, government agencies, municipal halls, and barangay halls.';
+  'Check real-time crowdsourced queue lengths and service advisories for Bataan hospitals, animal bite clinics, NBI, police clearance, SSS, LTO, barangay halls, and pop-up releases.';
+
+const origin = Astro.url.origin;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'CrowdQ PH',
+  applicationCategory: 'CivicUtilityApplication',
+  operatingSystem: 'Web',
+  url: origin,
+  description,
+  areaServed: {
+    '@type': 'AdministrativeArea',
+    name: 'Bataan, Philippines',
+  },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${origin}/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <CrowdQBoard client:load initialSnapshot={snapshot} />
 </BaseLayout>

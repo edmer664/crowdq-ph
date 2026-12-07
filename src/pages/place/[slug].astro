@@ -35,9 +35,41 @@ if (placeSnapshot.latestNote) {
   descriptionParts.push(`Latest note: "${placeSnapshot.latestNote}"`);
 }
 const description = descriptionParts.join(' ');
+
+const schemaType =
+  placeSnapshot.place.category === 'health'
+    ? 'MedicalClinic'
+    : placeSnapshot.place.category === 'popup'
+      ? 'Event'
+      : 'GovernmentOffice';
+
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': schemaType,
+  name: placeSnapshot.place.name,
+  url: Astro.url.href,
+  description,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: placeSnapshot.place.address,
+    addressLocality: placeSnapshot.place.municipality,
+    addressRegion: 'Bataan',
+    addressCountry: 'PH',
+  },
+  ...(typeof placeSnapshot.place.lat === 'number' &&
+  typeof placeSnapshot.place.lng === 'number'
+    ? {
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: placeSnapshot.place.lat,
+          longitude: placeSnapshot.place.lng,
+        },
+      }
+    : {}),
+};
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <PlaceDetailView
     client:load
     initialPlaceSnapshot={placeSnapshot}

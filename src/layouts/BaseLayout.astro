@@ -5,9 +5,10 @@ interface Props {
   title: string;
   description: string;
   ogUrl?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, description, ogUrl } = Astro.props;
+const { title, description, ogUrl, jsonLd } = Astro.props;
 const canonicalUrl = ogUrl || Astro.url.href;
 ---
 
@@ -21,6 +22,7 @@ const canonicalUrl = ogUrl || Astro.url.href;
     <meta name="theme-color" content="#0F766E" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="text/plain" title="CrowdQ PH AI Index" href="/llms.txt" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="CrowdQ PH" />
     <meta property="og:title" content={title} />
@@ -32,9 +34,14 @@ const canonicalUrl = ogUrl || Astro.url.href;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    {
+      jsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      )
+    }
   </head>
   <body>
     <slot />

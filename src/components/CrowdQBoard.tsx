@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { Plus, RefreshCw, Search } from "lucide-react";
+import { LocateFixed, MapPin, Plus, RefreshCw, Search } from "lucide-react";
+import {
+  buildDirectionsUrl,
+  formatDistanceKm,
+  haversineKm,
+} from "@/domain/geo";
 import {
   BATAAN_MUNICIPALITIES,
   OPERATIONAL_BLOCKER_LABELS,
@@ -13,12 +18,14 @@ import {
   type PublicPlace,
 } from "@/domain/types";
 import { AddPlaceModal } from "./AddPlaceModal";
-import { ReportModal } from "./ReportModal";
+import { InlineReportShelf } from "./InlineReportShelf";
 import { formatRelativeTime } from "./client-utils";
 
 interface CrowdQBoardProps {
   initialSnapshot: BoardSnapshot;
 }
+
+const TOWN_STORAGE_KEY = "crowdq_ph_my_town_v1";
 
 export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
   const [snapshot, setSnapshot] = useState<BoardSnapshot>(initialSnapshot);
@@ -29,16 +36,32 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
   const [municipality, setMunicipality] = useState<"all" | BataanMunicipality>(
     "all",
   );
-  const [category, setCategory] = useState<"all" | PlaceCategory>("all");
-  const [reportTargetId, setReportTargetId] = useState<string | null>(null);
-  const [extraReportPlaces, setExtraReportPlaces] = useState<PublicPlace[]>([]);
-  const [showReportModal, setShowReportModal] = useState(false);
+  const [category, setCategory] = useState<"all" | "live" | PlaceCategory>(
+    "all",
+  );
+  const [userCoords, setUserCoords] = useState<{
+    lat: number;
+    lng: number;
+  } | null>(null);
+  const [locating, setLocating] = useState(false);
+  const [expandedPlaceId, setExpandedPlaceId] = useState<string | null>(null);
   const [showAddPlaceModal, setShowAddPlaceModal] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
     setClockNowMs(Date.now());
+    try {
+      const savedTown = window.localStorage.getItem(TOWN_STORAGE_KEY);
+      if (
+        savedTown &&
+        (BATAAN_MUNICIPALITIES as readonly string[]).includes(savedTown)
+      ) {
+        setMunicipality(savedTown as BataanMunicipality);
+      }
+    } catch {
+      // ignore storage access issues
+    }
     const intervalId = window.setInterval(() => {
       setClockNowMs(Date.now());
     }, 30_000);
@@ -47,62 +70,56 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
 
   const nowMs = Math.max(clockNowMs, snapshot.generatedAtMs);
 
-  const allPlaces = useMemo(() => {
-    const byId = new Map<string, PublicPlace>();
-    for (const item of snapshot.places) {
-      byId.set(item.place.id, item.place);
-    }
-    for (const extra of extraReportPlaces) {
-      if (!byId.has(extra.id)) {
-        byId.set(extra.id, extra);
-      }
-    }
-    return [...byId.values()];
-  }, [snapshot.places, extraReportPlaces]);
-
-  const filtered = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-    return snapshot.places.filter((item) => {
-      if (municipality !== "all" && item.place.municipality !== municipality) {
-        return false;
-      }
-      if (category !== "all" && item.place.category !== category) {
-        return false;
-      }
-      if (!normalizedQuery) {
-        return true;
-      }
-      const haystack = [
-        item.place.name,
-        item.place.municipality,
-        item.place.address,
-        PLACE_CATEGORY_LABELS[item.place.category],
-        item.latestNote ?? "",
-      ]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(normalizedQuery);
-    });
-  }, [snapshot.places, query, municipality, category]);
-
-  const livePlaces = useMemo(
-    () => filtered.filter((item) => item.activeReportCount > 0),
-    [filtered],
-  );
-
-  const quietPlaces = useMemo(
-    () => filtered.filter((item) => item.activeReportCount === 0),
-    [filtered],
-  );
-
-  const hasActiveFilters =
-    query.trim().length > 0 || municipality !== "all" || category !== "all";
-
   function showToastMessage(message: string) {
     setToast(message);
     window.setTimeout(() => {
       setToast((current) => (current === message ? null : current));
     }, 3600);
+  }
+
+  function handleTownChange(nextTown: "all" | BataanMunicipality) {
+    setMunicipality(nextTown);
+    try {
+      if (nextTown === "all") {
+        window.localStorage.removeItem(TOWN_STORAGE_KEY);
+      } else {
+        window.localStorage.setItem(TOWN_STORAGE_KEY, nextTown);
+      }
+    } catch {
+      return;
+    }
+  }
+
+  function handleToggleNearMe() {
+    if (userCoords) {
+      setUserCoords(null);
+      return;
+    }
+    if (typeof navigator === "undefined" || !navigator.geolocation) {
+      showToastMessage(
+        "Location is unavailable on this browser. Pick your town instead.",
+      );
+      return;
+    }
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setUserCoords({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        });
+        setMunicipality("all");
+        setLocating(false);
+        showToastMessage("Sorted by nearest places to you.");
+      },
+      () => {
+        setLocating(false);
+        showToastMessage(
+          "Location permission declined. Pick your town from the dropdown.",
+        );
+      },
+      { enableHighAccuracy: false, timeout: 7000, maximumAge: 120_000 },
+    );
   }
 
   async function refreshSnapshot() {
@@ -125,68 +142,204 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
     }
   }
 
+  const enrichedPlaces = useMemo(() => {
+    return snapshot.places.map((item) => {
+      const distanceKm =
+        userCoords &&
+        typeof item.place.lat === "number" &&
+        typeof item.place.lng === "number"
+          ? haversineKm(
+              userCoords.lat,
+              userCoords.lng,
+              item.place.lat,
+              item.place.lng,
+            )
+          : null;
+      return { item, distanceKm };
+    });
+  }, [snapshot.places, userCoords]);
+
+  const filtered = useMemo(() => {
+    const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+
+    const matched = enrichedPlaces.filter(({ item }) => {
+      if (municipality !== "all" && item.place.municipality !== municipality) {
+        return false;
+      }
+      if (category === "live" && item.activeReportCount === 0) {
+        return false;
+      }
+      if (
+        category !== "all" &&
+        category !== "live" &&
+        item.place.category !== category
+      ) {
+        return false;
+      }
+      if (terms.length === 0) {
+        return true;
+      }
+      const haystack = [
+        item.place.name,
+        item.place.municipality,
+        item.place.address,
+        PLACE_CATEGORY_LABELS[item.place.category],
+        ...(item.place.tags ?? []),
+        item.latestNote ?? "",
+      ]
+        .join(" ")
+        .toLowerCase();
+      return terms.every((term) => haystack.includes(term));
+    });
+
+    if (userCoords) {
+      matched.sort((a, b) => {
+        const aDist = a.distanceKm ?? Number.POSITIVE_INFINITY;
+        const bDist = b.distanceKm ?? Number.POSITIVE_INFINITY;
+        if (Math.abs(aDist - bDist) > 0.05) {
+          return aDist - bDist;
+        }
+        return b.item.activeReportCount - a.item.activeReportCount;
+      });
+    }
+
+    return matched;
+  }, [enrichedPlaces, query, municipality, category, userCoords]);
+
+  const totalLiveCount = useMemo(
+    () => snapshot.places.filter((item) => item.activeReportCount > 0).length,
+    [snapshot.places],
+  );
+
+  const liveEntries = useMemo(
+    () =>
+      userCoords
+        ? []
+        : filtered.filter(({ item }) => item.activeReportCount > 0),
+    [filtered, userCoords],
+  );
+
+  const directoryEntries = useMemo(
+    () =>
+      userCoords
+        ? filtered
+        : filtered.filter(({ item }) => item.activeReportCount === 0),
+    [filtered, userCoords],
+  );
+
+  const hasActiveFilters =
+    query.trim().length > 0 ||
+    municipality !== "all" ||
+    category !== "all" ||
+    userCoords !== null;
+
   function clearFilters() {
     setQuery("");
-    setMunicipality("all");
+    handleTownChange("all");
     setCategory("all");
+    setUserCoords(null);
   }
 
-  function openReportFor(placeId: string | null) {
-    setReportTargetId(placeId);
-    setShowReportModal(true);
-  }
-
-  function renderPlaceRow(item: PlaceSnapshot) {
+  function renderLedgerRow(entry: {
+    item: PlaceSnapshot;
+    distanceKm: number | null;
+  }) {
+    const { item, distanceKm } = entry;
     const meta = QUEUE_STATUS_META[item.resolvedStatus];
+    const isExpanded = expandedPlaceId === item.place.id;
+
     return (
-      <article key={item.place.id} className="board-row">
-        <div className="row-main">
-          <a href={`/place/${item.place.slug}`} className="row-title-link">
-            {item.place.name}
-          </a>
-          <div className="row-meta">
-            <span>{item.place.municipality}</span>
-            <span className="meta-dot">•</span>
-            <span>{PLACE_CATEGORY_LABELS[item.place.category]}</span>
-            {item.isCommunityUnverified && (
-              <span className="badge-community">Community-added</span>
+      <article key={item.place.id} className="ledger-row">
+        <div className="ledger-row-grid">
+          <div className="row-identity">
+            <a href={`/place/${item.place.slug}`} className="row-name">
+              {item.place.name}
+            </a>
+            <div className="row-sub">
+              <span>{item.place.municipality}</span>
+              {distanceKm !== null && (
+                <>
+                  <span className="sep">·</span>
+                  <span className="num">{formatDistanceKm(distanceKm)}</span>
+                </>
+              )}
+              <span className="sep">·</span>
+              <span>{PLACE_CATEGORY_LABELS[item.place.category]}</span>
+              {item.isCommunityUnverified && (
+                <>
+                  <span className="sep">·</span>
+                  <span>Community-added</span>
+                </>
+              )}
+            </div>
+
+            {item.activeBlockers.length > 0 && (
+              <div className="row-advisories">
+                {item.activeBlockers.map((blocker) => (
+                  <span key={blocker} className="advisory-item">
+                    {OPERATIONAL_BLOCKER_LABELS[blocker]}
+                  </span>
+                ))}
+              </div>
             )}
-            {item.isDisputed && (
-              <span className="badge-disputed">Mixed reports</span>
+
+            {item.latestNote && (
+              <p className="row-note-line">“{item.latestNote}”</p>
             )}
+
+            <div className="row-actions-inline">
+              <button
+                type="button"
+                className="text-action"
+                aria-expanded={isExpanded}
+                onClick={() =>
+                  setExpandedPlaceId((current) =>
+                    current === item.place.id ? null : item.place.id,
+                  )
+                }
+              >
+                {isExpanded ? "Cancel report" : "Report queue"}
+              </button>
+              <a
+                href={buildDirectionsUrl(item.place)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-action text-action-muted"
+              >
+                <MapPin size={13} />
+                Directions
+              </a>
+            </div>
           </div>
 
-          {item.activeBlockers.length > 0 && (
-            <div className="blocker-list">
-              {item.activeBlockers.map((blocker) => (
-                <span key={blocker} className="blocker-tag">
-                  {OPERATIONAL_BLOCKER_LABELS[blocker]}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {item.latestNote && <p className="row-note">“{item.latestNote}”</p>}
+          <div className="row-signal-col">
+            <span className={`signal-readout signal-${item.resolvedStatus}`}>
+              <span className="signal-dot" />
+              {meta.shortLabel}
+            </span>
+            <span className="signal-time num">
+              {item.activeReportCount > 0
+                ? `${formatRelativeTime(item.lastReportedAtMs, nowMs)} · ${item.activeReportCount}`
+                : "Quiet"}
+            </span>
+            {item.isDisputed && (
+              <span className="signal-disputed">Mixed reports</span>
+            )}
+          </div>
         </div>
 
-        <div className="row-right">
-          <span className={`status-pill status-${item.resolvedStatus}`}>
-            <span className="status-dot" />
-            {meta.shortLabel}
-          </span>
-          <span className="time-label mono">
-            {item.activeReportCount > 0
-              ? `${formatRelativeTime(item.lastReportedAtMs, nowMs)} · ${item.activeReportCount}`
-              : "—"}
-          </span>
-          <button
-            type="button"
-            className="btn btn-sm"
-            onClick={() => openReportFor(item.place.id)}
-          >
-            Update
-          </button>
-        </div>
+        {isExpanded && (
+          <InlineReportShelf
+            place={item.place}
+            onCancel={() => setExpandedPlaceId(null)}
+            onSuccess={(nextSnapshot, placeName) => {
+              setSnapshot(nextSnapshot);
+              setClockNowMs(Date.now());
+              setExpandedPlaceId(null);
+              showToastMessage(`Updated ${placeName}. Salamat!`);
+            }}
+          />
+        )}
       </article>
     );
   }
@@ -199,56 +352,70 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
         </div>
       )}
 
-      <header className="site-header">
-        <a href="/" className="brand-lockup">
+      <header className="topbar">
+        <a href="/" className="brand-link">
           <img src="/icon.svg" alt="CrowdQ PH" className="brand-mark" />
-          <div>
-            <h1 className="brand-title">CrowdQ PH</h1>
-            <p className="brand-subtitle">Bataan Live Queue & Service Board</p>
-          </div>
+          <span className="brand-name">CrowdQ PH</span>
         </a>
-        <div className="header-actions">
+        <div className="topbar-actions">
           <button
             type="button"
-            className="btn btn-sm"
+            className="btn btn-ghost"
             onClick={refreshSnapshot}
             disabled={refreshing}
             aria-label="Refresh live board"
           >
-            <RefreshCw size={14} />
-            <span className="mono">{refreshing ? "..." : "Sync"}</span>
+            <RefreshCw size={15} />
+            <span className="num">{refreshing ? "..." : "Sync"}</span>
           </button>
           <button
             type="button"
-            className="btn btn-sm"
+            className="btn"
             onClick={() => setShowAddPlaceModal(true)}
           >
-            <Plus size={14} />
-            Add Place
+            <Plus size={15} />
+            Add place
           </button>
         </div>
       </header>
 
       <main>
-        <section className="controls-panel" aria-label="Filter locations">
-          <div className="search-row">
-            <div className="input-wrap">
-              <Search size={16} className="input-icon" />
-              <input
-                type="search"
-                aria-label="Search Bataan locations"
-                className="text-input with-icon"
-                placeholder="Search clinic, anti-rabies, SSS, barangay hall..."
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-              />
-            </div>
+        <section className="hero-search" aria-label="Search queues in Bataan">
+          <h1 className="hero-heading">Where are you going in Bataan?</h1>
+          <div className="search-box">
+            <Search size={17} className="search-icon" />
+            <input
+              type="search"
+              aria-label="Search by service, clinic, agency, or pop-up"
+              className="search-input"
+              placeholder="Try rabies, NBI, police clearance, SSS, ayuda, barangay..."
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </div>
+
+          <div className="context-bar">
+            <button
+              type="button"
+              className={`loc-btn ${userCoords ? "active" : ""}`}
+              onClick={handleToggleNearMe}
+              disabled={locating}
+              aria-pressed={Boolean(userCoords)}
+            >
+              <LocateFixed size={14} />
+              {locating
+                ? "Locating..."
+                : userCoords
+                  ? "Nearest to you"
+                  : "Near me"}
+            </button>
+
             <select
-              className="select-input"
-              aria-label="Filter by municipality"
+              className="town-select"
+              aria-label="Select your town"
               value={municipality}
               onChange={(event) =>
-                setMunicipality(
+                handleTownChange(
                   event.target.value as "all" | BataanMunicipality,
                 )
               }
@@ -260,23 +427,43 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
                 </option>
               ))}
             </select>
+
+            {hasActiveFilters && (
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={clearFilters}
+              >
+                Reset
+              </button>
+            )}
           </div>
 
-          <div className="chip-strip" role="group" aria-label="Category filter">
+          <div className="scope-tabs" role="group" aria-label="Filter by type">
             <button
               type="button"
               aria-pressed={category === "all"}
-              className={`filter-chip ${category === "all" ? "active" : ""}`}
+              className={`scope-tab ${category === "all" ? "active" : ""}`}
               onClick={() => setCategory("all")}
             >
-              All <span className="mono">({snapshot.places.length})</span>
+              All <span className="num">({snapshot.places.length})</span>
             </button>
+            {totalLiveCount > 0 && (
+              <button
+                type="button"
+                aria-pressed={category === "live"}
+                className={`scope-tab ${category === "live" ? "active" : ""}`}
+                onClick={() => setCategory("live")}
+              >
+                Live now <span className="num">({totalLiveCount})</span>
+              </button>
+            )}
             {PLACE_CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 aria-pressed={category === cat}
-                className={`filter-chip ${category === cat ? "active" : ""}`}
+                className={`scope-tab ${category === cat ? "active" : ""}`}
                 onClick={() => setCategory(cat)}
               >
                 {PLACE_CATEGORY_LABELS[cat]}
@@ -285,46 +472,43 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
           </div>
         </section>
 
-        {livePlaces.length > 0 && (
-          <section aria-label="Live now">
-            <div className="section-header">
-              <h2 className="section-title">Live Now</h2>
-              <span className="section-count mono">
-                {livePlaces.length} active · last 90m
+        {liveEntries.length > 0 && (
+          <section className="ledger-section" aria-label="Live now">
+            <div className="ledger-heading-row">
+              <h2 className="ledger-heading">Live Now</h2>
+              <span className="ledger-count num">
+                {liveEntries.length} active · last 90m
               </span>
             </div>
-            <div className="board-list">{livePlaces.map(renderPlaceRow)}</div>
+            <div className="ledger-list">
+              {liveEntries.map(renderLedgerRow)}
+            </div>
           </section>
         )}
 
-        {(filtered.length === 0 || quietPlaces.length > 0) && (
-          <section aria-label="All Bataan locations">
-            <div className="section-header">
-              <h2 className="section-title">
-                {livePlaces.length > 0
-                  ? "Other Bataan Locations"
-                  : "All Bataan Locations"}
+        {(filtered.length === 0 || directoryEntries.length > 0) && (
+          <section className="ledger-section" aria-label="Bataan locations">
+            <div className="ledger-heading-row">
+              <h2 className="ledger-heading">
+                {userCoords
+                  ? "Nearest Locations"
+                  : liveEntries.length > 0
+                    ? "Other Bataan Locations"
+                    : "Bataan Locations"}
               </h2>
-              <span className="section-count mono">
-                {quietPlaces.length} listed
+              <span className="ledger-count num">
+                {directoryEntries.length} listed
               </span>
             </div>
 
             {filtered.length === 0 ? (
-              <div className="empty-card">
+              <div className="empty-state">
                 <p>
                   {query.trim().length > 0
-                    ? `No location matched “${query.trim()}”. Add it to the board and post the first queue update.`
-                    : "No locations match your current town and category filters yet."}
+                    ? `No listing matched “${query.trim()}”. Add this office, clinic, or pop-up release so others in Bataan can see its live queue.`
+                    : "No locations match your current town and category filters."}
                 </p>
-                <div
-                  style={{
-                    display: "flex",
-                    gap: 8,
-                    justifyContent: "center",
-                    flexWrap: "wrap",
-                  }}
-                >
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   {hasActiveFilters && (
                     <button
                       type="button"
@@ -339,16 +523,16 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
                     className="btn btn-primary"
                     onClick={() => setShowAddPlaceModal(true)}
                   >
-                    <Plus size={16} />
+                    <Plus size={15} />
                     {query.trim().length > 0
                       ? `Add “${query.trim()}”`
-                      : "Add a Location"}
+                      : "Add place or pop-up"}
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="board-list">
-                {quietPlaces.map(renderPlaceRow)}
+              <div className="ledger-list">
+                {directoryEntries.map(renderLedgerRow)}
               </div>
             )}
           </section>
@@ -357,43 +541,15 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
 
       <footer className="site-footer">
         <div>
-          Community-powered queue updates across Bataan. Reports expire
-          automatically after 90 minutes.
+          Community-reported queue board for Bataan. Updates expire
+          automatically after 90 minutes. No accounts required; location stays
+          on your device.
         </div>
-        <div>
-          No accounts required and no personal data collected. Independent civic
-          project.
+        <div className="footer-links">
+          <a href="/llms.txt">AI / AEO Index (llms.txt)</a>
+          <a href="/.well-known/mcp.json">MCP Endpoint</a>
         </div>
       </footer>
-
-      <div className="sticky-cta-bar">
-        <div className="sticky-cta-inner">
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() =>
-              openReportFor(filtered[0]?.place.id ?? allPlaces[0]?.id ?? null)
-            }
-          >
-            <Plus size={18} />
-            Report Queue Status
-          </button>
-        </div>
-      </div>
-
-      {showReportModal && (
-        <ReportModal
-          places={allPlaces}
-          initialPlaceId={reportTargetId}
-          onClose={() => setShowReportModal(false)}
-          onSuccess={(nextSnapshot, placeName) => {
-            setSnapshot(nextSnapshot);
-            setClockNowMs(Date.now());
-            setShowReportModal(false);
-            showToastMessage(`Updated ${placeName}. Salamat!`);
-          }}
-        />
-      )}
 
       {showAddPlaceModal && (
         <AddPlaceModal
@@ -401,7 +557,9 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
           initialMunicipality={
             municipality === "all" ? "Balanga City" : municipality
           }
-          initialCategory={category === "all" ? "health" : category}
+          initialCategory={
+            category === "all" || category === "live" ? "health" : category
+          }
           onClose={() => setShowAddPlaceModal(false)}
           onSuccess={(nextSnapshot, addedPlace: PublicPlace) => {
             setSnapshot(nextSnapshot);
@@ -412,21 +570,20 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
               municipality !== "all" &&
               municipality !== addedPlace.municipality
             ) {
-              setMunicipality(addedPlace.municipality);
+              handleTownChange(addedPlace.municipality);
             }
-            if (category !== "all" && category !== addedPlace.category) {
+            if (
+              category !== "all" &&
+              category !== "live" &&
+              category !== addedPlace.category
+            ) {
               setCategory(addedPlace.category);
             }
             showToastMessage(`Added ${addedPlace.name} to CrowdQ PH.`);
           }}
           onDuplicateSelect={(existingPlace) => {
-            setExtraReportPlaces((prev) =>
-              prev.some((p) => p.id === existingPlace.id)
-                ? prev
-                : [existingPlace, ...prev],
-            );
             setShowAddPlaceModal(false);
-            openReportFor(existingPlace.id);
+            setExpandedPlaceId(existingPlace.id);
           }}
         />
       )}

@@ -9,6 +9,7 @@ import {
   checkReportCooldown,
   computeSubnetBurstWeight,
   deriveIdentityHashes,
+  MAX_AGENT_REPORT_WEIGHT,
 } from "./anti-abuse";
 import { BATAAN_SEED_PLACES } from "./bataan-seed";
 import {
@@ -29,6 +30,7 @@ import type {
   PublicPlace,
   QueueReport,
   QueueStatus,
+  ReportSourceChannel,
   SubmitReportInput,
 } from "./types";
 
@@ -199,9 +201,7 @@ function mergeSeededAndCommunityPlaces(communityPlaces: Place[]): Place[] {
   return [...byId.values()];
 }
 
-async function loadAllPlacesAndReports(
-  nowMs: number,
-): Promise<{
+async function loadAllPlacesAndReports(nowMs: number): Promise<{
   places: Place[];
   reports: QueueReport[];
   rawState: PersistedState;
@@ -237,6 +237,7 @@ async function loadAllPlacesAndReports(
       typicalHours: String(row.typical_hours ?? "Mon–Fri 8:00 AM – 5:00 PM"),
       typicalPeak: String(row.typical_peak ?? "Morning hours"),
       notes: row.notes ? String(row.notes) : undefined,
+      tags: Array.isArray(row.tags) ? (row.tags as string[]) : [],
       source: row.source === "seeded" ? "seeded" : "community",
       isVerified: Boolean(row.is_verified),
       createdByHash: row.created_by_hash
@@ -377,6 +378,7 @@ export async function submitQueueReport(
   input: SubmitReportInput,
   rawIp: string,
   nowMs = Date.now(),
+  sourceChannel: ReportSourceChannel = "web",
 ): Promise<SubmitReportResult> {
   const { places, reports, rawState } = await loadAllPlacesAndReports(nowMs);
   const place = places.find(
@@ -404,7 +406,16 @@ export async function submitQueueReport(
     };
   }
 
-  const weight = computeSubnetBurstWeight(reports, place.id, subnetHash, nowMs);
+  const baseWeight = computeSubnetBurstWeight(
+    reports,
+    place.id,
+    subnetHash,
+    nowMs,
+  );
+  const weight =
+    sourceChannel === "mcp"
+      ? Math.min(baseWeight, MAX_AGENT_REPORT_WEIGHT)
+      : baseWeight;
   const newReport: QueueReport = {
     id: randomUUID(),
     placeId: place.id,
@@ -414,6 +425,7 @@ export async function submitQueueReport(
     deviceHash,
     subnetHash,
     weight,
+    sourceChannel,
     createdAtMs: nowMs,
   };
 
@@ -543,6 +555,7 @@ export async function createCommunityPlace(
     address: input.address || `${input.municipality}, Bataan`,
     typicalHours: input.typicalHours || "Mon–Fri 8:00 AM – 5:00 PM",
     typicalPeak: "Varies by day",
+    tags: input.tags ?? [],
     source: "community",
     isVerified: false,
     createdByHash: deviceHash,

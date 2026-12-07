@@ -39,6 +39,7 @@ export function AddPlaceModal({
     useState<BataanMunicipality>(initialMunicipality);
   const [category, setCategory] = useState<PlaceCategory>(initialCategory);
   const [address, setAddress] = useState("");
+  const [tagsText, setTagsText] = useState("");
   const [includeStatus, setIncludeStatus] = useState(true);
   const [status, setStatus] = useState<QueueStatus>("moderate");
   const [blockers, setBlockers] = useState<OperationalBlocker[]>([]);
@@ -82,7 +83,7 @@ export function AddPlaceModal({
     event.preventDefault();
     if (name.trim().length < 3) {
       setError(
-        "Please enter the name of the clinic, barangay hall, office, or pop-up site.",
+        "Enter the name of the clinic, barangay hall, agency, or pop-up event.",
       );
       return;
     }
@@ -90,6 +91,12 @@ export function AddPlaceModal({
     setSubmitting(true);
     setError(null);
     setDuplicatePlace(null);
+
+    const parsedTags = tagsText
+      .split(",")
+      .map((tag) => tag.trim().toLowerCase())
+      .filter((tag) => tag.length >= 2)
+      .slice(0, 8);
 
     try {
       const response = await fetch("/api/place", {
@@ -100,6 +107,7 @@ export function AddPlaceModal({
           municipality,
           category,
           address: address.trim(),
+          tags: parsedTags,
           initialReport: includeStatus
             ? {
                 status,
@@ -143,7 +151,7 @@ export function AddPlaceModal({
       className="modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Add a location"
+      aria-label="Add a location or pop-up event"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -152,11 +160,11 @@ export function AddPlaceModal({
     >
       <div className="modal-sheet">
         <div className="modal-header">
-          <h2 className="modal-title">Add a Missing Location</h2>
+          <h2 className="modal-title">Add Place or Pop-Up Release</h2>
           <button
             ref={closeButtonRef}
             type="button"
-            className="btn btn-sm"
+            className="btn btn-ghost"
             onClick={onClose}
             aria-label="Close"
           >
@@ -165,12 +173,12 @@ export function AddPlaceModal({
         </div>
 
         {error && (
-          <div className="alert-banner" role="alert">
+          <div className="alert-inline" role="alert">
             <div>{error}</div>
             {duplicatePlace && (
               <button
                 type="button"
-                className="btn btn-sm"
+                className="btn"
                 style={{ marginTop: 8 }}
                 onClick={() => onDuplicateSelect(duplicatePlace)}
               >
@@ -183,21 +191,21 @@ export function AddPlaceModal({
         <form onSubmit={handleSubmit}>
           <div className="field-group">
             <label className="field-label" htmlFor="place-name">
-              Location Name
+              Location or Event Name
             </label>
             <input
               id="place-name"
               type="text"
               className="text-input"
               maxLength={90}
-              placeholder="e.g., ABC Animal Bite Clinic, Brgy. Reformista Hall"
+              placeholder="e.g., Brgy. Reformista Cash Release, ABC Animal Bite Clinic"
               value={name}
               onChange={(event) => setName(event.target.value)}
               required
             />
           </div>
 
-          <div className="two-col-row" style={{ marginBottom: 14 }}>
+          <div className="two-col-row" style={{ marginBottom: 12 }}>
             <div className="field-group" style={{ marginBottom: 0 }}>
               <label className="field-label" htmlFor="place-municipality">
                 Town / City
@@ -240,6 +248,21 @@ export function AddPlaceModal({
           </div>
 
           <div className="field-group">
+            <label className="field-label" htmlFor="place-tags">
+              Services / Keywords (Optional, comma-separated)
+            </label>
+            <input
+              id="place-tags"
+              type="text"
+              className="text-input"
+              maxLength={140}
+              placeholder="e.g., ayuda, cash out, police clearance, anti-rabies, requirements"
+              value={tagsText}
+              onChange={(event) => setTagsText(event.target.value)}
+            />
+          </div>
+
+          <div className="field-group">
             <label className="field-label" htmlFor="place-address">
               Landmark or Address (Optional)
             </label>
@@ -248,7 +271,7 @@ export function AddPlaceModal({
               type="text"
               className="text-input"
               maxLength={140}
-              placeholder="e.g., Near public market or highway"
+              placeholder="e.g., Covered court near public market"
               value={address}
               onChange={(event) => setAddress(event.target.value)}
             />
@@ -276,7 +299,7 @@ export function AddPlaceModal({
             <>
               <div className="field-group">
                 <div
-                  className="status-grid"
+                  className="status-row"
                   role="group"
                   aria-label="Initial queue level"
                 >
@@ -288,7 +311,7 @@ export function AddPlaceModal({
                         key={option}
                         type="button"
                         aria-pressed={isSelected}
-                        className={`status-option ${isSelected ? `selected-${option}` : ""}`}
+                        className={`status-choice ${isSelected ? `selected-${option}` : ""}`}
                         onClick={() => setStatus(option)}
                       >
                         <strong>{meta.shortLabel}</strong>
@@ -302,7 +325,7 @@ export function AddPlaceModal({
               <div className="field-group">
                 <span className="field-label">Advisories (Optional)</span>
                 <div
-                  className="blocker-grid"
+                  className="blocker-row"
                   role="group"
                   aria-label="Operational advisories"
                 >
@@ -313,7 +336,7 @@ export function AddPlaceModal({
                         key={blocker}
                         type="button"
                         aria-pressed={selected}
-                        className={`blocker-toggle ${selected ? "selected" : ""}`}
+                        className={`blocker-btn ${selected ? "selected" : ""}`}
                         onClick={() => toggleBlocker(blocker)}
                       >
                         {OPERATIONAL_BLOCKER_LABELS[blocker]}
@@ -336,7 +359,7 @@ export function AddPlaceModal({
                   value={note}
                   onChange={(event) => setNote(event.target.value)}
                 />
-                <span className="field-hint mono">{note.length}/140</span>
+                <span className="field-hint num">{note.length}/140</span>
               </div>
             </>
           )}
@@ -347,7 +370,7 @@ export function AddPlaceModal({
             style={{ width: "100%" }}
             disabled={submitting}
           >
-            {submitting ? "Saving location..." : "Add Location & Publish"}
+            {submitting ? "Saving..." : "Add & Publish"}
           </button>
         </form>
       </div>

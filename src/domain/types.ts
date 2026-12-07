@@ -32,7 +32,7 @@ export const PLACE_CATEGORY_LABELS: Record<PlaceCategory, string> = {
   gov_agency: "Gov Agencies",
   city_municipal: "City & Municipal",
   barangay: "Barangay Halls",
-  popup: "Pop-Up Releases",
+  popup: "Pop-Up & Releases",
 };
 
 export const QUEUE_STATUSES = ["short", "moderate", "long", "cutoff"] as const;
@@ -48,27 +48,27 @@ export const QUEUE_STATUS_META: Record<
   short: {
     label: "Short Queue",
     shortLabel: "Short",
-    description: "Moving fast, under 20 mins wait",
+    description: "Under 20m wait",
   },
   moderate: {
     label: "Moderate Queue",
     shortLabel: "Moderate",
-    description: "Steady line, 20 to 60 mins wait",
+    description: "20–60m wait",
   },
   long: {
     label: "Long Queue",
     shortLabel: "Long",
-    description: "Heavy crowd, over 1 hour wait",
+    description: "Over 1h wait",
   },
   cutoff: {
     label: "Cut-off / Unavailable",
     shortLabel: "Cut-off",
-    description: "Closed, full for the day, or no staff",
+    description: "Closed or full",
   },
   no_recent: {
     label: "No Recent Reports",
     shortLabel: "Quiet",
-    description: "No updates in the last 90 minutes",
+    description: "No updates in 90m",
   },
 };
 
@@ -90,6 +90,8 @@ export const OPERATIONAL_BLOCKER_LABELS: Record<OperationalBlocker, string> = {
   lunch_break: "Lunch break",
 };
 
+export type ReportSourceChannel = "web" | "mcp";
+
 export interface PublicPlace {
   id: string;
   slug: string;
@@ -100,6 +102,9 @@ export interface PublicPlace {
   typicalHours: string;
   typicalPeak: string;
   notes?: string;
+  tags: string[];
+  lat?: number;
+  lng?: number;
   source: "seeded" | "community";
   isVerified?: boolean;
   createdAtMs: number;
@@ -120,6 +125,7 @@ export interface QueueReport {
   deviceHash: string;
   subnetHash: string;
   weight: number;
+  sourceChannel?: ReportSourceChannel;
   createdAtMs: number;
 }
 
@@ -185,6 +191,7 @@ export const createPlaceSchema = z.object({
     .max(80)
     .optional()
     .default("Mon–Fri 8:00 AM – 5:00 PM"),
+  tags: z.array(z.string().trim().min(2).max(32)).max(8).optional().default([]),
   initialReport: z
     .object({
       status: z.enum(QUEUE_STATUSES),

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, Plus, RefreshCw, Share2 } from "lucide-react";
+import { ArrowLeft, MapPin, RefreshCw, Share2 } from "lucide-react";
+import { buildDirectionsUrl } from "@/domain/geo";
 import {
   OPERATIONAL_BLOCKER_LABELS,
   PLACE_CATEGORY_LABELS,
@@ -7,7 +8,7 @@ import {
   type BoardSnapshot,
   type PlaceSnapshot,
 } from "@/domain/types";
-import { ReportModal } from "./ReportModal";
+import { InlineReportShelf } from "./InlineReportShelf";
 import { formatRelativeTime } from "./client-utils";
 
 interface PlaceDetailViewProps {
@@ -23,7 +24,7 @@ export function PlaceDetailView({
     useState<PlaceSnapshot>(initialPlaceSnapshot);
   const [nowMs, setNowMs] = useState<number>(generatedAtMs);
   const [refreshing, setRefreshing] = useState(false);
-  const [showReportModal, setShowReportModal] = useState(false);
+  const [showComposer, setShowComposer] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   const meta = QUEUE_STATUS_META[placeSnapshot.resolvedStatus];
@@ -98,41 +99,47 @@ export function PlaceDetailView({
         </div>
       )}
 
-      <header className="site-header">
-        <a href="/" className="btn btn-sm">
-          <ArrowLeft size={14} />
+      <header className="topbar">
+        <a href="/" className="btn btn-ghost">
+          <ArrowLeft size={15} />
           All Locations
         </a>
-        <div className="header-actions">
+        <div className="topbar-actions">
           <button
             type="button"
-            className="btn btn-sm"
+            className="btn btn-ghost"
             onClick={handleRefresh}
             disabled={refreshing}
             aria-label="Refresh location status"
           >
-            <RefreshCw size={14} />
-            <span className="mono">{refreshing ? "..." : "Sync"}</span>
+            <RefreshCw size={15} />
+            <span className="num">{refreshing ? "..." : "Sync"}</span>
           </button>
-          <button type="button" className="btn btn-sm" onClick={handleShare}>
-            <Share2 size={14} />
-            Share Link
+          <button type="button" className="btn" onClick={handleShare}>
+            <Share2 size={15} />
+            Share
           </button>
         </div>
       </header>
 
       <main>
-        <section className="detail-card">
+        <section className="detail-header-block">
           <h1 className="detail-title">{place.name}</h1>
-          <div className="row-meta" style={{ marginBottom: 12 }}>
+          <div className="row-sub" style={{ marginBottom: 12 }}>
             <span>{place.municipality}</span>
-            <span className="meta-dot">•</span>
+            <span className="sep">·</span>
             <span>{PLACE_CATEGORY_LABELS[place.category]}</span>
             {placeSnapshot.isCommunityUnverified && (
-              <span className="badge-community">Community-added</span>
+              <>
+                <span className="sep">·</span>
+                <span>Community-added</span>
+              </>
             )}
             {placeSnapshot.isDisputed && (
-              <span className="badge-disputed">Mixed reports</span>
+              <>
+                <span className="sep">·</span>
+                <span className="signal-disputed">Mixed reports</span>
+              </>
             )}
           </div>
 
@@ -140,99 +147,140 @@ export function PlaceDetailView({
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 10,
+              gap: 12,
               flexWrap: "wrap",
             }}
           >
             <span
-              className={`status-pill status-${placeSnapshot.resolvedStatus}`}
+              className={`signal-readout signal-${placeSnapshot.resolvedStatus}`}
             >
-              <span className="status-dot" />
+              <span className="signal-dot" />
               {meta.label}
             </span>
-            <span className="time-label mono">
+            <span className="signal-time num">
               {placeSnapshot.activeReportCount > 0
-                ? `${placeSnapshot.activeReportCount} active report${placeSnapshot.activeReportCount === 1 ? "" : "s"} · updated ${formatRelativeTime(placeSnapshot.lastReportedAtMs, nowMs)}`
-                : "No reports in the last 90 minutes"}
+                ? `${placeSnapshot.activeReportCount} report${placeSnapshot.activeReportCount === 1 ? "" : "s"} · updated ${formatRelativeTime(placeSnapshot.lastReportedAtMs, nowMs)}`
+                : "No updates in the last 90 minutes"}
             </span>
           </div>
 
           {placeSnapshot.activeBlockers.length > 0 && (
-            <div className="blocker-list" style={{ marginTop: 10 }}>
+            <div className="row-advisories" style={{ marginTop: 10 }}>
               {placeSnapshot.activeBlockers.map((blocker) => (
-                <span key={blocker} className="blocker-tag">
+                <span key={blocker} className="advisory-item">
                   {OPERATIONAL_BLOCKER_LABELS[blocker]}
                 </span>
               ))}
             </div>
           )}
 
-          <div className="info-grid">
-            <div>
-              <div className="info-item-label">Address / Landmark</div>
-              <div className="info-item-value">
-                {place.address || `${place.municipality}, Bataan`}
-              </div>
-            </div>
-            <div>
-              <div className="info-item-label">Typical Hours</div>
-              <div className="info-item-value">{place.typicalHours}</div>
-            </div>
-            <div>
-              <div className="info-item-label">Usual Peak Window</div>
-              <div className="info-item-value">{place.typicalPeak}</div>
-            </div>
-            {place.notes && (
-              <div>
-                <div className="info-item-label">Helpful Reminder</div>
-                <div className="info-item-value">{place.notes}</div>
-              </div>
-            )}
+          <div
+            style={{ display: "flex", gap: 8, marginTop: 14, flexWrap: "wrap" }}
+          >
+            <button
+              type="button"
+              className="btn btn-primary"
+              aria-expanded={showComposer}
+              onClick={() => setShowComposer((prev) => !prev)}
+            >
+              {showComposer ? "Close report form" : "Report queue status"}
+            </button>
+            <a
+              href={buildDirectionsUrl(place)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn"
+            >
+              <MapPin size={15} />
+              Directions
+            </a>
           </div>
+
+          {showComposer && (
+            <InlineReportShelf
+              place={place}
+              onCancel={() => setShowComposer(false)}
+              onSuccess={(nextBoard: BoardSnapshot) => {
+                const refreshed = nextBoard.places.find(
+                  (item) => item.place.id === place.id,
+                );
+                if (refreshed) {
+                  setPlaceSnapshot(refreshed);
+                }
+                setNowMs(Date.now());
+                setShowComposer(false);
+                showToastMessage("Live status updated. Salamat!");
+              }}
+            />
+          )}
         </section>
 
-        <section className="detail-card">
-          <div className="section-header" style={{ marginTop: 0 }}>
-            <h2 className="section-title">Recent Crowd Reports</h2>
-            <span className="section-count mono">Last 90 minutes</span>
+        <section className="detail-meta-grid" aria-label="Location details">
+          <div>
+            <div className="meta-label">Address / Landmark</div>
+            <div className="meta-value">
+              {place.address || `${place.municipality}, Bataan`}
+            </div>
+          </div>
+          <div>
+            <div className="meta-label">Typical Hours</div>
+            <div className="meta-value">{place.typicalHours}</div>
+          </div>
+          <div>
+            <div className="meta-label">Usual Peak Window</div>
+            <div className="meta-value">{place.typicalPeak}</div>
+          </div>
+          {place.notes && (
+            <div>
+              <div className="meta-label">Helpful Reminder</div>
+              <div className="meta-value">{place.notes}</div>
+            </div>
+          )}
+        </section>
+
+        <section className="ledger-section" aria-label="Recent reports">
+          <div className="ledger-heading-row">
+            <h2 className="ledger-heading">Recent Crowd Reports</h2>
+            <span className="ledger-count num">Last 90 minutes</span>
           </div>
 
           {placeSnapshot.recentReports.length === 0 ? (
-            <p
-              style={{
-                margin: 0,
-                color: "var(--ink-secondary)",
-                fontSize: "0.9rem",
-              }}
-            >
-              No one has checked in here during the last 90 minutes. If you are
-              here right now, post a quick status so others can plan their trip.
-            </p>
+            <div className="empty-state">
+              <p>
+                No one has checked in here during the last 90 minutes. If you
+                are here right now, post a quick status so others can plan their
+                trip.
+              </p>
+            </div>
           ) : (
-            <div className="timeline-list">
+            <div className="ledger-list">
               {placeSnapshot.recentReports.map((report) => {
                 const reportMeta = QUEUE_STATUS_META[report.status];
                 return (
-                  <div key={report.id} className="timeline-item">
-                    <div className="timeline-top">
-                      <span className={`status-pill status-${report.status}`}>
-                        <span className="status-dot" />
+                  <div key={report.id} className="timeline-row">
+                    <div className="timeline-row-top">
+                      <span
+                        className={`signal-readout signal-${report.status}`}
+                      >
+                        <span className="signal-dot" />
                         {reportMeta.shortLabel}
                       </span>
-                      <span className="time-label mono">
+                      <span className="signal-time num">
                         {formatRelativeTime(report.createdAtMs, nowMs)}
                       </span>
                     </div>
                     {report.blockers.length > 0 && (
-                      <div className="blocker-list">
+                      <div className="row-advisories">
                         {report.blockers.map((blocker) => (
-                          <span key={blocker} className="blocker-tag">
+                          <span key={blocker} className="advisory-item">
                             {OPERATIONAL_BLOCKER_LABELS[blocker]}
                           </span>
                         ))}
                       </div>
                     )}
-                    {report.note && <p className="row-note">“{report.note}”</p>}
+                    {report.note && (
+                      <p className="row-note-line">“{report.note}”</p>
+                    )}
                   </div>
                 );
               })}
@@ -240,38 +288,6 @@ export function PlaceDetailView({
           )}
         </section>
       </main>
-
-      <div className="sticky-cta-bar">
-        <div className="sticky-cta-inner">
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => setShowReportModal(true)}
-          >
-            <Plus size={18} />
-            Report Queue Status
-          </button>
-        </div>
-      </div>
-
-      {showReportModal && (
-        <ReportModal
-          places={[place]}
-          initialPlaceId={place.id}
-          onClose={() => setShowReportModal(false)}
-          onSuccess={(nextBoard: BoardSnapshot) => {
-            const refreshed = nextBoard.places.find(
-              (item) => item.place.id === place.id,
-            );
-            if (refreshed) {
-              setPlaceSnapshot(refreshed);
-            }
-            setNowMs(Date.now());
-            setShowReportModal(false);
-            showToastMessage("Live status updated. Salamat!");
-          }}
-        />
-      )}
     </div>
   );
 }
