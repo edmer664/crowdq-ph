@@ -1,6 +1,12 @@
 [build]
-  command = "npm run build"
+  command = "npm run verify && npm run build"
   publish = "dist"
+
+[context.deploy-preview]
+  command = "npm run verify && npm run build"
+
+[context.branch-deploy]
+  command = "npm run verify && npm run build"
 
 [[headers]]
   for = "/sw.js"
