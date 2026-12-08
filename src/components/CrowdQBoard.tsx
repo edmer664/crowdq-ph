@@ -1,11 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import {
+  Activity,
   Building2,
+  Check,
   LocateFixed,
   MapPin,
+  MessageSquarePlus,
+  Navigation,
   Plus,
   RefreshCw,
   Search,
+  X,
 } from "lucide-react";
 import { normalizePlaceKey } from "@/domain/consensus";
 import {
@@ -15,19 +20,28 @@ import {
 } from "@/domain/geo";
 import {
   BATAAN_MUNICIPALITIES,
-  OPERATIONAL_BLOCKER_LABELS,
   PLACE_CATEGORIES,
   PLACE_CATEGORY_LABELS,
   QUEUE_STATUS_META,
+  QUEUE_STATUSES,
   type BataanMunicipality,
   type BoardSnapshot,
   type PlaceCategory,
   type PlaceSnapshot,
   type PublicPlace,
+  type QueueStatus,
 } from "@/domain/types";
 import { AddPlaceModal } from "./AddPlaceModal";
 import { InlineReportShelf } from "./InlineReportShelf";
 import { formatRelativeTime } from "./client-utils";
+import {
+  BlockerChip,
+  CATEGORY_ICON_MAP,
+  CategoryIconBadge,
+  DisputedChip,
+  STATUS_ICON_MAP,
+  StatusPill,
+} from "./visual-cues";
 
 interface CrowdQBoardProps {
   initialSnapshot: BoardSnapshot;
@@ -67,6 +81,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
   const [category, setCategory] = useState<"all" | "live" | PlaceCategory>(
     "all",
   );
+  const [statusFilter, setStatusFilter] = useState<"all" | QueueStatus>("all");
   const [userCoords, setUserCoords] = useState<{
     lat: number;
     lng: number;
@@ -352,6 +367,9 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
       ) {
         return false;
       }
+      if (statusFilter !== "all" && item.resolvedStatus !== statusFilter) {
+        return false;
+      }
       if (terms.length === 0) {
         return true;
       }
@@ -370,7 +388,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
     }
 
     return matched;
-  }, [enrichedPlaces, query, municipality, category, userCoords]);
+  }, [enrichedPlaces, query, municipality, category, statusFilter, userCoords]);
 
   const totalLiveCount = useMemo(
     () => snapshot.places.filter((item) => item.activeReportCount > 0).length,
@@ -397,6 +415,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
     query.trim().length > 0 ||
     municipality !== "all" ||
     category !== "all" ||
+    statusFilter !== "all" ||
     userCoords !== null ||
     includeNearby;
 
@@ -404,6 +423,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
     setQuery("");
     handleTownChange("all");
     setCategory("all");
+    setStatusFilter("all");
     setUserCoords(null);
     setIncludeNearby(false);
     setVisibleLimit(DIRECTORY_PAGE_SIZE);
@@ -421,16 +441,26 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
     distanceKm: number | null;
   }) {
     const { item, distanceKm } = entry;
-    const meta = QUEUE_STATUS_META[item.resolvedStatus];
     const isExpanded = expandedPlaceId === item.place.id;
 
     return (
-      <article key={item.place.id} className="ledger-row">
+      <article
+        key={item.place.id}
+        className={`ledger-row ${isExpanded ? "expanded" : ""}`}
+      >
         <div className="ledger-row-grid">
+          <CategoryIconBadge category={item.place.category} size="md" />
+
           <div className="row-identity">
-            <a href={`/place/${item.place.slug}`} className="row-name">
-              {item.place.name}
-            </a>
+            <div className="row-title-line">
+              <a href={`/place/${item.place.slug}`} className="row-name">
+                {item.place.name}
+              </a>
+              {item.isCommunityUnverified && (
+                <span className="community-tag">Community</span>
+              )}
+            </div>
+
             <div className="row-sub">
               <span>{item.place.municipality}</span>
               {distanceKm !== null && (
@@ -441,20 +471,12 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
               )}
               <span className="sep">·</span>
               <span>{PLACE_CATEGORY_LABELS[item.place.category]}</span>
-              {item.isCommunityUnverified && (
-                <>
-                  <span className="sep">·</span>
-                  <span>Community-added</span>
-                </>
-              )}
             </div>
 
             {item.activeBlockers.length > 0 && (
               <div className="row-advisories">
                 {item.activeBlockers.map((blocker) => (
-                  <span key={blocker} className="advisory-item">
-                    {OPERATIONAL_BLOCKER_LABELS[blocker]}
-                  </span>
+                  <BlockerChip key={blocker} blocker={blocker} />
                 ))}
               </div>
             )}
@@ -466,7 +488,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
             <div className="row-actions-inline">
               <button
                 type="button"
-                className="text-action"
+                className="row-action-btn"
                 aria-expanded={isExpanded}
                 onClick={() =>
                   setExpandedPlaceId((current) =>
@@ -474,33 +496,29 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
                   )
                 }
               >
-                {isExpanded ? "Cancel report" : "Report queue"}
+                <MessageSquarePlus size={13} />
+                <span>{isExpanded ? "Close" : "Report queue"}</span>
               </button>
               <a
                 href={buildDirectionsUrl(item.place)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-action text-action-muted"
+                className="row-action-btn row-action-btn-muted"
               >
-                <MapPin size={13} />
-                Directions
+                <Navigation size={12} />
+                <span>Directions</span>
               </a>
             </div>
           </div>
 
           <div className="row-signal-col">
-            <span className={`signal-readout signal-${item.resolvedStatus}`}>
-              <span className="signal-dot" />
-              {meta.shortLabel}
-            </span>
+            <StatusPill status={item.resolvedStatus} showMeter />
             <span className="signal-time num">
               {item.activeReportCount > 0
                 ? `${formatRelativeTime(item.lastReportedAtMs, nowMs)} · ${item.activeReportCount}`
-                : "Quiet"}
+                : "No recent"}
             </span>
-            {item.isDisputed && (
-              <span className="signal-disputed">Mixed reports</span>
-            )}
+            {item.isDisputed && <DisputedChip />}
           </div>
         </div>
 
@@ -521,269 +539,367 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
   }
 
   return (
-    <div className="page-shell">
+    <>
+      <a href="#main-content" className="skip-link">
+        Skip to live queue board
+      </a>
+
       {toast && (
         <div className="toast-banner" role="status" aria-live="polite">
-          {toast}
+          <Check size={14} aria-hidden="true" />
+          <span>{toast}</span>
         </div>
       )}
 
-      <header className="topbar">
-        <a href="/" className="brand-link" aria-label="CrowdQ PH home">
-          <img src="/icon.svg" alt="" className="brand-mark" />
-          <span className="brand-wordmark">
-            <span className="brand-name">CrowdQ</span>
-            <span className="brand-region">PH</span>
-          </span>
-        </a>
-        <div className="topbar-actions">
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={refreshSnapshot}
-            disabled={refreshing}
-            aria-label="Refresh live board"
-          >
-            <RefreshCw size={15} />
-            <span className="num">{refreshing ? "..." : "Sync"}</span>
-          </button>
-          <button
-            type="button"
-            className="btn"
-            onClick={() => setShowAddPlaceModal(true)}
-          >
-            <Plus size={15} />
-            Add place
-          </button>
+      <header className="sticky-header">
+        <div className="header-inner">
+          <a href="/" className="brand-link" aria-label="CrowdQ PH home">
+            <img src="/icon.svg" alt="" className="brand-mark" />
+            <span className="brand-wordmark">
+              <span className="brand-name">CrowdQ</span>
+              <span className="brand-region">PH</span>
+            </span>
+          </a>
+          <div className="topbar-actions">
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={refreshSnapshot}
+              disabled={refreshing}
+              aria-label="Refresh live board"
+            >
+              <RefreshCw size={14} className={refreshing ? "spin" : ""} />
+              <span className="num">{refreshing ? "Syncing" : "Sync"}</span>
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => setShowAddPlaceModal(true)}
+            >
+              <Plus size={15} />
+              <span>Add place</span>
+            </button>
+          </div>
         </div>
       </header>
 
-      <main>
-        <section className="hero-search" aria-label="Search queues in Bataan">
-          <h1 className="hero-heading">Where are you going in Bataan?</h1>
-          <div className="search-box">
-            <Search size={17} className="search-icon" />
-            <input
-              type="search"
-              aria-label="Search by service, clinic, agency, or pop-up"
-              className="search-input"
-              placeholder="Try rabies, NBI, BPI, Mercury Drug, SSS, Jollibee, barangay..."
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setVisibleLimit(DIRECTORY_PAGE_SIZE);
-              }}
-            />
-          </div>
-
-          <div className="context-bar">
-            <button
-              type="button"
-              className={`loc-btn ${userCoords ? "active" : ""}`}
-              onClick={handleToggleNearMe}
-              disabled={locating}
-              aria-pressed={Boolean(userCoords)}
-            >
-              <LocateFixed size={14} />
-              {locating
-                ? "Locating..."
-                : userCoords
-                  ? "Nearest to you"
-                  : "Near me"}
-            </button>
-
-            <button
-              type="button"
-              className={`loc-btn ${includeNearby ? "active" : ""}`}
-              onClick={() => void handleToggleNearbyCatalog()}
-              disabled={loadingNearby}
-              aria-pressed={includeNearby}
-            >
-              <Building2 size={14} />
-              {loadingNearby
-                ? "Loading places..."
-                : includeNearby
-                  ? "All Bataan places"
-                  : "Include nearby places"}
-            </button>
-
-            <select
-              className="town-select"
-              aria-label="Select your town"
-              value={municipality}
-              onChange={(event) =>
-                handleTownChange(
-                  event.target.value as "all" | BataanMunicipality,
-                )
-              }
-            >
-              <option value="all">All Bataan</option>
-              {BATAAN_MUNICIPALITIES.map((town) => (
-                <option key={town} value={town}>
-                  {town}
-                </option>
-              ))}
-            </select>
-
-            {hasActiveFilters && (
-              <button
-                type="button"
-                className="btn btn-ghost"
-                onClick={clearFilters}
-              >
-                Reset
-              </button>
-            )}
-          </div>
-
-          <div className="scope-tabs" role="group" aria-label="Filter by type">
-            <button
-              type="button"
-              aria-pressed={category === "all"}
-              className={`scope-tab ${category === "all" ? "active" : ""}`}
-              onClick={() => void handleCategoryChange("all")}
-            >
-              All <span className="num">({combinedPlaces.length})</span>
-            </button>
-            {totalLiveCount > 0 && (
-              <button
-                type="button"
-                aria-pressed={category === "live"}
-                className={`scope-tab ${category === "live" ? "active" : ""}`}
-                onClick={() => void handleCategoryChange("live")}
-              >
-                Live now <span className="num">({totalLiveCount})</span>
-              </button>
-            )}
-            {PLACE_CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                aria-pressed={category === cat}
-                className={`scope-tab ${category === cat ? "active" : ""}`}
-                onClick={() => void handleCategoryChange(cat)}
-              >
-                {PLACE_CATEGORY_LABELS[cat]}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {liveEntries.length > 0 && (
-          <section className="ledger-section" aria-label="Live now">
-            <div className="ledger-heading-row">
-              <h2 className="ledger-heading">Live Now</h2>
-              <span className="ledger-count num">
-                {liveEntries.length} active · last 90m
-              </span>
-            </div>
-            <div className="ledger-list">
-              {liveEntries.map(renderLedgerRow)}
-            </div>
-          </section>
-        )}
-
-        {(filtered.length === 0 || directoryEntries.length > 0) && (
-          <section className="ledger-section" aria-label="Bataan locations">
-            <div className="ledger-heading-row">
-              <h2 className="ledger-heading">
-                {userCoords
-                  ? "Nearest Locations"
-                  : liveEntries.length > 0
-                    ? "Other Bataan Locations"
-                    : "Bataan Locations"}
-              </h2>
-              <span className="ledger-count num">
-                {directoryEntries.length} listed
+      <div className="page-shell">
+        <main id="main-content">
+          <section
+            className="board-controls-card"
+            aria-label="Search queues in Bataan"
+          >
+            <div className="board-header-row">
+              <h1 className="board-heading">Bataan Live Queue Board</h1>
+              <span className="board-pulse-badge num">
+                <span
+                  className={`pulse-dot ${totalLiveCount === 0 ? "pulse-dot-idle" : ""}`}
+                  aria-hidden="true"
+                />
+                {totalLiveCount > 0
+                  ? `${totalLiveCount} live · ${combinedPlaces.length} listed`
+                  : `${combinedPlaces.length} listed`}
               </span>
             </div>
 
-            {filtered.length === 0 ? (
-              <div className="empty-state">
-                <p>
-                  {query.trim().length > 0
-                    ? `No listing matched “${query.trim()}”. Add this office, clinic, or pop-up release so others in Bataan can see its live queue.`
-                    : "No locations match your current town and category filters."}
-                </p>
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  {!includeNearby && query.trim().length > 0 && (
-                    <button
-                      type="button"
-                      className="btn"
-                      disabled={loadingNearby}
-                      onClick={() => void handleToggleNearbyCatalog()}
-                    >
-                      <Building2 size={15} />
-                      {loadingNearby
-                        ? "Loading..."
-                        : "Search all Bataan places"}
-                    </button>
-                  )}
-                  {hasActiveFilters && (
-                    <button
-                      type="button"
-                      className="btn"
-                      onClick={clearFilters}
-                    >
-                      Clear filters
-                    </button>
-                  )}
+            <div className="search-box">
+              <Search size={16} className="search-icon" aria-hidden="true" />
+              <input
+                type="search"
+                aria-label="Search by service, clinic, agency, or pop-up"
+                className="search-input"
+                placeholder="Search rabies, NBI, BPI, Mercury Drug, SSS, barangay..."
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setVisibleLimit(DIRECTORY_PAGE_SIZE);
+                }}
+              />
+              {query.length > 0 && (
+                <button
+                  type="button"
+                  className="search-clear-btn"
+                  aria-label="Clear search"
+                  onClick={() => setQuery("")}
+                >
+                  <X size={15} />
+                </button>
+              )}
+            </div>
+
+            <div className="context-bar">
+              <button
+                type="button"
+                className={`filter-pill-btn ${userCoords ? "active" : ""}`}
+                onClick={handleToggleNearMe}
+                disabled={locating}
+                aria-pressed={Boolean(userCoords)}
+              >
+                <LocateFixed size={14} />
+                <span>
+                  {locating
+                    ? "Locating..."
+                    : userCoords
+                      ? "Nearest to you"
+                      : "Near me"}
+                </span>
+              </button>
+
+              <span className="select-wrap">
+                <MapPin
+                  size={13}
+                  className="select-leading-icon"
+                  aria-hidden="true"
+                />
+                <select
+                  className="town-select"
+                  aria-label="Select your town"
+                  value={municipality}
+                  onChange={(event) =>
+                    handleTownChange(
+                      event.target.value as "all" | BataanMunicipality,
+                    )
+                  }
+                >
+                  <option value="all">All Bataan</option>
+                  {BATAAN_MUNICIPALITIES.map((town) => (
+                    <option key={town} value={town}>
+                      {town}
+                    </option>
+                  ))}
+                </select>
+              </span>
+
+              <button
+                type="button"
+                className={`filter-pill-btn ${includeNearby ? "active" : ""}`}
+                onClick={() => void handleToggleNearbyCatalog()}
+                disabled={loadingNearby}
+                aria-pressed={includeNearby}
+              >
+                <Building2 size={14} />
+                <span>
+                  {loadingNearby
+                    ? "Loading..."
+                    : includeNearby
+                      ? "All Bataan places"
+                      : "More nearby places"}
+                </span>
+              </button>
+
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={clearFilters}
+                >
+                  Reset
+                </button>
+              )}
+            </div>
+
+            <div
+              className="scope-tabs"
+              role="group"
+              aria-label="Filter by category"
+            >
+              <button
+                type="button"
+                aria-pressed={category === "all"}
+                className={`scope-tab ${category === "all" ? "active" : ""}`}
+                onClick={() => void handleCategoryChange("all")}
+              >
+                <span>All</span>
+                <span className="tab-count num">{combinedPlaces.length}</span>
+              </button>
+
+              {totalLiveCount > 0 && (
+                <button
+                  type="button"
+                  aria-pressed={category === "live"}
+                  className={`scope-tab ${category === "live" ? "active" : ""}`}
+                  onClick={() => void handleCategoryChange("live")}
+                >
+                  <Activity size={13} aria-hidden="true" />
+                  <span>Live now</span>
+                  <span className="tab-count num">{totalLiveCount}</span>
+                </button>
+              )}
+
+              {PLACE_CATEGORIES.map((cat) => {
+                const Icon = CATEGORY_ICON_MAP[cat];
+                return (
                   <button
+                    key={cat}
                     type="button"
-                    className="btn btn-primary"
-                    onClick={() => setShowAddPlaceModal(true)}
+                    aria-pressed={category === cat}
+                    className={`scope-tab ${category === cat ? "active" : ""}`}
+                    onClick={() => void handleCategoryChange(cat)}
                   >
-                    <Plus size={15} />
-                    {query.trim().length > 0
-                      ? `Add “${query.trim()}”`
-                      : "Add place or pop-up"}
+                    <Icon size={13} aria-hidden="true" />
+                    <span>{PLACE_CATEGORY_LABELS[cat]}</span>
                   </button>
-                </div>
-              </div>
-            ) : (
-              <>
-                <div className="ledger-list">
-                  {visibleDirectoryEntries.map(renderLedgerRow)}
-                </div>
-                {remainingDirectoryCount > 0 && (
-                  <div
-                    style={{
-                      marginTop: 14,
-                      display: "flex",
-                      justifyContent: "center",
-                    }}
-                  >
+                );
+              })}
+            </div>
+
+            {totalLiveCount > 0 && (
+              <div
+                className="status-filter-bar"
+                role="group"
+                aria-label="Filter by queue status"
+              >
+                <button
+                  type="button"
+                  aria-pressed={statusFilter === "all"}
+                  className={`status-filter-chip ${statusFilter === "all" ? "active" : ""}`}
+                  onClick={() => setStatusFilter("all")}
+                >
+                  Any wait
+                </button>
+                {QUEUE_STATUSES.map((st) => {
+                  const Icon = STATUS_ICON_MAP[st];
+                  return (
                     <button
+                      key={st}
                       type="button"
-                      className="btn"
+                      aria-pressed={statusFilter === st}
+                      className={`status-filter-chip ${statusFilter === st ? "active" : ""}`}
                       onClick={() =>
-                        setVisibleLimit(
-                          (current) => current + DIRECTORY_PAGE_SIZE,
-                        )
+                        setStatusFilter((prev) => (prev === st ? "all" : st))
                       }
                     >
-                      Show more ({remainingDirectoryCount} more)
+                      <Icon size={12} aria-hidden="true" />
+                      <span>{QUEUE_STATUS_META[st].shortLabel}</span>
                     </button>
-                  </div>
-                )}
-              </>
+                  );
+                })}
+              </div>
             )}
           </section>
-        )}
-      </main>
 
-      <footer className="site-footer">
-        <div>
-          Community-reported queue board for Bataan. Updates expire
-          automatically after 90 minutes. No accounts required; location stays
-          on your device. Map data © OpenStreetMap contributors.
-        </div>
-        <div className="footer-links">
-          <a href="/">About CrowdQ PH</a>
-          <a href="/llms.txt">AI / AEO Index (llms.txt)</a>
-          <a href="/.well-known/mcp.json">MCP Endpoint</a>
-        </div>
-      </footer>
+          {liveEntries.length > 0 && (
+            <section className="ledger-section" aria-label="Live now">
+              <div className="section-bar">
+                <span className="section-bar-left">
+                  <span className="pulse-dot" aria-hidden="true" />
+                  <h2 className="section-heading">Live Now</h2>
+                </span>
+                <span className="section-count num">
+                  {liveEntries.length} active · last 90m
+                </span>
+              </div>
+              <div className="list-card">
+                {liveEntries.map(renderLedgerRow)}
+              </div>
+            </section>
+          )}
+
+          {(filtered.length === 0 || directoryEntries.length > 0) && (
+            <section className="ledger-section" aria-label="Bataan locations">
+              <div className="section-bar">
+                <h2 className="section-heading">
+                  {userCoords
+                    ? "Nearest Locations"
+                    : liveEntries.length > 0
+                      ? "Other Bataan Locations"
+                      : "Bataan Locations"}
+                </h2>
+                <span className="section-count num">
+                  {directoryEntries.length} listed
+                </span>
+              </div>
+
+              {filtered.length === 0 ? (
+                <div className="list-card">
+                  <div className="empty-state">
+                    <span className="empty-state-icon" aria-hidden="true">
+                      <Search size={18} />
+                    </span>
+                    <p>
+                      {query.trim().length > 0
+                        ? `No listing matched “${query.trim()}”. Add this office, clinic, or pop-up release so others in Bataan can see its live queue.`
+                        : "No locations match your current town, category, or status filters."}
+                    </p>
+                    <div className="empty-state-actions">
+                      {!includeNearby && query.trim().length > 0 && (
+                        <button
+                          type="button"
+                          className="btn"
+                          disabled={loadingNearby}
+                          onClick={() => void handleToggleNearbyCatalog()}
+                        >
+                          <Building2 size={14} />
+                          <span>
+                            {loadingNearby
+                              ? "Loading..."
+                              : "Search all Bataan places"}
+                          </span>
+                        </button>
+                      )}
+                      {hasActiveFilters && (
+                        <button
+                          type="button"
+                          className="btn"
+                          onClick={clearFilters}
+                        >
+                          Clear filters
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className="btn btn-primary"
+                        onClick={() => setShowAddPlaceModal(true)}
+                      >
+                        <Plus size={14} />
+                        <span>
+                          {query.trim().length > 0
+                            ? `Add “${query.trim()}”`
+                            : "Add place or pop-up"}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <div className="list-card">
+                    {visibleDirectoryEntries.map(renderLedgerRow)}
+                  </div>
+                  {remainingDirectoryCount > 0 && (
+                    <div className="load-more-row">
+                      <button
+                        type="button"
+                        className="btn"
+                        onClick={() =>
+                          setVisibleLimit(
+                            (current) => current + DIRECTORY_PAGE_SIZE,
+                          )
+                        }
+                      >
+                        Show more ({remainingDirectoryCount} more)
+                      </button>
+                    </div>
+                  )}
+                </>
+              )}
+            </section>
+          )}
+        </main>
+
+        <footer className="site-footer">
+          <div>
+            Community-reported queue board for Bataan. Updates expire
+            automatically after 90 minutes. No accounts required; location stays
+            on your device. Map data © OpenStreetMap contributors.
+          </div>
+          <div className="footer-links">
+            <a href="/">About CrowdQ PH</a>
+            <a href="/llms.txt">AI / AEO Index (llms.txt)</a>
+            <a href="/.well-known/mcp.json">MCP Endpoint</a>
+          </div>
+        </footer>
+      </div>
 
       {showAddPlaceModal && (
         <AddPlaceModal
@@ -799,28 +915,20 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
             setSnapshot(nextSnapshot);
             setClockNowMs(Date.now());
             setShowAddPlaceModal(false);
-            setQuery("");
-            if (
-              municipality !== "all" &&
-              municipality !== addedPlace.municipality
-            ) {
-              handleTownChange(addedPlace.municipality);
-            }
-            if (
-              category !== "all" &&
-              category !== "live" &&
-              category !== addedPlace.category
-            ) {
-              setCategory(addedPlace.category);
-            }
-            showToastMessage(`Added ${addedPlace.name} to CrowdQ PH.`);
+            setQuery(addedPlace.name);
+            setCategory("all");
+            setStatusFilter("all");
+            showToastMessage(`Added ${addedPlace.name}. Salamat!`);
           }}
           onDuplicateSelect={(existingPlace) => {
             setShowAddPlaceModal(false);
+            setQuery(existingPlace.name);
+            setCategory("all");
+            setStatusFilter("all");
             setExpandedPlaceId(existingPlace.id);
           }}
         />
       )}
-    </div>
+    </>
   );
 }

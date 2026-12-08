@@ -1,8 +1,18 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, MapPin, RefreshCw, Share2 } from "lucide-react";
+import {
+  ArrowLeft,
+  Check,
+  Clock,
+  Flame,
+  Info,
+  MapPin,
+  MessageSquarePlus,
+  Navigation,
+  RefreshCw,
+  Share2,
+} from "lucide-react";
 import { buildDirectionsUrl } from "@/domain/geo";
 import {
-  OPERATIONAL_BLOCKER_LABELS,
   PLACE_CATEGORY_LABELS,
   QUEUE_STATUS_META,
   type BoardSnapshot,
@@ -10,6 +20,12 @@ import {
 } from "@/domain/types";
 import { InlineReportShelf } from "./InlineReportShelf";
 import { formatRelativeTime } from "./client-utils";
+import {
+  BlockerChip,
+  CategoryIconBadge,
+  DisputedChip,
+  StatusPill,
+} from "./visual-cues";
 
 interface PlaceDetailViewProps {
   initialPlaceSnapshot: PlaceSnapshot;
@@ -92,202 +108,224 @@ export function PlaceDetailView({
   }
 
   return (
-    <div className="page-shell">
+    <>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
       {toast && (
         <div className="toast-banner" role="status" aria-live="polite">
-          {toast}
+          <Check size={14} aria-hidden="true" />
+          <span>{toast}</span>
         </div>
       )}
 
-      <header className="topbar">
-        <a href="/board" className="btn btn-ghost">
-          <ArrowLeft size={15} />
-          All Locations
-        </a>
-        <div className="topbar-actions">
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={handleRefresh}
-            disabled={refreshing}
-            aria-label="Refresh location status"
-          >
-            <RefreshCw size={15} />
-            <span className="num">{refreshing ? "..." : "Sync"}</span>
-          </button>
-          <button type="button" className="btn" onClick={handleShare}>
-            <Share2 size={15} />
-            Share
-          </button>
+      <header className="sticky-header">
+        <div className="header-inner">
+          <a href="/board" className="btn btn-ghost">
+            <ArrowLeft size={15} />
+            <span>Live Board</span>
+          </a>
+          <div className="topbar-actions">
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={handleRefresh}
+              disabled={refreshing}
+              aria-label="Refresh location status"
+            >
+              <RefreshCw size={14} className={refreshing ? "spin" : ""} />
+              <span>{refreshing ? "Syncing" : "Sync"}</span>
+            </button>
+            <button type="button" className="btn" onClick={handleShare}>
+              <Share2 size={14} />
+              <span>Share</span>
+            </button>
+          </div>
         </div>
       </header>
 
-      <main>
-        <section className="detail-header-block">
-          <h1 className="detail-title">{place.name}</h1>
-          <div className="row-sub" style={{ marginBottom: 12 }}>
-            <span>{place.municipality}</span>
-            <span className="sep">·</span>
-            <span>{PLACE_CATEGORY_LABELS[place.category]}</span>
-            {placeSnapshot.isCommunityUnverified && (
-              <>
-                <span className="sep">·</span>
-                <span>Community-added</span>
-              </>
-            )}
-            {placeSnapshot.isDisputed && (
-              <>
-                <span className="sep">·</span>
-                <span className="signal-disputed">Mixed reports</span>
-              </>
-            )}
-          </div>
+      <div className="page-shell">
+        <main id="main-content">
+          <section className="detail-hero-card" aria-label="Current status">
+            <div className="detail-hero-top">
+              <CategoryIconBadge category={place.category} size="lg" />
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <h1 className="detail-title">{place.name}</h1>
+                <div className="row-sub">
+                  <span>{place.municipality}</span>
+                  <span className="sep">·</span>
+                  <span>{PLACE_CATEGORY_LABELS[place.category]}</span>
+                  {placeSnapshot.isCommunityUnverified && (
+                    <span className="community-tag">Community-added</span>
+                  )}
+                </div>
+              </div>
+            </div>
 
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 12,
-              flexWrap: "wrap",
-            }}
-          >
-            <span
-              className={`signal-readout signal-${placeSnapshot.resolvedStatus}`}
-            >
-              <span className="signal-dot" />
-              {meta.label}
-            </span>
-            <span className="signal-time num">
-              {placeSnapshot.activeReportCount > 0
-                ? `${placeSnapshot.activeReportCount} report${placeSnapshot.activeReportCount === 1 ? "" : "s"} · updated ${formatRelativeTime(placeSnapshot.lastReportedAtMs, nowMs)}`
-                : "No updates in the last 90 minutes"}
-            </span>
-          </div>
+            <div className="detail-status-strip">
+              <StatusPill
+                status={placeSnapshot.resolvedStatus}
+                variant="full"
+                showMeter
+              />
+              {placeSnapshot.isDisputed && <DisputedChip />}
+              <span className="signal-time num">
+                {placeSnapshot.activeReportCount > 0
+                  ? `${placeSnapshot.activeReportCount} report${placeSnapshot.activeReportCount === 1 ? "" : "s"} · updated ${formatRelativeTime(placeSnapshot.lastReportedAtMs, nowMs)}`
+                  : "No updates in the last 90 minutes"}
+              </span>
+            </div>
 
-          {placeSnapshot.activeBlockers.length > 0 && (
-            <div className="row-advisories" style={{ marginTop: 10 }}>
-              {placeSnapshot.activeBlockers.map((blocker) => (
-                <span key={blocker} className="advisory-item">
-                  {OPERATIONAL_BLOCKER_LABELS[blocker]}
+            {placeSnapshot.activeBlockers.length > 0 && (
+              <div className="row-advisories" style={{ marginTop: 10 }}>
+                {placeSnapshot.activeBlockers.map((blocker) => (
+                  <BlockerChip key={blocker} blocker={blocker} />
+                ))}
+              </div>
+            )}
+
+            <div className="detail-cta-row">
+              <button
+                type="button"
+                className="btn btn-primary"
+                aria-expanded={showComposer}
+                onClick={() => setShowComposer((prev) => !prev)}
+              >
+                <MessageSquarePlus size={15} />
+                <span>
+                  {showComposer ? "Close report form" : "Report queue status"}
                 </span>
-              ))}
+              </button>
+              <a
+                href={buildDirectionsUrl(place)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn"
+              >
+                <Navigation size={14} />
+                <span>Directions</span>
+              </a>
             </div>
-          )}
 
-          <div
-            style={{ display: "flex", gap: 8, marginTop: 14, flexWrap: "wrap" }}
-          >
-            <button
-              type="button"
-              className="btn btn-primary"
-              aria-expanded={showComposer}
-              onClick={() => setShowComposer((prev) => !prev)}
-            >
-              {showComposer ? "Close report form" : "Report queue status"}
-            </button>
-            <a
-              href={buildDirectionsUrl(place)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn"
-            >
-              <MapPin size={15} />
-              Directions
-            </a>
-          </div>
+            {showComposer && (
+              <InlineReportShelf
+                place={place}
+                onCancel={() => setShowComposer(false)}
+                onSuccess={(nextBoard: BoardSnapshot) => {
+                  const refreshed = nextBoard.places.find(
+                    (item) => item.place.id === place.id,
+                  );
+                  if (refreshed) {
+                    setPlaceSnapshot(refreshed);
+                  }
+                  setNowMs(Date.now());
+                  setShowComposer(false);
+                  showToastMessage("Live status updated. Salamat!");
+                }}
+              />
+            )}
+          </section>
 
-          {showComposer && (
-            <InlineReportShelf
-              place={place}
-              onCancel={() => setShowComposer(false)}
-              onSuccess={(nextBoard: BoardSnapshot) => {
-                const refreshed = nextBoard.places.find(
-                  (item) => item.place.id === place.id,
-                );
-                if (refreshed) {
-                  setPlaceSnapshot(refreshed);
-                }
-                setNowMs(Date.now());
-                setShowComposer(false);
-                showToastMessage("Live status updated. Salamat!");
-              }}
-            />
-          )}
-        </section>
-
-        <section className="detail-meta-grid" aria-label="Location details">
-          <div>
-            <div className="meta-label">Address / Landmark</div>
-            <div className="meta-value">
-              {place.address || `${place.municipality}, Bataan`}
+          <section className="detail-info-grid" aria-label="Location details">
+            <div className="info-tile">
+              <span className="info-tile-icon" aria-hidden="true">
+                <MapPin size={15} />
+              </span>
+              <div>
+                <div className="meta-label">Address / Landmark</div>
+                <div className="meta-value">
+                  {place.address || `${place.municipality}, Bataan`}
+                </div>
+              </div>
             </div>
-          </div>
-          <div>
-            <div className="meta-label">Typical Hours</div>
-            <div className="meta-value">{place.typicalHours}</div>
-          </div>
-          <div>
-            <div className="meta-label">Usual Peak Window</div>
-            <div className="meta-value">{place.typicalPeak}</div>
-          </div>
-          {place.notes && (
-            <div>
-              <div className="meta-label">Helpful Reminder</div>
-              <div className="meta-value">{place.notes}</div>
-            </div>
-          )}
-        </section>
 
-        <section className="ledger-section" aria-label="Recent reports">
-          <div className="ledger-heading-row">
-            <h2 className="ledger-heading">Recent Crowd Reports</h2>
-            <span className="ledger-count num">Last 90 minutes</span>
-          </div>
-
-          {placeSnapshot.recentReports.length === 0 ? (
-            <div className="empty-state">
-              <p>
-                No one has checked in here during the last 90 minutes. If you
-                are here right now, post a quick status so others can plan their
-                trip.
-              </p>
+            <div className="info-tile">
+              <span className="info-tile-icon" aria-hidden="true">
+                <Clock size={15} />
+              </span>
+              <div>
+                <div className="meta-label">Typical Hours</div>
+                <div className="meta-value">{place.typicalHours}</div>
+              </div>
             </div>
-          ) : (
-            <div className="ledger-list">
-              {placeSnapshot.recentReports.map((report) => {
-                const reportMeta = QUEUE_STATUS_META[report.status];
-                return (
-                  <div key={report.id} className="timeline-row">
-                    <div className="timeline-row-top">
-                      <span
-                        className={`signal-readout signal-${report.status}`}
-                      >
-                        <span className="signal-dot" />
-                        {reportMeta.shortLabel}
-                      </span>
-                      <span className="signal-time num">
-                        {formatRelativeTime(report.createdAtMs, nowMs)}
-                      </span>
-                    </div>
-                    {report.blockers.length > 0 && (
-                      <div className="row-advisories">
-                        {report.blockers.map((blocker) => (
-                          <span key={blocker} className="advisory-item">
-                            {OPERATIONAL_BLOCKER_LABELS[blocker]}
-                          </span>
-                        ))}
+
+            <div className="info-tile">
+              <span className="info-tile-icon" aria-hidden="true">
+                <Flame size={15} />
+              </span>
+              <div>
+                <div className="meta-label">Usual Peak Window</div>
+                <div className="meta-value">{place.typicalPeak}</div>
+              </div>
+            </div>
+
+            {place.notes && (
+              <div className="info-tile">
+                <span className="info-tile-icon" aria-hidden="true">
+                  <Info size={15} />
+                </span>
+                <div>
+                  <div className="meta-label">Helpful Reminder</div>
+                  <div className="meta-value">{place.notes}</div>
+                </div>
+              </div>
+            )}
+          </section>
+
+          <section className="ledger-section" aria-label="Recent reports">
+            <div className="section-bar">
+              <h2 className="section-heading">Recent Crowd Reports</h2>
+              <span className="section-count num">Last 90 minutes</span>
+            </div>
+
+            <div className="list-card">
+              {placeSnapshot.recentReports.length === 0 ? (
+                <div className="empty-state">
+                  <span className="empty-state-icon" aria-hidden="true">
+                    <Clock size={18} />
+                  </span>
+                  <p>
+                    No one has checked in here during the last 90 minutes. If
+                    you are here right now, post a quick status so others can
+                    plan their trip.
+                  </p>
+                </div>
+              ) : (
+                <div className="timeline-list">
+                  {placeSnapshot.recentReports.map((report) => (
+                    <div key={report.id} className="timeline-row">
+                      <div className="timeline-rail" aria-hidden="true">
+                        <span
+                          className={`timeline-dot timeline-dot-${report.status}`}
+                        />
                       </div>
-                    )}
-                    {report.note && (
-                      <p className="row-note-line">“{report.note}”</p>
-                    )}
-                  </div>
-                );
-              })}
+                      <div>
+                        <div className="timeline-row-top">
+                          <StatusPill status={report.status} showMeter />
+                          <span className="signal-time num">
+                            {formatRelativeTime(report.createdAtMs, nowMs)}
+                          </span>
+                        </div>
+                        {report.blockers.length > 0 && (
+                          <div className="row-advisories">
+                            {report.blockers.map((blocker) => (
+                              <BlockerChip key={blocker} blocker={blocker} />
+                            ))}
+                          </div>
+                        )}
+                        {report.note && (
+                          <p className="row-note-line">“{report.note}”</p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
-        </section>
-      </main>
-    </div>
+          </section>
+        </main>
+      </div>
+    </>
   );
 }

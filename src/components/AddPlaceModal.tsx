@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { MapPinPlus, X } from "lucide-react";
 import {
   BATAAN_MUNICIPALITIES,
   OPERATIONAL_BLOCKER_LABELS,
@@ -16,6 +16,7 @@ import {
   type QueueStatus,
 } from "@/domain/types";
 import { getOrCreateClientToken } from "./client-utils";
+import { BLOCKER_ICON_MAP, STATUS_ICON_MAP } from "./visual-cues";
 
 interface AddPlaceModalProps {
   initialQuery?: string;
@@ -160,11 +161,19 @@ export function AddPlaceModal({
     >
       <div className="modal-sheet">
         <div className="modal-header">
-          <h2 className="modal-title">Add Place or Pop-Up Release</h2>
+          <div className="modal-title-group">
+            <span
+              className="cat-badge cat-badge-sm cat-tone-health"
+              aria-hidden="true"
+            >
+              <MapPinPlus size={14} strokeWidth={2} />
+            </span>
+            <h2 className="modal-title">Add Place or Pop-Up Release</h2>
+          </div>
           <button
             ref={closeButtonRef}
             type="button"
-            className="btn btn-ghost"
+            className="btn btn-ghost btn-icon-only"
             onClick={onClose}
             aria-label="Close"
           >
@@ -178,7 +187,7 @@ export function AddPlaceModal({
             {duplicatePlace && (
               <button
                 type="button"
-                className="btn"
+                className="btn btn-sm"
                 style={{ marginTop: 8 }}
                 onClick={() => onDuplicateSelect(duplicatePlace)}
               >
@@ -205,7 +214,7 @@ export function AddPlaceModal({
             />
           </div>
 
-          <div className="two-col-row" style={{ marginBottom: 12 }}>
+          <div className="two-col-row">
             <div className="field-group" style={{ marginBottom: 0 }}>
               <label className="field-label" htmlFor="place-municipality">
                 Town / City
@@ -256,7 +265,7 @@ export function AddPlaceModal({
               type="text"
               className="text-input"
               maxLength={140}
-              placeholder="e.g., ayuda, cash out, police clearance, anti-rabies, requirements"
+              placeholder="e.g., ayuda, cash out, police clearance, anti-rabies"
               value={tagsText}
               onChange={(event) => setTagsText(event.target.value)}
             />
@@ -278,14 +287,7 @@ export function AddPlaceModal({
           </div>
 
           <div className="field-group">
-            <label
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                cursor: "pointer",
-              }}
-            >
+            <label className="checkbox-row">
               <input
                 type="checkbox"
                 checked={includeStatus}
@@ -305,6 +307,7 @@ export function AddPlaceModal({
                 >
                   {QUEUE_STATUSES.map((option) => {
                     const meta = QUEUE_STATUS_META[option];
+                    const Icon = STATUS_ICON_MAP[option];
                     const isSelected = status === option;
                     return (
                       <button
@@ -314,8 +317,17 @@ export function AddPlaceModal({
                         className={`status-choice ${isSelected ? `selected-${option}` : ""}`}
                         onClick={() => setStatus(option)}
                       >
-                        <strong>{meta.shortLabel}</strong>
-                        <span>{meta.description}</span>
+                        <span className="status-choice-top">
+                          <Icon
+                            size={14}
+                            strokeWidth={2.2}
+                            aria-hidden="true"
+                          />
+                          <span>{meta.shortLabel}</span>
+                        </span>
+                        <span className="status-choice-desc">
+                          {meta.description}
+                        </span>
                       </button>
                     );
                   })}
@@ -330,6 +342,7 @@ export function AddPlaceModal({
                   aria-label="Operational advisories"
                 >
                   {OPERATIONAL_BLOCKERS.map((blocker) => {
+                    const Icon = BLOCKER_ICON_MAP[blocker];
                     const selected = blockers.includes(blocker);
                     return (
                       <button
@@ -339,7 +352,8 @@ export function AddPlaceModal({
                         className={`blocker-btn ${selected ? "selected" : ""}`}
                         onClick={() => toggleBlocker(blocker)}
                       >
-                        {OPERATIONAL_BLOCKER_LABELS[blocker]}
+                        <Icon size={12} strokeWidth={2} aria-hidden="true" />
+                        <span>{OPERATIONAL_BLOCKER_LABELS[blocker]}</span>
                       </button>
                     );
                   })}
@@ -366,7 +380,7 @@ export function AddPlaceModal({
 
           <button
             type="submit"
-            className="btn btn-primary"
+            className="btn btn-primary btn-lg"
             style={{ width: "100%" }}
             disabled={submitting}
           >

@@ -6,8 +6,8 @@ CrowdQ PH is a real-time, crowdsourced queue and service availability board for 
 
 ### 1. Live Queue Board & Universal Discovery
 
-- **Landing page & live preview (`/`)**: Editorial marketing landing page with live server-rendered Bataan departure board preview, workflow overview, semantic queue signal reference, province-wide category/municipality coverage links, and Counter-Stub Q brand specimen; redirects legacy `/?q=...` queries to `/board?q=...`.
-- **Board view (`/board`)**: Displays live queue statuses grouped into **Live Now** (places with reports in the last 90 minutes) and **Bataan Locations** (remaining directory), supporting `?q=`, `?town=`, and `?category=` deep links.
+- **Landing page & live preview (`/`)**: Soft minimalist landing page with sticky navigation, live server-rendered Bataan board preview with category icons and status pills, 4-card bento overview, 3-step workflow, visual queue signal and advisory reference, province-wide category/municipality coverage cards, and Counter-Stub Q brand specimen; redirects legacy `/?q=...` queries to `/board?q=...`.
+- **Board view (`/board`)**: Compact card-grouped live queue board grouped into **Live Now** (places with reports in the last 90 minutes) and **Bataan Locations** (remaining directory), supporting `?q=`, `?town=`, and `?category=` deep links, quick queue-status filter chips, and search clear control.
 - **Universal intent search**: Matches queries across place name, municipality, address, category label, service tags (e.g., `rabies`, `nbi`, `police clearance`, `sss`, `ayuda`), and latest crowd note.
 - **Location & town filtering**:
   - Client-side **Near me** toggle using browser Geolocation API and Haversine distance sorting (coordinates stay on-device), automatically loading the OpenStreetMap Bataan nearby establishment catalog.
@@ -16,7 +16,7 @@ CrowdQ PH is a real-time, crowdsourced queue and service availability board for 
   - **Category tabs**: `All`, `Live now`, `Health & Pharmacies`, `Gov Agencies`, `City & Municipal`, `Barangay Halls`, `Pop-Up & Releases`, `Banks & ATMs`, `Groceries & Food`, and `Transport Hubs`.
 - **Manual sync & relative clocks**: Live refresh via `GET /api/snapshot` and 30-second client-side timestamp updates.
 - **Outbound directions**: Direct Google Maps search/coordinate link per place without loading map tiles.
-- **Files**: `src/pages/index.astro`, `src/pages/board.astro`, `src/domain/landing.ts`, `src/pages/api/nearby.ts`, `src/components/CrowdQBoard.tsx`, `src/domain/geo.ts`, `src/domain/osm-catalog.ts`, `src/domain/bataan-osm-pois.json`, `src/components/client-utils.ts`
+- **Files**: `src/pages/index.astro`, `src/pages/board.astro`, `src/domain/landing.ts`, `src/pages/api/nearby.ts`, `src/components/CrowdQBoard.tsx`, `src/components/visual-cues.tsx`, `src/domain/geo.ts`, `src/domain/osm-catalog.ts`, `src/domain/bataan-osm-pois.json`, `src/components/client-utils.ts`
 
 ### 2. Inline 2-Tap Queue Reporting
 
@@ -85,7 +85,7 @@ CrowdQ PH is a real-time, crowdsourced queue and service availability board for 
 ### 9. PWA, Styling & Verification
 
 - **PWA shell**: Web manifest, SVG brand icon, and network-first service worker caching shell assets while bypassing `/api/*`.
-- **Design system**: Minimalist Civic Ledger visual tokens, warm paper canvas, hairline-divided rows, and accessible focus states.
+- **Design system**: Soft minimalist civic utility tokens (`#F7F8FA` mist canvas, `#FFFFFF` cards, `#E5E7EB` hairlines), shared visual cue registry (`src/components/visual-cues.tsx` with category icon tiles, status pills with 3-bar wait meters, and icon-backed advisory chips), sticky navigation, skip-to-content links, and accessible focus states.
 - **Formal verification & CI**: Property-based (`fast-check`) and contract tests via Vitest covering anti-abuse, consensus, geo/MCP invariants, feature-map drift, zero code comments, and minimal Markdown documentation guardrails; enforced in Netlify builds and GitHub Actions CI (`npm run verify && npm run build`).
 - **Files**: `public/manifest.webmanifest`, `public/sw.js`, `public/icon.svg`, `public/logo-mark.svg`, `Design.md`, `src/styles/global.css`, `src/verification/formal.test.ts`, `src/verification/geo-mcp.test.ts`, `src/verification/osm-nearby.test.ts`, `src/verification/landing-brand.test.ts`, `src/verification/feature-map.test.ts`, `astro.config.mjs`, `netlify.toml`, `.github/workflows/ci.yml`, `vitest.config.ts`
 

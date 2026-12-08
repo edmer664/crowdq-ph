@@ -11,6 +11,7 @@ import {
   type QueueStatus,
 } from "@/domain/types";
 import { getOrCreateClientToken } from "./client-utils";
+import { BLOCKER_ICON_MAP, STATUS_ICON_MAP } from "./visual-cues";
 
 interface InlineReportShelfProps {
   place: PublicPlace;
@@ -87,9 +88,9 @@ export function InlineReportShelf({
         </span>
         <button
           type="button"
-          className="btn btn-ghost"
+          className="btn btn-ghost btn-icon-only"
           onClick={onCancel}
-          aria-label="Close"
+          aria-label="Close report form"
         >
           <X size={16} />
         </button>
@@ -104,6 +105,7 @@ export function InlineReportShelf({
       <div className="status-row" role="group" aria-label="Select queue length">
         {QUEUE_STATUSES.map((option) => {
           const meta = QUEUE_STATUS_META[option];
+          const Icon = STATUS_ICON_MAP[option];
           const selected = status === option;
           return (
             <button
@@ -116,8 +118,11 @@ export function InlineReportShelf({
                 setError(null);
               }}
             >
-              <strong>{meta.shortLabel}</strong>
-              <span>{meta.description}</span>
+              <span className="status-choice-top">
+                <Icon size={14} strokeWidth={2.2} aria-hidden="true" />
+                <span>{meta.shortLabel}</span>
+              </span>
+              <span className="status-choice-desc">{meta.description}</span>
             </button>
           );
         })}
@@ -129,6 +134,7 @@ export function InlineReportShelf({
         aria-label="Optional advisories"
       >
         {OPERATIONAL_BLOCKERS.map((blocker) => {
+          const Icon = BLOCKER_ICON_MAP[blocker];
           const selected = blockers.includes(blocker);
           return (
             <button
@@ -138,7 +144,8 @@ export function InlineReportShelf({
               className={`blocker-btn ${selected ? "selected" : ""}`}
               onClick={() => toggleBlocker(blocker)}
             >
-              {OPERATIONAL_BLOCKER_LABELS[blocker]}
+              <Icon size={12} strokeWidth={2} aria-hidden="true" />
+              <span>{OPERATIONAL_BLOCKER_LABELS[blocker]}</span>
             </button>
           );
         })}

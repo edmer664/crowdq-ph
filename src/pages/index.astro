@@ -1,5 +1,18 @@
 ---
+import {
+  ArrowRight,
+  Clock,
+  Compass,
+  ShieldAlert,
+  Smartphone,
+  Zap,
+} from 'lucide-react';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  BlockerChip,
+  CategoryIconBadge,
+  StatusPill,
+} from '@/components/visual-cues';
 import { getBoardSnapshot } from '@/domain/store';
 import {
   buildLandingBoardHref,
@@ -49,51 +62,30 @@ const jsonLd = {
   },
 };
 
-const ledgerPrinciples = [
-  {
-    index: '01',
-    title: 'Spot cut-offs and stockouts before commuting',
-    body: 'See live advisories like No stock / vaccine, System offline, Staff out, or Cut-off so you do not spend fare and hours on a closed counter.',
-  },
-  {
-    index: '02',
-    title: 'Two taps from the line, zero accounts',
-    body: 'No login walls, no passwords, and no pop-up forms. Tap a location, pick Short, Moderate, Long, or Cut-off, and your update helps everyone behind you.',
-  },
-  {
-    index: '03',
-    title: 'Freshness enforced every 90 minutes',
-    body: 'Reports expire automatically after 90 minutes. Newer updates carry more weight, conflicting reports show a disputed flag, and spam bursts are filtered.',
-  },
-  {
-    index: '04',
-    title: 'Built for bright sunlight and slow mobile data',
-    body: 'High-contrast warm paper palette with crisp ink, zero heavy map tiles, installable offline shell, and one-tap Google Maps directions when you are ready to go.',
-  },
-];
-
 const workflowSteps = [
   {
     step: '1',
     title: 'Search by service or town',
-    body: 'Type what you need — rabies, NBI, SSS, police clearance, Bataeño Pass, or your municipality — or sort by nearest using on-device GPS.',
+    body: 'Type what you need — rabies, NBI, SSS, police clearance, or your town — or sort by nearest using on-device GPS.',
   },
   {
     step: '2',
-    title: 'Read the live departure board',
-    body: 'Check the current queue signal, operational blockers, and the latest neighbor note posted within the last 90 minutes.',
+    title: 'Scan visual queue signals',
+    body: 'Check the status badge, 3-bar wait meter, active advisories, and the latest neighbor note posted within 90 minutes.',
   },
   {
     step: '3',
-    title: 'Update the board in two taps',
-    body: 'Already at the window? Open the inline shelf beneath any row, tap the queue status, and optionally flag a blocker or short note.',
+    title: 'Update in two taps',
+    body: 'Already at the window? Expand the inline shelf beneath any row, pick the queue level, and add an optional advisory.',
   },
 ];
 ---
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
-  <div class="landing-shell">
-    <header class="landing-topbar">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="sticky-header">
+    <div class="header-inner header-inner-wide">
       <a href="/" class="brand-link" aria-label="CrowdQ PH home">
         <img src="/icon.svg" alt="" class="brand-mark" width="28" height="28" />
         <span class="brand-wordmark">
@@ -105,25 +97,33 @@ const workflowSteps = [
       <nav class="landing-nav" aria-label="Primary navigation">
         <a href="#how-it-works" class="landing-nav-link">How it works</a>
         <a href="#coverage" class="landing-nav-link">Coverage</a>
-        <a href="#brand" class="landing-nav-link">Brand</a>
-        <a href="/board" class="btn btn-primary">Open Live Board</a>
+        <a href="#brand" class="landing-nav-link">Open &amp; Civic</a>
+        <a href="/board" class="btn btn-primary">
+          <span>Open Live Board</span>
+          <ArrowRight size={14} aria-hidden="true" />
+        </a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main>
+  <div class="landing-shell">
+    <main id="main-content">
       <section class="landing-hero" aria-label="CrowdQ PH overview">
-        <div class="landing-hero-copy">
+        <div>
           <h1 class="landing-h1">
             Check the line in Bataan before you leave home.
           </h1>
           <p class="landing-lead">
-            CrowdQ PH is a live, community-reported queue and service board for
-            hospitals, animal bite clinics, government agencies, municipal
-            halls, barangay offices, and pop-up releases across Bataan.
+            Live, community-reported queue lengths, cut-offs, and service
+            advisories for hospitals, animal bite clinics, government agencies,
+            municipal halls, barangays, and pop-up releases across Bataan.
           </p>
 
           <div class="landing-cta-row">
-            <a href="/board" class="btn btn-primary btn-lg">Open Live Board</a>
+            <a href="/board" class="btn btn-primary btn-lg">
+              <span>Open Live Board</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </a>
             <a href="#how-it-works" class="btn btn-lg">How it works</a>
           </div>
 
@@ -148,7 +148,13 @@ const workflowSteps = [
           aria-label="Live Bataan departure board preview"
         >
           <div class="preview-panel-head">
-            <span class="preview-panel-title">Bataan Live Ledger</span>
+            <span class="preview-panel-title">
+              <span
+                class={`pulse-dot ${coverage.totalLivePlaces === 0 ? 'pulse-dot-idle' : ''}`}
+                aria-hidden="true"
+              />
+              <span>Bataan Live Board</span>
+            </span>
             <span class="preview-panel-meta num">
               {
                 coverage.totalLivePlaces > 0
@@ -160,79 +166,112 @@ const workflowSteps = [
 
           <div class="preview-list">
             {
-              featuredPlaces.map((item) => {
-                const meta = QUEUE_STATUS_META[item.resolvedStatus];
-                return (
-                  <a href={`/place/${item.place.slug}`} class="preview-row">
-                    <div class="preview-row-main">
-                      <span class="preview-row-name">{item.place.name}</span>
-                      <span class="preview-row-sub">
-                        <span>{item.place.municipality}</span>
-                        <span class="sep">·</span>
-                        <span>Peak {item.place.typicalPeak}</span>
+              featuredPlaces.map((item) => (
+                <a href={`/place/${item.place.slug}`} class="preview-row">
+                  <CategoryIconBadge category={item.place.category} size="md" />
+                  <div class="preview-row-main">
+                    <span class="preview-row-name">{item.place.name}</span>
+                    <span class="preview-row-sub">
+                      <span>{item.place.municipality}</span>
+                      <span class="sep">·</span>
+                      <span>Peak {item.place.typicalPeak}</span>
+                    </span>
+                    {item.activeBlockers.length > 0 && (
+                      <span class="preview-row-blocker">
+                        {item.activeBlockers
+                          .map((b) => OPERATIONAL_BLOCKER_LABELS[b])
+                          .join(' · ')}
                       </span>
-                      {item.activeBlockers.length > 0 && (
-                        <span class="preview-row-blocker">
-                          {item.activeBlockers
-                            .map((b) => OPERATIONAL_BLOCKER_LABELS[b])
-                            .join(' · ')}
-                        </span>
-                      )}
-                    </div>
-                    <div class="preview-row-signal">
-                      <span
-                        class={`signal-readout signal-${item.resolvedStatus}`}
-                      >
-                        <span class="signal-dot" aria-hidden="true" />
-                        {meta.shortLabel}
-                      </span>
-                      <span class="signal-time num">
-                        {item.activeReportCount > 0
-                          ? `${item.activeReportCount} report${item.activeReportCount === 1 ? '' : 's'}`
-                          : 'No recent'}
-                      </span>
-                    </div>
-                  </a>
-                );
-              })
+                    )}
+                  </div>
+                  <div class="preview-row-signal">
+                    <StatusPill status={item.resolvedStatus} showMeter />
+                    <span class="signal-time num">
+                      {item.activeReportCount > 0
+                        ? `${item.activeReportCount} report${item.activeReportCount === 1 ? '' : 's'}`
+                        : 'No recent'}
+                    </span>
+                  </div>
+                </a>
+              ))
             }
           </div>
 
           <div class="preview-panel-foot">
-            <a href="/board" class="text-action">
-              View all {coverage.totalPlaces} Bataan locations →
+            <a href="/board" class="text-link-accent">
+              <span>View all {coverage.totalPlaces} Bataan locations</span>
+              <ArrowRight size={14} aria-hidden="true" />
             </a>
           </div>
         </aside>
       </section>
 
       <section class="landing-section" aria-labelledby="why-heading">
-        <div class="landing-split">
-          <div class="landing-split-intro">
+        <div class="section-head-row">
+          <div>
             <h2 id="why-heading" class="landing-h2">
               Built for everyday errands, not guesswork.
             </h2>
             <p class="landing-section-copy">
-              A single trip to an animal bite clinic, NBI clearance center, or
-              municipal hall can take half a day. CrowdQ PH turns quick
-              observations from people already in line into a calm, readable
-              departure board.
+              Quick observations from neighbors already in line, organized into
+              a calm, fast-scanning board.
             </p>
           </div>
+        </div>
 
-          <ol class="principle-ledger">
-            {
-              ledgerPrinciples.map((item) => (
-                <li class="principle-row">
-                  <span class="principle-num num">{item.index}</span>
-                  <div class="principle-body">
-                    <h3 class="principle-title">{item.title}</h3>
-                    <p class="principle-text">{item.body}</p>
-                  </div>
-                </li>
-              ))
-            }
-          </ol>
+        <div class="bento-grid-2">
+          <div class="feature-card">
+            <span class="feature-icon-tile" aria-hidden="true">
+              <ShieldAlert size={18} />
+            </span>
+            <div>
+              <h3 class="feature-title">Spot cut-offs before commuting</h3>
+              <p class="feature-text">
+                See live advisories like No stock, System offline, Staff out, or
+                Cut-off before spending fare and hours on a closed counter.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <span class="feature-icon-tile" aria-hidden="true">
+              <Zap size={18} />
+            </span>
+            <div>
+              <h3 class="feature-title">Two taps from the line, no login</h3>
+              <p class="feature-text">
+                No accounts, passwords, or modal forms. Open any row, tap Short,
+                Moderate, Long, or Cut-off, and help everyone behind you.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <span class="feature-icon-tile" aria-hidden="true">
+              <Clock size={18} />
+            </span>
+            <div>
+              <h3 class="feature-title">Freshness enforced every 90 minutes</h3>
+              <p class="feature-text">
+                Stale reports expire automatically after 90 minutes. Newer
+                updates carry more weight and conflicting reports show a mixed
+                flag.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <span class="feature-icon-tile" aria-hidden="true">
+              <Smartphone size={18} />
+            </span>
+            <div>
+              <h3 class="feature-title">Lightweight for mobile data</h3>
+              <p class="feature-text">
+                Zero heavy map tiles, installable offline shell, on-device GPS
+                sorting, and one-tap Google Maps directions when you head out.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -246,20 +285,22 @@ const workflowSteps = [
           <span class="section-head-note">No account required</span>
         </div>
 
-        <ol class="workflow-ledger">
+        <ol class="workflow-grid">
           {
             workflowSteps.map((item) => (
-              <li class="workflow-step">
-                <span class="workflow-step-num num">{item.step}</span>
-                <h3 class="workflow-step-title">{item.title}</h3>
+              <li class="workflow-card">
+                <div class="workflow-step-head">
+                  <span class="workflow-step-badge num">{item.step}</span>
+                  <h3 class="workflow-step-title">{item.title}</h3>
+                </div>
                 <p class="workflow-step-body">{item.body}</p>
               </li>
             ))
           }
         </ol>
 
-        <div class="signal-reference">
-          <div class="signal-ref-block">
+        <div class="signal-reference-card">
+          <div>
             <h3 class="signal-ref-title">Queue status signals</h3>
             <div class="signal-ref-grid">
               {
@@ -267,10 +308,7 @@ const workflowSteps = [
                   const meta = QUEUE_STATUS_META[status];
                   return (
                     <div class="signal-ref-item">
-                      <span class={`signal-readout signal-${status}`}>
-                        <span class="signal-dot" aria-hidden="true" />
-                        {meta.shortLabel}
-                      </span>
+                      <StatusPill status={status} showMeter />
                       <span class="signal-ref-desc">{meta.description}</span>
                     </div>
                   );
@@ -279,14 +317,12 @@ const workflowSteps = [
             </div>
           </div>
 
-          <div class="signal-ref-block">
+          <div>
             <h3 class="signal-ref-title">Operational advisories</h3>
             <div class="advisory-ref-list">
               {
                 OPERATIONAL_BLOCKERS.map((blocker) => (
-                  <span class="advisory-item">
-                    {OPERATIONAL_BLOCKER_LABELS[blocker]}
-                  </span>
+                  <BlockerChip blocker={blocker} />
                 ))
               }
             </div>
@@ -310,37 +346,36 @@ const workflowSteps = [
         </div>
 
         <div class="coverage-split">
-          <div class="coverage-categories">
-            <div class="ledger-heading-row">
-              <h3 class="ledger-heading">Service Categories</h3>
-              <span class="ledger-count">Tap to filter board</span>
+          <div class="coverage-card">
+            <div class="coverage-card-head">
+              <h3 class="section-heading">Service Categories</h3>
+              <span class="section-count">Tap to filter</span>
             </div>
-            <div class="ledger-list">
+            <div>
               {
                 coverage.categories.map((row) => (
                   <a
                     href={buildLandingBoardHref({ category: row.category })}
                     class="coverage-cat-row"
                   >
+                    <CategoryIconBadge category={row.category} size="sm" />
                     <div class="coverage-cat-info">
                       <span class="coverage-cat-name">{row.label}</span>
                       <span class="coverage-cat-examples">
                         {row.examples.join(' · ')}
                       </span>
                     </div>
-                    <span class="coverage-cat-count num">
-                      {row.count} listed
-                    </span>
+                    <span class="coverage-count-pill num">{row.count}</span>
                   </a>
                 ))
               }
             </div>
           </div>
 
-          <div class="coverage-towns">
-            <div class="ledger-heading-row">
-              <h3 class="ledger-heading">Municipalities</h3>
-              <span class="ledger-count">Select your town</span>
+          <div class="coverage-card">
+            <div class="coverage-card-head">
+              <h3 class="section-heading">Municipalities</h3>
+              <span class="section-count">Select town</span>
             </div>
             <div class="town-ledger-grid">
               {
@@ -350,7 +385,7 @@ const workflowSteps = [
                     class="town-ledger-link"
                   >
                     <span class="town-ledger-name">{row.municipality}</span>
-                    <span class="town-ledger-count num">{row.count}</span>
+                    <span class="coverage-count-pill num">{row.count}</span>
                   </a>
                 ))
               }
@@ -364,32 +399,39 @@ const workflowSteps = [
         class="landing-section"
         aria-labelledby="brand-heading"
       >
-        <div class="landing-split">
-          <div class="landing-split-intro">
+        <div class="brand-split">
+          <div>
             <h2 id="brand-heading" class="landing-h2">
-              Independent civic ledger, open by design.
+              Independent civic utility, open by design.
             </h2>
             <p class="landing-section-copy">
-              CrowdQ PH is built as a neutral public utility — never an official
-              LGU seal and never locked behind an account. Our Counter-Stub Q
-              mark uses pure two-color geometry so it stays sharp at 16px, on
-              monochrome printouts, and under noon glare.
+              CrowdQ PH is a neutral community utility — never an official LGU
+              portal and never gated behind an account. Machine-readable
+              snapshots and MCP endpoints stay open for residents and civic
+              tools.
             </p>
             <div class="open-endpoints">
-              <a href="/llms.txt" class="text-action">AI / AEO Index (llms.txt)</a>
-              <a href="/.well-known/mcp.json" class="text-action">MCP Manifest</a>
-              <a href="/api/snapshot" class="text-action">Live JSON Snapshot</a>
+              <a href="/llms.txt" class="btn btn-sm">
+                <Compass size={13} aria-hidden="true" />
+                <span>AI Index (llms.txt)</span>
+              </a>
+              <a href="/.well-known/mcp.json" class="btn btn-sm">
+                <span>MCP Manifest</span>
+              </a>
+              <a href="/api/snapshot" class="btn btn-sm">
+                <span>JSON Snapshot</span>
+              </a>
             </div>
           </div>
 
-          <div class="brand-specimen">
+          <div class="brand-specimen-card">
             <div class="brand-specimen-row">
               <div class="specimen-tile">
                 <img
                   src="/icon.svg"
                   alt="CrowdQ PH primary Civic Teal app icon"
-                  width="56"
-                  height="56"
+                  width="52"
+                  height="52"
                   class="specimen-icon"
                 />
                 <div>
@@ -402,42 +444,53 @@ const workflowSteps = [
                 <img
                   src="/logo-mark.svg"
                   alt="CrowdQ PH monochrome ink mark"
-                  width="56"
-                  height="56"
+                  width="52"
+                  height="52"
                   class="specimen-icon-raw"
                 />
                 <div>
-                  <div class="specimen-title">Monochrome Print Mark</div>
-                  <div class="specimen-meta num">#111315 on #F8F7F4 · 17.4:1</div>
+                  <div class="specimen-title">Monochrome Mark</div>
+                  <div class="specimen-meta num">#111315 on #F7F8FA · 17.4:1</div>
                 </div>
               </div>
             </div>
 
             <div class="brand-specimen-lockup">
               <div class="brand-link">
-                <img src="/icon.svg" alt="" width="32" height="32" class="brand-mark-lg" />
+                <img
+                  src="/icon.svg"
+                  alt=""
+                  width="30"
+                  height="30"
+                  class="brand-mark-lg"
+                />
                 <span class="brand-wordmark brand-wordmark-lg">
                   <span class="brand-name">CrowdQ</span>
                   <span class="brand-region">PH</span>
                 </span>
               </div>
               <span class="specimen-meta">
-                Plus Jakarta Sans · 800 / 600 · Unboxed PH qualifier
+                Plus Jakarta Sans · Unboxed PH qualifier
               </span>
             </div>
           </div>
         </div>
-      </section>
 
-      <section class="landing-closing" aria-label="Open live queue board">
-        <div>
-          <h2 class="landing-closing-title">Heading out for an errand today?</h2>
-          <p class="landing-closing-copy">
-            Check the queue in seconds, or post a quick update from the line to
-            help the next neighbor in Bataan.
-          </p>
+        <div class="landing-closing-card">
+          <div>
+            <h2 class="landing-closing-title">
+              Heading out for an errand today?
+            </h2>
+            <p class="landing-closing-copy">
+              Check the queue in seconds, or post a quick update from the line
+              to help the next neighbor in Bataan.
+            </p>
+          </div>
+          <a href="/board" class="btn btn-primary btn-lg">
+            <span>Open Live Board</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </a>
         </div>
-        <a href="/board" class="btn btn-primary btn-lg">Open Live Board</a>
       </section>
     </main>
 

@@ -2,6 +2,13 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
+import {
+  BLOCKER_ICON_MAP,
+  CATEGORY_ICON_MAP,
+  CATEGORY_TONE_CLASS,
+  STATUS_ICON_MAP,
+  STATUS_METER_LEVEL,
+} from "@/components/visual-cues";
 import { BATAAN_SEED_PLACES } from "@/domain/bataan-seed";
 import { buildBoardSnapshot } from "@/domain/consensus";
 import {
@@ -11,10 +18,12 @@ import {
 } from "@/domain/landing";
 import {
   BATAAN_MUNICIPALITIES,
+  OPERATIONAL_BLOCKERS,
   PLACE_CATEGORIES,
   QUEUE_STATUSES,
   type BoardSnapshot,
   type PlaceSnapshot,
+  type ResolvedQueueStatus,
 } from "@/domain/types";
 
 const ROOT = resolve(process.cwd());
@@ -39,7 +48,10 @@ const placeSnapshotArb: fc.Arbitrary<PlaceSnapshot> = fc
     category: fc.constantFrom(...PLACE_CATEGORIES),
     activeReportCount: fc.integer({ min: 0, max: 25 }),
     status: fc.constantFrom(...QUEUE_STATUSES),
-    lastReportedAtMs: fc.integer({ min: 1_700_000_000_000, max: 1_800_000_000_000 }),
+    lastReportedAtMs: fc.integer({
+      min: 1_700_000_000_000,
+      max: 1_800_000_000_000,
+    }),
   })
   .map((rec) => ({
     place: {
@@ -67,9 +79,18 @@ const placeSnapshotArb: fc.Arbitrary<PlaceSnapshot> = fc
 
 describe("Formal Verification: Brand Logo & Design Guardrails", () => {
   const iconSvg = readFileSync(resolve(ROOT, "public/icon.svg"), "utf8");
-  const logoMarkSvg = readFileSync(resolve(ROOT, "public/logo-mark.svg"), "utf8");
-  const indexAstro = readFileSync(resolve(ROOT, "src/pages/index.astro"), "utf8");
-  const globalCss = readFileSync(resolve(ROOT, "src/styles/global.css"), "utf8");
+  const logoMarkSvg = readFileSync(
+    resolve(ROOT, "public/logo-mark.svg"),
+    "utf8",
+  );
+  const indexAstro = readFileSync(
+    resolve(ROOT, "src/pages/index.astro"),
+    "utf8",
+  );
+  const globalCss = readFileSync(
+    resolve(ROOT, "src/styles/global.css"),
+    "utf8",
+  );
 
   it("enforces zero semantic queue colors and zero circular seals or dots in brand SVGs", () => {
     for (const svg of [iconSvg, logoMarkSvg]) {
@@ -124,14 +145,41 @@ describe("Formal Verification: Brand Logo & Design Guardrails", () => {
     }
   });
 
-  it("enforces tracking floor and forbids // delimiters in landing page copy", () => {
-    const trackingMatches = [...globalCss.matchAll(/letter-spacing:\s*(-?\d+(?:\.\d+)?)em/g)];
+  it("enforces tracking floor, flat minimalist CSS rules, and forbids // delimiters in landing page copy", () => {
+    const trackingMatches = [
+      ...globalCss.matchAll(/letter-spacing:\s*(-?\d+(?:\.\d+)?)em/g),
+    ];
     for (const match of trackingMatches) {
       expect(Number(match[1])).toBeGreaterThanOrEqual(-0.025);
     }
 
+    expect(globalCss).not.toMatch(/(?:linear|radial|conic)-gradient\s*\(/i);
+    expect(globalCss).not.toMatch(/backdrop-filter\s*:/i);
+    expect(globalCss).not.toMatch(/box-shadow\s*:/i);
+
     const strippedUrls = indexAstro.replace(/https?:\/\/[^\s'"]+/g, "");
     expect(strippedUrls).not.toContain("//");
+  });
+
+  it("provides total visual cue coverage for every category, status, and operational blocker", () => {
+    for (const category of PLACE_CATEGORIES) {
+      expect(CATEGORY_ICON_MAP[category]).toBeDefined();
+      expect(CATEGORY_TONE_CLASS[category]).toMatch(/^cat-tone-/);
+    }
+
+    const allStatuses: ResolvedQueueStatus[] = [...QUEUE_STATUSES, "no_recent"];
+    for (const status of allStatuses) {
+      expect(STATUS_ICON_MAP[status]).toBeDefined();
+      expect(STATUS_METER_LEVEL[status]).toBeGreaterThanOrEqual(0);
+      expect(STATUS_METER_LEVEL[status]).toBeLessThanOrEqual(3);
+    }
+    expect(STATUS_METER_LEVEL.short).toBe(1);
+    expect(STATUS_METER_LEVEL.moderate).toBe(2);
+    expect(STATUS_METER_LEVEL.long).toBe(3);
+
+    for (const blocker of OPERATIONAL_BLOCKERS) {
+      expect(BLOCKER_ICON_MAP[blocker]).toBeDefined();
+    }
   });
 });
 
@@ -148,13 +196,18 @@ describe("Formal Verification: Landing Page Data & Routing Invariants", () => {
           const snapshot: BoardSnapshot = {
             generatedAtMs: 1_750_000_000_000,
             places,
-            totalActiveReports: places.reduce((acc, p) => acc + p.activeReportCount, 0),
+            totalActiveReports: places.reduce(
+              (acc, p) => acc + p.activeReportCount,
+              0,
+            ),
           };
           const selected = selectFeaturedPlaces(snapshot, limit);
           const expectedLen = Math.min(limit, places.length);
 
           expect(selected).toHaveLength(expectedLen);
-          expect(new Set(selected.map((item) => item.place.id)).size).toBe(expectedLen);
+          expect(new Set(selected.map((item) => item.place.id)).size).toBe(
+            expectedLen,
+          );
 
           let sawQuiet = false;
           for (const item of selected) {
@@ -181,21 +234,38 @@ describe("Formal Verification: Landing Page Data & Routing Invariants", () => {
           const snapshot: BoardSnapshot = {
             generatedAtMs: 1_750_000_000_000,
             places,
-            totalActiveReports: places.reduce((acc, p) => acc + p.activeReportCount, 0),
+            totalActiveReports: places.reduce(
+              (acc, p) => acc + p.activeReportCount,
+              0,
+            ),
           };
           const stats = computeCoverageStats(snapshot);
 
-          const sumCategoryCount = stats.categories.reduce((acc, row) => acc + row.count, 0);
-          const sumCategoryLive = stats.categories.reduce((acc, row) => acc + row.liveCount, 0);
-          const sumTownCount = stats.municipalities.reduce((acc, row) => acc + row.count, 0);
-          const sumTownLive = stats.municipalities.reduce((acc, row) => acc + row.liveCount, 0);
+          const sumCategoryCount = stats.categories.reduce(
+            (acc, row) => acc + row.count,
+            0,
+          );
+          const sumCategoryLive = stats.categories.reduce(
+            (acc, row) => acc + row.liveCount,
+            0,
+          );
+          const sumTownCount = stats.municipalities.reduce(
+            (acc, row) => acc + row.count,
+            0,
+          );
+          const sumTownLive = stats.municipalities.reduce(
+            (acc, row) => acc + row.liveCount,
+            0,
+          );
 
           expect(stats.totalPlaces).toBe(places.length);
           expect(sumCategoryCount).toBe(places.length);
           expect(sumTownCount).toBe(places.length);
           expect(sumCategoryLive).toBe(stats.totalLivePlaces);
           expect(sumTownLive).toBe(stats.totalLivePlaces);
-          expect(stats.municipalities).toHaveLength(BATAAN_MUNICIPALITIES.length);
+          expect(stats.municipalities).toHaveLength(
+            BATAAN_MUNICIPALITIES.length,
+          );
           expect(stats.categories).toHaveLength(PLACE_CATEGORIES.length);
           expect(stats.coveredMunicipalities).toBe(
             stats.municipalities.filter((row) => row.count > 0).length,
@@ -222,7 +292,9 @@ describe("Formal Verification: Landing Page Data & Routing Invariants", () => {
   it("buildLandingBoardHref safely encodes and round-trips filter parameters", () => {
     fc.assert(
       fc.property(
-        fc.option(fc.constantFrom(...BATAAN_MUNICIPALITIES), { nil: undefined }),
+        fc.option(fc.constantFrom(...BATAAN_MUNICIPALITIES), {
+          nil: undefined,
+        }),
         fc.option(fc.constantFrom(...PLACE_CATEGORIES), { nil: undefined }),
         fc.option(fc.string({ maxLength: 40 }), { nil: undefined }),
         (town, category, query) => {
@@ -234,7 +306,9 @@ describe("Formal Verification: Landing Page Data & Routing Invariants", () => {
           expect(parsed.searchParams.get("town")).toBe(town ?? null);
           expect(parsed.searchParams.get("category")).toBe(category ?? null);
           const trimmed = query?.trim() ?? "";
-          expect(parsed.searchParams.get("q")).toBe(trimmed.length > 0 ? trimmed : null);
+          expect(parsed.searchParams.get("q")).toBe(
+            trimmed.length > 0 ? trimmed : null,
+          );
         },
       ),
       { numRuns: 150 },
