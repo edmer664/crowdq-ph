@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Search } from 'lucide-react';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import {
   BlockerChip,
@@ -32,27 +32,9 @@ const snapshot = await getBoardSnapshot();
 const featuredPlaces = selectFeaturedPlaces(snapshot, 4);
 const coverage = computeCoverageStats(snapshot);
 
-const waffleTotal = 48;
-const liveCells = Math.min(
-  waffleTotal,
-  coverage.totalLivePlaces > 0
-    ? Math.max(4, Math.round((coverage.totalLivePlaces / Math.max(coverage.totalPlaces, 1)) * waffleTotal))
-    : 0
-);
-const monitoredCells = Math.min(waffleTotal, Math.max(liveCells, 33));
-const waffleCells = Array.from({ length: waffleTotal }, (_, idx) => {
-  if (idx < liveCells) {
-    return 'live';
-  }
-  if (idx < monitoredCells) {
-    return 'monitored';
-  }
-  return 'idle';
-});
-
-const title = 'CrowdQ PH — Live Queue & Service Board for Bataan';
+const title = 'CrowdQ PH — Live Queue & Service Board for the Philippines';
 const description =
-  'Check real-time queue lengths, cut-offs, and service advisories for Bataan hospitals, animal bite clinics, NBI, SSS, LTO, municipal halls, and pop-up releases before you leave home.';
+  'Check real-time queue lengths, cut-offs, and counter advisories for hospitals, animal bite clinics, NBI, SSS, LTO, municipal halls, and pop-up releases. Rolling out first in Bataan, built to scale nationwide.';
 
 const origin = Astro.url.origin;
 const jsonLd = {
@@ -62,10 +44,16 @@ const jsonLd = {
   url: `${origin}/`,
   image: `${origin}/og-image.png`,
   description,
-  areaServed: {
-    '@type': 'AdministrativeArea',
-    name: 'Bataan, Philippines',
-  },
+  areaServed: [
+    {
+      '@type': 'AdministrativeArea',
+      name: 'Bataan, Philippines',
+    },
+    {
+      '@type': 'Country',
+      name: 'Philippines',
+    },
+  ],
   potentialAction: {
     '@type': 'SearchAction',
     target: `${origin}/board?q={search_term_string}`,
@@ -73,27 +61,68 @@ const jsonLd = {
   },
 };
 
+const quickErrands = [
+  { label: 'Anti-Rabies', query: 'rabies' },
+  { label: 'NBI Clearance', query: 'nbi' },
+  { label: 'SSS', query: 'sss' },
+  { label: 'LTO', query: 'lto' },
+  { label: 'Municipal Hall', query: 'municipal' },
+];
+
 const principles = [
   {
     idx: '01',
-    title: 'Spot cut-offs before commuting',
-    body: 'See live advisories like No stock, System offline, Staff out, or Cut-off before spending fare and hours on a closed counter.',
+    title: 'Avoid wasted trips and surprise cut-offs',
+    body: 'See live counter advisories like No stock, System offline, Staff out, or Cut-off before spending fare and half a day in line.',
   },
   {
     idx: '02',
-    title: 'Two taps from the line, zero accounts',
-    body: 'No login walls, passwords, or modal forms. Open any place, tap Short, Moderate, Long, or Cut-off, and help everyone behind you.',
+    title: 'Two taps from the queue, zero accounts',
+    body: 'No sign-up walls or passwords. Tap any office, pick Short, Moderate, Long, or Cut-off, and help every neighbor behind you.',
   },
   {
     idx: '03',
-    title: 'Freshness enforced every 90 minutes',
-    body: 'Reports expire automatically after 90 minutes. Newer updates carry more weight and conflicting reports surface a mixed flag.',
+    title: '90-minute freshness with anti-spam consensus',
+    body: 'Reports expire automatically after 90 minutes, newer updates carry more weight, and conflicting reports surface a mixed flag.',
   },
   {
     idx: '04',
-    title: 'Built for mobile data and on-device GPS',
-    body: 'Zero heavy map tiles, installable offline shell, local proximity sorting, and one-tap Google Maps directions.',
+    title: 'Lightweight for prepaid mobile data',
+    body: 'Zero heavy map tiles, installable offline shell, on-device GPS sorting, and one-tap Google Maps directions.',
   },
+];
+
+const rolloutPhases = [
+  {
+    phase: 'Phase 1',
+    state: 'live',
+    statusLabel: 'Live Now',
+    region: 'Bataan Province',
+    summary:
+      'All 12 municipalities live with curated hospitals, bite clinics, national agencies, municipal halls, plus 472 OpenStreetMap nearby establishments.',
+  },
+  {
+    phase: 'Phase 2',
+    state: 'next',
+    statusLabel: 'Next Up',
+    region: 'Central Luzon Corridor',
+    summary:
+      'Expanding the same zero-account playbook to Zambales, Olongapo, Pampanga, and Bulacan as community reporters activate local counters.',
+  },
+  {
+    phase: 'Phase 3',
+    state: 'planned',
+    statusLabel: 'Scaling',
+    region: 'Nationwide Philippines',
+    summary:
+      'Municipality-agnostic civic infrastructure with community-added places, automated verification, and open JSON and MCP feeds for any Philippine town.',
+  },
+];
+
+const rolloutCells = [
+  ...Array.from({ length: coverage.coveredMunicipalities }, () => 'live'),
+  ...Array.from({ length: 12 }, () => 'next'),
+  ...Array.from({ length: 12 }, () => 'planned'),
 ];
 ---
 
@@ -116,9 +145,9 @@ const principles = [
       </a>
 
       <nav class="aw-nav" aria-label="Primary navigation">
-        <a href="#index" class="aw-nav-link">Directory</a>
-        <a href="#signals" class="aw-nav-link">Signals</a>
-        <a href="#open" class="aw-nav-link">Open Data</a>
+        <a href="#how" class="aw-nav-link">How it works</a>
+        <a href="#rollout" class="aw-nav-link">Rollout</a>
+        <a href="#directory" class="aw-nav-link">Bataan Directory</a>
         <a href="/board" class="btn btn-primary">
           <span>Open Board</span>
           <span class="aw-cta-circle" aria-hidden="true">
@@ -133,33 +162,61 @@ const principles = [
     <main id="main-content">
       <section class="aw-hero" aria-label="CrowdQ PH overview">
         <h1 class="aw-display">
-          Check the line in Bataan before you leave.
+          Know the line before you leave home.
         </h1>
 
         <div class="aw-hero-lower">
           <div>
             <p class="aw-lead">
-              A live, community-reported queue monitor for Bataan hospitals,
-              animal bite clinics, government agencies, municipal halls,
-              barangays, and pop-up releases.
+              CrowdQ PH is a live, community-reported queue board built to end
+              wasted half-days at Philippine hospitals, bite clinics, NBI, SSS,
+              LTO, municipal halls, and pop-up releases — rolling out first
+              across Bataan and built to scale nationwide.
             </p>
+
+            <form action="/board" method="get" class="aw-hero-search">
+              <Search size={16} className="search-icon" aria-hidden="true" />
+              <input
+                type="search"
+                name="q"
+                class="search-input"
+                aria-label="Search Bataan queues by service or place"
+                placeholder="Check a line now: rabies, NBI, SSS, Balanga..."
+              />
+              <button type="submit" class="btn btn-primary btn-sm aw-search-go">
+                Check
+              </button>
+            </form>
+
+            <div class="aw-quick-errands" aria-label="Common errands">
+              {
+                quickErrands.map((item) => (
+                  <a
+                    href={buildLandingBoardHref({ query: item.query })}
+                    class="aw-errand-chip"
+                  >
+                    {item.label}
+                  </a>
+                ))
+              }
+            </div>
 
             <div class="aw-cta-group">
               <a href="/board" class="btn btn-primary btn-lg">
-                <span>Open Live Board</span>
+                <span>Open Bataan Live Board</span>
                 <span class="aw-cta-circle" aria-hidden="true">
                   <ArrowRight size={15} />
                 </span>
               </a>
-              <a href="#index" class="btn btn-lg">Explore Bataan</a>
+              <a href="#rollout" class="btn btn-lg">Rollout plan</a>
             </div>
 
             <div class="aw-hero-facts num">
-              <span><strong>{coverage.totalPlaces}</strong> places</span>
+              <span><strong>Bataan First</strong> · {coverage.coveredMunicipalities}/12 towns live</span>
               <span class="sep">·</span>
-              <span><strong>{coverage.coveredMunicipalities}</strong> towns</span>
+              <span><strong>{coverage.totalPlaces}</strong> anchor offices + 472 nearby</span>
               <span class="sep">·</span>
-              <span><strong>90m</strong> live window</span>
+              <span><strong>90m</strong> auto-expiry</span>
             </div>
           </div>
 
@@ -173,7 +230,7 @@ const principles = [
                   class={`pulse-dot ${coverage.totalLivePlaces === 0 ? 'pulse-dot-idle' : ''}`}
                   aria-hidden="true"
                 />
-                <span>Queue Monitor</span>
+                <span>Bataan Pilot · Live Queue Monitor</span>
               </span>
               <span class="section-count num">
                 {
@@ -202,68 +259,154 @@ const principles = [
             </div>
 
             <a href="/board" class="aw-preview-foot">
-              <span>View all {coverage.totalPlaces} Bataan locations</span>
+              <span>Open full Bataan board ({coverage.totalPlaces} anchors + nearby)</span>
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </aside>
         </div>
       </section>
 
-      <section class="aw-section" aria-labelledby="why-heading">
+      <section id="how" class="aw-section" aria-labelledby="how-heading">
+        <div class="aw-section-grid">
+          <div>
+            <h2 id="how-heading" class="aw-h2">
+              Street-level truth from neighbors already in line.
+            </h2>
+            <p class="aw-copy">
+              Official hotlines rarely tell you when vaccines run out, when
+              signatories step out, or when cut-off hits at 10 AM. CrowdQ PH
+              turns two-tap updates from people on site into a clear, reliable
+              signal.
+            </p>
+
+            <div class="aw-signal-box" style="margin-top: 24px;">
+              <h3 class="aw-signal-title">Queue Status Signals</h3>
+              <div class="aw-signal-rows">
+                {
+                  QUEUE_STATUSES.map((status) => {
+                    const meta = QUEUE_STATUS_META[status];
+                    return (
+                      <div class="aw-signal-row">
+                        <StatusPill status={status} showMeter />
+                        <span class="aw-signal-desc">{meta.description}</span>
+                      </div>
+                    );
+                  })
+                }
+              </div>
+
+              <h3 class="aw-signal-title" style="margin-top: 18px;">
+                Operational Advisories
+              </h3>
+              <div class="advisory-ref-list">
+                {
+                  OPERATIONAL_BLOCKERS.map((blocker) => (
+                    <BlockerChip blocker={blocker} />
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="aw-principles">
+            {
+              principles.map((item) => (
+                <div class="aw-principle-row">
+                  <span class="aw-principle-idx num">{item.idx}</span>
+                  <div>
+                    <h3 class="aw-principle-title">{item.title}</h3>
+                    <p class="aw-principle-body">{item.body}</p>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section id="rollout" class="aw-section" aria-labelledby="rollout-heading">
         <div class="aw-section-grid">
           <div class="aw-matrix-card">
             <div class="aw-matrix-top">
               <div>
-                <div class="aw-mega-num num">{coverage.totalPlaces}</div>
+                <div class="aw-mega-num num">
+                  {coverage.coveredMunicipalities}/12
+                </div>
                 <div class="aw-matrix-caption">
-                  Monitored civic stations across all{' '}
-                  {coverage.coveredMunicipalities} Bataan municipalities
+                  Bataan municipalities live in Phase 1 — architected to expand
+                  province by province across the Philippines.
                 </div>
               </div>
             </div>
+
             <div class="waffle-grid" aria-hidden="true">
               {
-                waffleCells.map((state) => (
+                rolloutCells.map((state) => (
                   <span class={`waffle-cell ${state}`} />
                 ))
               }
             </div>
+
+            <div class="waffle-legend">
+              <span class="waffle-legend-item">
+                <span class="waffle-swatch live" aria-hidden="true" />
+                <span>Live in Bataan (12 towns)</span>
+              </span>
+              <span class="waffle-legend-item">
+                <span class="waffle-swatch next" aria-hidden="true" />
+                <span>Central Luzon next</span>
+              </span>
+              <span class="waffle-legend-item">
+                <span class="waffle-swatch planned" aria-hidden="true" />
+                <span>Nationwide scale</span>
+              </span>
+            </div>
           </div>
 
           <div>
-            <h2 id="why-heading" class="aw-h2">
-              Real-time street truth, not guesswork.
+            <h2 id="rollout-heading" class="aw-h2">
+              Starting in Bataan. Built to scale across the Philippines.
             </h2>
             <p class="aw-copy">
-              Built so residents can check a queue or share a two-tap update
-              from the line without accounts or clutter.
+              Queues are a nationwide daily reality, but trust is earned one
+              province at a time. We are proving the model in Bataan first with
+              complete municipal coverage, community place creation, and open
+              data feeds ready to replicate nationwide.
             </p>
 
-            <div class="aw-principles" style="margin-top: 24px;">
+            <ol class="rollout-list">
               {
-                principles.map((item) => (
-                  <div class="aw-principle-row">
-                    <span class="aw-principle-idx num">{item.idx}</span>
-                    <div>
-                      <h3 class="aw-principle-title">{item.title}</h3>
-                      <p class="aw-principle-body">{item.body}</p>
+                rolloutPhases.map((item) => (
+                  <li class="rollout-row">
+                    <div class="rollout-row-top">
+                      <span class="rollout-region">{item.region}</span>
+                      <span class={`rollout-badge rollout-${item.state}`}>
+                        {item.phase} · {item.statusLabel}
+                      </span>
                     </div>
-                  </div>
+                    <p class="aw-principle-body">{item.summary}</p>
+                  </li>
                 ))
               }
+            </ol>
+
+            <div class="open-endpoints">
+              <a href="/llms.txt" class="btn btn-sm">AI Index (llms.txt)</a>
+              <a href="/.well-known/mcp.json" class="btn btn-sm">MCP Manifest</a>
+              <a href="/api/snapshot" class="btn btn-sm">Live JSON Snapshot</a>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="index" class="aw-section" aria-labelledby="index-heading">
+      <section id="directory" class="aw-section" aria-labelledby="index-heading">
         <div class="aw-section-grid" style="align-items: end;">
           <h2 id="index-heading" class="aw-h2">
-            Province-wide directory
+            Bataan Phase 1 directory
           </h2>
           <p class="aw-copy" style="margin-top: 0;">
-            Jump straight into any service category or municipality across
-            Bataan.
+            Every service category and all 12 municipalities are live today.
+            Missing a barangay release or clinic? Add it directly on the board.
           </p>
         </div>
 
@@ -278,10 +421,14 @@ const principles = [
                 <div style="min-width: 0;">
                   <span class="aw-index-name">{row.label}</span>
                   <span class="aw-index-examples">
-                    {row.examples.join(' · ')}
+                    {row.examples.length > 0
+                      ? row.examples.join(' · ')
+                      : 'Loaded on demand from Bataan OpenStreetMap directory'}
                   </span>
                 </div>
-                <span class="aw-index-count num">{row.count} listed</span>
+                <span class="aw-index-count num">
+                  {row.count > 0 ? `${row.count} anchors` : 'Nearby OSM'}
+                </span>
                 <span class="aw-index-arrow" aria-hidden="true">
                   <ArrowUpRight size={15} />
                 </span>
@@ -305,128 +452,14 @@ const principles = [
         </div>
       </section>
 
-      <section id="signals" class="aw-section" aria-labelledby="signals-heading">
-        <div class="aw-section-grid" style="align-items: end;">
-          <h2 id="signals-heading" class="aw-h2">
-            Readable at a single glance.
-          </h2>
-          <p class="aw-copy" style="margin-top: 0;">
-            Every listing pairs a 3-bar wait signal with real-world counter
-            advisories reported within the last 90 minutes.
-          </p>
-        </div>
-
-        <div class="aw-signal-strip">
-          <div class="aw-signal-box">
-            <h3 class="aw-signal-title">Queue Status Signals</h3>
-            <div class="aw-signal-rows">
-              {
-                QUEUE_STATUSES.map((status) => {
-                  const meta = QUEUE_STATUS_META[status];
-                  return (
-                    <div class="aw-signal-row">
-                      <StatusPill status={status} showMeter />
-                      <span class="aw-signal-desc">{meta.description}</span>
-                    </div>
-                  );
-                })
-              }
-            </div>
-          </div>
-
-          <div class="aw-signal-box">
-            <h3 class="aw-signal-title">Operational Advisories</h3>
-            <div class="advisory-ref-list">
-              {
-                OPERATIONAL_BLOCKERS.map((blocker) => (
-                  <BlockerChip blocker={blocker} />
-                ))
-              }
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="open" class="aw-section" aria-labelledby="open-heading">
-        <div class="aw-section-grid">
-          <div>
-            <h2 id="open-heading" class="aw-h2">
-              Independent civic utility, open by design.
-            </h2>
-            <p class="aw-copy">
-              CrowdQ PH is a neutral community utility — never an official LGU
-              portal and never locked behind a sign-in wall. Live JSON
-              snapshots and MCP endpoints stay open for residents and civic
-              tools.
-            </p>
-            <div class="open-endpoints">
-              <a href="/llms.txt" class="btn btn-sm">AI Index (llms.txt)</a>
-              <a href="/.well-known/mcp.json" class="btn btn-sm">MCP Manifest</a>
-              <a href="/api/snapshot" class="btn btn-sm">JSON Snapshot</a>
-            </div>
-          </div>
-
-          <div class="brand-specimen-card">
-            <div class="brand-specimen-row">
-              <div class="specimen-tile">
-                <img
-                  src="/icon.svg"
-                  alt="CrowdQ PH primary Civic Teal app icon"
-                  width="52"
-                  height="52"
-                  class="specimen-icon"
-                />
-                <div>
-                  <div class="specimen-title">Primary App Icon</div>
-                  <div class="specimen-meta num">#FFFFFF on #0F766E · 5.47:1</div>
-                </div>
-              </div>
-
-              <div class="specimen-tile">
-                <img
-                  src="/logo-mark.svg"
-                  alt="CrowdQ PH monochrome ink mark"
-                  width="52"
-                  height="52"
-                  class="specimen-icon-raw"
-                />
-                <div>
-                  <div class="specimen-title">Monochrome Mark</div>
-                  <div class="specimen-meta num">#111315 on #F3F2EC · 17.4:1</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="brand-specimen-lockup">
-              <div class="brand-link">
-                <img
-                  src="/icon.svg"
-                  alt=""
-                  width="30"
-                  height="30"
-                  class="brand-mark-lg"
-                />
-                <span class="brand-wordmark brand-wordmark-lg">
-                  <span class="brand-name">CrowdQ</span>
-                  <span class="brand-region">PH</span>
-                </span>
-              </div>
-              <span class="specimen-meta">
-                Plus Jakarta Sans · Unboxed PH qualifier
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="aw-closing" aria-label="Open live queue board">
         <div>
           <h2 class="aw-closing-h2">
             Heading out for an errand today?
           </h2>
           <p class="aw-copy" style="margin-top: 4px;">
-            Check the queue in seconds, or post a quick update from the line to
-            help the next neighbor in Bataan.
+            Check Bataan queues in seconds, or post a two-tap update from the
+            line to help the next neighbor.
           </p>
         </div>
         <a href="/board" class="btn btn-primary btn-lg">
@@ -440,9 +473,9 @@ const principles = [
 
     <footer class="site-footer">
       <div>
-        CrowdQ PH — Independent community-reported queue board for Bataan.
-        Updates expire automatically after 90 minutes. No accounts required;
-        location stays on your device.
+        CrowdQ PH — Independent community-reported queue board, launching first
+        in Bataan and built for the Philippines. Updates expire automatically
+        after 90 minutes. No accounts required; location stays on your device.
       </div>
       <div class="footer-links">
         <a href="/board">Live Queue Board</a>

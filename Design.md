@@ -11,7 +11,7 @@
 
 Two cohesive modes sharing one warm organic palette:
 
-- **Landing Page (`/`)**: Awwwards-inspired editorial architecture with monumental display typography, asymmetric hero layout, geometric 48-cell Bataan coverage waffle matrix, hover-illuminated full-width category index rows, and a live preview frame matching the app.
+- **Landing Page (`/`)**: Awwwards-inspired editorial architecture with monumental display typography, direct hero search and errand shortcuts, live Bataan Queue Monitor preview frame, combined principles and signal legend, a legend-backed Bataan-first-to-Philippines rollout roadmap, and hover-illuminated full-width category index rows.
 - **Main App (`/board`, `/place/:slug`)**: Soft warm-stone canvas (`#F3F2EC`) with pure white generously rounded cards (`24px` radius), warm sand active pill tabs (`#E7E5D9`), interactive horizontal pill-bar Queue Monitor summary, circular icon chrome, and a floating white bottom pill navigation dock with vibrant lime (`#B8F338`) active highlight.
 
 ## Logo System: The Counter-Stub Q

@@ -6,7 +6,7 @@ CrowdQ PH is a real-time, crowdsourced queue and service availability board for 
 
 ### 1. Live Queue Board & Universal Discovery
 
-- **Landing page & live preview (`/`)**: Awwwards-inspired editorial landing page on warm stone (`#F3F2EC`) with monumental display hero, live Bataan queue preview frame, 48-cell coverage waffle matrix, hover-illuminated full-width category directory index, 12-town pill grid, queue signal guide, and Counter-Stub Q brand specimen; redirects legacy `/?q=...` queries to `/board?q=...`.
+- **Landing page & live preview (`/`)**: Awwwards-inspired editorial landing page on warm stone (`#F3F2EC`) framing CrowdQ PH's nationwide Philippine queue mission with a Bataan-first Phase 1 rollout; includes direct hero search and quick errand shortcuts, live Bataan queue preview frame, combined principles and signal legend, 3-phase rollout roadmap (Bataan live -> Central Luzon -> Nationwide) with legend-backed expansion matrix, hover-illuminated Bataan category directory index, and 12-town pill grid; redirects legacy `/?q=...` queries to `/board?q=...`.
 - **Board view (`/board`)**: Warm-stone organic mobile-first app UI with circular header chrome, warm-sand category pill tabs, interactive horizontal pill-bar Queue Monitor summary, individual rounded white place cards (`24px` radius), floating bottom pill navigation dock with lime active highlight, deep links (`?q=`, `?town=`, `?category=`), and search clear control.
 - **Universal intent search**: Matches queries across place name, municipality, address, category label, service tags (e.g., `rabies`, `nbi`, `police clearance`, `sss`, `ayuda`), and latest crowd note.
 - **Location & town filtering**:
