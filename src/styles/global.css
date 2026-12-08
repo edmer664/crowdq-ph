@@ -677,34 +677,36 @@ textarea:focus-visible {
 
 @media (max-width: 540px) {
   .context-bar {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .context-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill-btn,
+  .select-wrap,
+  .context-bar .btn-ghost {
+    flex-shrink: 0;
   }
 
   .filter-pill-btn {
-    width: 100%;
-    min-height: 42px;
-    justify-content: center;
-    padding: 0 12px;
+    min-height: 40px;
+    padding: 0 16px;
     font-size: 0.82rem;
   }
 
-  .select-wrap {
-    grid-column: 1 / -1;
-    width: 100%;
-  }
-
   .town-select {
-    width: 100%;
-    min-height: 44px;
-    padding: 0 38px 0 36px;
-    font-size: 0.9rem;
+    min-height: 40px;
+    padding: 0 36px 0 34px;
+    font-size: 0.82rem;
   }
 
   .context-bar .btn-ghost {
-    grid-column: 1 / -1;
-    min-height: 38px;
+    min-height: 40px;
   }
 }
 

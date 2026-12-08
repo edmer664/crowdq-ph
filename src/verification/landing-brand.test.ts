@@ -176,13 +176,13 @@ describe("Formal Verification: Brand Logo & Design Guardrails", () => {
     );
   });
 
-  it("ensures the mobile town dropdown picker meets touch-target sizing and full-width layout", () => {
+  it("matches the mobile town dropdown and filter pills to the category chip strip", () => {
     const townSelectRule = globalCss.match(/\.town-select\s*\{[^}]*\}/);
     expect(townSelectRule).not.toBeNull();
     expect(townSelectRule![0]).toContain("appearance: none");
 
     expect(globalCss).toMatch(
-      /@media\s*\(max-width:\s*540px\)\s*\{[\s\S]*?\.context-bar\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)[\s\S]*?\.select-wrap\s*\{[^}]*grid-column:\s*1\s*\/\s*-1[\s\S]*?\.town-select\s*\{[^}]*width:\s*100%[\s\S]*?min-height:\s*44px/,
+      /@media\s*\(max-width:\s*540px\)\s*\{[\s\S]*?\.context-bar\s*\{[^}]*flex-wrap:\s*nowrap[\s\S]*?overflow-x:\s*auto[\s\S]*?\.filter-pill-btn\s*\{[^}]*min-height:\s*40px[\s\S]*?\.town-select\s*\{[^}]*min-height:\s*40px/,
     );
   });
 
