@@ -161,6 +161,21 @@ describe("Formal Verification: Brand Logo & Design Guardrails", () => {
     expect(strippedUrls).not.toContain("//");
   });
 
+  it("prevents mobile button overflow in place card footers", () => {
+    const footRule = globalCss.match(/\.place-card-foot\s*\{[^}]*\}/);
+    expect(footRule).not.toBeNull();
+    expect(footRule![0]).toContain("flex-wrap: wrap");
+
+    const signalTimeRule = globalCss.match(/\.signal-time\s*\{[^}]*\}/);
+    expect(signalTimeRule).not.toBeNull();
+    expect(signalTimeRule![0]).not.toContain("white-space: nowrap");
+    expect(signalTimeRule![0]).toContain("min-width: 0");
+
+    expect(globalCss).toMatch(
+      /@media\s*\(max-width:\s*540px\)\s*\{[\s\S]*?\.place-card-foot\s*\{[^}]*flex-direction:\s*column[\s\S]*?\.place-card-actions\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/,
+    );
+  });
+
   it("provides total visual cue coverage for every category, status, and operational blocker", () => {
     for (const category of PLACE_CATEGORIES) {
       expect(CATEGORY_ICON_MAP[category]).toBeDefined();

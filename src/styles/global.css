@@ -973,7 +973,8 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid var(--border-subtle);
@@ -982,13 +983,43 @@ textarea:focus-visible {
 .place-card-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+  max-width: 100%;
 }
 
 .signal-time {
   font-size: 0.74rem;
   color: var(--ink-muted);
-  white-space: nowrap;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+@media (max-width: 540px) {
+  .place-card-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .place-card-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .place-card-actions .btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .place-card-actions .btn-ghost {
+    border-color: var(--border);
+    background: var(--canvas);
+  }
 }
 
 .inline-shelf {
