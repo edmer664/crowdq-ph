@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   Building2,
   Check,
+  Home,
+  LayoutGrid,
   LocateFixed,
   MapPin,
   MessageSquarePlus,
@@ -39,7 +41,6 @@ import {
   CATEGORY_ICON_MAP,
   CategoryIconBadge,
   DisputedChip,
-  STATUS_ICON_MAP,
   StatusPill,
 } from "./visual-cues";
 
@@ -95,6 +96,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
   const [showAddPlaceModal, setShowAddPlaceModal] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     setClockNowMs(Date.now());
@@ -390,10 +392,22 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
     return matched;
   }, [enrichedPlaces, query, municipality, category, statusFilter, userCoords]);
 
-  const totalLiveCount = useMemo(
-    () => snapshot.places.filter((item) => item.activeReportCount > 0).length,
-    [snapshot.places],
-  );
+  const liveStats = useMemo(() => {
+    const counts: Record<QueueStatus, number> = {
+      short: 0,
+      moderate: 0,
+      long: 0,
+      cutoff: 0,
+    };
+    let total = 0;
+    for (const item of snapshot.places) {
+      if (item.activeReportCount > 0 && item.resolvedStatus !== "no_recent") {
+        counts[item.resolvedStatus] += 1;
+        total += 1;
+      }
+    }
+    return { counts, total };
+  }, [snapshot.places]);
 
   const liveEntries = useMemo(
     () =>
@@ -436,7 +450,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
   const remainingDirectoryCount =
     directoryEntries.length - visibleDirectoryEntries.length;
 
-  function renderLedgerRow(entry: {
+  function renderPlaceCard(entry: {
     item: PlaceSnapshot;
     distanceKm: number | null;
   }) {
@@ -444,11 +458,8 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
     const isExpanded = expandedPlaceId === item.place.id;
 
     return (
-      <article
-        key={item.place.id}
-        className={`ledger-row ${isExpanded ? "expanded" : ""}`}
-      >
-        <div className="ledger-row-grid">
+      <article key={item.place.id} className="place-card">
+        <div className="place-card-grid">
           <CategoryIconBadge category={item.place.category} size="md" />
 
           <div className="row-identity">
@@ -484,41 +495,44 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
             {item.latestNote && (
               <p className="row-note-line">“{item.latestNote}”</p>
             )}
-
-            <div className="row-actions-inline">
-              <button
-                type="button"
-                className="row-action-link"
-                aria-expanded={isExpanded}
-                onClick={() =>
-                  setExpandedPlaceId((current) =>
-                    current === item.place.id ? null : item.place.id,
-                  )
-                }
-              >
-                <MessageSquarePlus size={13} />
-                <span>{isExpanded ? "Close" : "Report queue"}</span>
-              </button>
-              <a
-                href={buildDirectionsUrl(item.place)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="row-action-link row-action-link-muted"
-              >
-                <Navigation size={12} />
-                <span>Directions</span>
-              </a>
-            </div>
           </div>
 
-          <div className="row-signal-col">
+          <div className="place-card-right">
             <StatusPill status={item.resolvedStatus} showMeter />
-            <span className="signal-time num">
-              {item.activeReportCount > 0
-                ? `${formatRelativeTime(item.lastReportedAtMs, nowMs)} · ${item.activeReportCount}`
-                : "No recent"}
-            </span>
             {item.isDisputed && <DisputedChip />}
+          </div>
+        </div>
+
+        <div className="place-card-foot">
+          <span className="signal-time num">
+            {item.activeReportCount > 0
+              ? `Updated ${formatRelativeTime(item.lastReportedAtMs, nowMs)} · ${item.activeReportCount} report${item.activeReportCount === 1 ? "" : "s"}`
+              : "No updates in 90m"}
+          </span>
+
+          <div className="place-card-actions">
+            <a
+              href={buildDirectionsUrl(item.place)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-sm btn-ghost"
+            >
+              <Navigation size={12} />
+              <span>Map</span>
+            </a>
+            <button
+              type="button"
+              className="btn btn-sm"
+              aria-expanded={isExpanded}
+              onClick={() =>
+                setExpandedPlaceId((current) =>
+                  current === item.place.id ? null : item.place.id,
+                )
+              }
+            >
+              <MessageSquarePlus size={12} />
+              <span>{isExpanded ? "Close" : "Report"}</span>
+            </button>
           </div>
         </div>
 
@@ -551,8 +565,8 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
         </div>
       )}
 
-      <header className="sticky-header">
-        <div className="header-inner">
+      <header className="app-topbar">
+        <div className="app-topbar-inner">
           <a href="/" className="brand-link" aria-label="CrowdQ PH home">
             <img src="/icon.svg" alt="" className="brand-mark" />
             <span className="brand-wordmark">
@@ -560,223 +574,263 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
               <span className="brand-region">PH</span>
             </span>
           </a>
+
           <div className="topbar-actions">
             <button
               type="button"
-              className="btn btn-ghost"
+              className="icon-circle-btn"
+              onClick={() => searchInputRef.current?.focus()}
+              aria-label="Focus search"
+            >
+              <Search size={16} />
+            </button>
+            <button
+              type="button"
+              className="icon-circle-btn"
               onClick={refreshSnapshot}
               disabled={refreshing}
               aria-label="Refresh live board"
             >
-              <RefreshCw size={14} className={refreshing ? "spin" : ""} />
-              <span className="num">{refreshing ? "Syncing" : "Sync"}</span>
+              <RefreshCw size={16} className={refreshing ? "spin" : ""} />
             </button>
             <button
               type="button"
-              className="btn btn-primary"
+              className="icon-circle-btn active"
               onClick={() => setShowAddPlaceModal(true)}
+              aria-label="Add place or pop-up"
             >
-              <Plus size={15} />
-              <span>Add place</span>
+              <Plus size={17} />
             </button>
           </div>
         </div>
       </header>
 
-      <div className="page-shell">
+      <div className="app-shell">
         <main id="main-content">
-          <section
-            className="board-controls"
-            aria-label="Search queues in Bataan"
-          >
-            <div className="board-header-row">
-              <h1 className="board-heading">Bataan Live Queue Board</h1>
-              <span className="board-meta-line num">
-                <span
-                  className={`pulse-dot ${totalLiveCount === 0 ? "pulse-dot-idle" : ""}`}
-                  aria-hidden="true"
-                />
-                {totalLiveCount > 0
-                  ? `${totalLiveCount} live · ${combinedPlaces.length} listed`
-                  : `${combinedPlaces.length} listed`}
-              </span>
+          <div className="app-hero-row">
+            <div>
+              <h1 className="app-hero-title">Queue Monitor</h1>
+              <p className="app-hero-sub num">
+                {liveStats.total > 0
+                  ? `${liveStats.total} active now across ${combinedPlaces.length} Bataan places`
+                  : `${combinedPlaces.length} Bataan places monitored`}
+              </p>
             </div>
-
-            <div className="search-box">
-              <Search size={16} className="search-icon" aria-hidden="true" />
-              <input
-                type="search"
-                aria-label="Search by service, clinic, agency, or pop-up"
-                className="search-input"
-                placeholder="Search rabies, NBI, BPI, Mercury Drug, SSS, barangay..."
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setVisibleLimit(DIRECTORY_PAGE_SIZE);
-                }}
-              />
-              {query.length > 0 && (
-                <button
-                  type="button"
-                  className="search-clear-btn"
-                  aria-label="Clear search"
-                  onClick={() => setQuery("")}
-                >
-                  <X size={15} />
-                </button>
-              )}
-            </div>
-
-            <div className="context-bar">
-              <button
-                type="button"
-                className={`filter-pill-btn ${userCoords ? "active" : ""}`}
-                onClick={handleToggleNearMe}
-                disabled={locating}
-                aria-pressed={Boolean(userCoords)}
-              >
-                <LocateFixed size={14} />
-                <span>
-                  {locating
-                    ? "Locating..."
-                    : userCoords
-                      ? "Nearest to you"
-                      : "Near me"}
-                </span>
-              </button>
-
-              <span className="select-wrap">
-                <MapPin
-                  size={13}
-                  className="select-leading-icon"
-                  aria-hidden="true"
-                />
-                <select
-                  className="town-select"
-                  aria-label="Select your town"
-                  value={municipality}
-                  onChange={(event) =>
-                    handleTownChange(
-                      event.target.value as "all" | BataanMunicipality,
-                    )
-                  }
-                >
-                  <option value="all">All Bataan</option>
-                  {BATAAN_MUNICIPALITIES.map((town) => (
-                    <option key={town} value={town}>
-                      {town}
-                    </option>
-                  ))}
-                </select>
-              </span>
-
-              <button
-                type="button"
-                className={`filter-pill-btn ${includeNearby ? "active" : ""}`}
-                onClick={() => void handleToggleNearbyCatalog()}
-                disabled={loadingNearby}
-                aria-pressed={includeNearby}
-              >
-                <Building2 size={14} />
-                <span>
-                  {loadingNearby
-                    ? "Loading..."
-                    : includeNearby
-                      ? "All Bataan places"
-                      : "More nearby places"}
-                </span>
-              </button>
-
-              {hasActiveFilters && (
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-sm"
-                  onClick={clearFilters}
-                >
-                  Reset
-                </button>
-              )}
-            </div>
-
-            <div
-              className="scope-tabs"
-              role="group"
-              aria-label="Filter by category"
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setShowAddPlaceModal(true)}
             >
+              <Plus size={13} />
+              <span>Add place</span>
+            </button>
+          </div>
+
+          <div
+            className="pill-tabs"
+            role="group"
+            aria-label="Filter by category"
+          >
+            <button
+              type="button"
+              aria-pressed={category === "all"}
+              className={`pill-tab ${category === "all" ? "active" : ""}`}
+              onClick={() => void handleCategoryChange("all")}
+            >
+              <span>All Places</span>
+              <span className="tab-count num">{combinedPlaces.length}</span>
+            </button>
+
+            {liveStats.total > 0 && (
               <button
                 type="button"
-                aria-pressed={category === "all"}
-                className={`scope-tab ${category === "all" ? "active" : ""}`}
-                onClick={() => void handleCategoryChange("all")}
+                aria-pressed={category === "live"}
+                className={`pill-tab ${category === "live" ? "active" : ""}`}
+                onClick={() => void handleCategoryChange("live")}
               >
-                <span>All</span>
-                <span className="tab-count num">{combinedPlaces.length}</span>
+                <Activity size={13} aria-hidden="true" />
+                <span>Live Now</span>
+                <span className="tab-count num">{liveStats.total}</span>
               </button>
+            )}
 
-              {totalLiveCount > 0 && (
+            {PLACE_CATEGORIES.map((cat) => {
+              const Icon = CATEGORY_ICON_MAP[cat];
+              return (
                 <button
+                  key={cat}
                   type="button"
-                  aria-pressed={category === "live"}
-                  className={`scope-tab ${category === "live" ? "active" : ""}`}
-                  onClick={() => void handleCategoryChange("live")}
+                  aria-pressed={category === cat}
+                  className={`pill-tab ${category === cat ? "active" : ""}`}
+                  onClick={() => void handleCategoryChange(cat)}
                 >
-                  <Activity size={13} aria-hidden="true" />
-                  <span>Live now</span>
-                  <span className="tab-count num">{totalLiveCount}</span>
+                  <Icon size={13} aria-hidden="true" />
+                  <span>{PLACE_CATEGORY_LABELS[cat]}</span>
                 </button>
-              )}
+              );
+            })}
+          </div>
 
-              {PLACE_CATEGORIES.map((cat) => {
-                const Icon = CATEGORY_ICON_MAP[cat];
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    aria-pressed={category === cat}
-                    className={`scope-tab ${category === cat ? "active" : ""}`}
-                    onClick={() => void handleCategoryChange(cat)}
-                  >
-                    <Icon size={13} aria-hidden="true" />
-                    <span>{PLACE_CATEGORY_LABELS[cat]}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {totalLiveCount > 0 && (
-              <div
-                className="status-filter-bar"
-                role="group"
-                aria-label="Filter by queue status"
+          <div className="search-box">
+            <Search size={16} className="search-icon" aria-hidden="true" />
+            <input
+              ref={searchInputRef}
+              type="search"
+              aria-label="Search by service, clinic, agency, or pop-up"
+              className="search-input"
+              placeholder="Search rabies, NBI, BPI, Mercury Drug, SSS, barangay..."
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setVisibleLimit(DIRECTORY_PAGE_SIZE);
+              }}
+            />
+            {query.length > 0 && (
+              <button
+                type="button"
+                className="search-clear-btn"
+                aria-label="Clear search"
+                onClick={() => setQuery("")}
               >
-                <button
-                  type="button"
-                  aria-pressed={statusFilter === "all"}
-                  className={`status-filter-chip ${statusFilter === "all" ? "active" : ""}`}
-                  onClick={() => setStatusFilter("all")}
-                >
-                  Any wait
-                </button>
+                <X size={15} />
+              </button>
+            )}
+          </div>
+
+          <div className="context-bar">
+            <button
+              type="button"
+              className={`filter-pill-btn ${userCoords ? "active" : ""}`}
+              onClick={handleToggleNearMe}
+              disabled={locating}
+              aria-pressed={Boolean(userCoords)}
+            >
+              <LocateFixed size={14} />
+              <span>
+                {locating
+                  ? "Locating..."
+                  : userCoords
+                    ? "Nearest to you"
+                    : "Near me"}
+              </span>
+            </button>
+
+            <span className="select-wrap">
+              <MapPin
+                size={13}
+                className="select-leading-icon"
+                aria-hidden="true"
+              />
+              <select
+                className="town-select"
+                aria-label="Select your town"
+                value={municipality}
+                onChange={(event) =>
+                  handleTownChange(
+                    event.target.value as "all" | BataanMunicipality,
+                  )
+                }
+              >
+                <option value="all">All Bataan</option>
+                {BATAAN_MUNICIPALITIES.map((town) => (
+                  <option key={town} value={town}>
+                    {town}
+                  </option>
+                ))}
+              </select>
+            </span>
+
+            <button
+              type="button"
+              className={`filter-pill-btn ${includeNearby ? "active" : ""}`}
+              onClick={() => void handleToggleNearbyCatalog()}
+              disabled={loadingNearby}
+              aria-pressed={includeNearby}
+            >
+              <Building2 size={14} />
+              <span>
+                {loadingNearby
+                  ? "Loading..."
+                  : includeNearby
+                    ? "All Bataan places"
+                    : "More nearby"}
+              </span>
+            </button>
+
+            {hasActiveFilters && (
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={clearFilters}
+              >
+                Reset
+              </button>
+            )}
+          </div>
+
+          {liveStats.total > 0 && (
+            <section className="monitor-card" aria-label="Live queue summary">
+              <div className="monitor-head">
+                <span className="monitor-label">Live Queue Status</span>
+                {statusFilter !== "all" && (
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => setStatusFilter("all")}
+                  >
+                    Show all
+                  </button>
+                )}
+              </div>
+
+              <div className="monitor-stat">
+                <span className="monitor-big-num num">{liveStats.total}</span>
+                <span className="monitor-stat-desc">
+                  active location{liveStats.total === 1 ? "" : "s"} in the last
+                  90m
+                </span>
+              </div>
+
+              <div className="status-bars-stack">
                 {QUEUE_STATUSES.map((st) => {
-                  const Icon = STATUS_ICON_MAP[st];
+                  const count = liveStats.counts[st];
+                  const pct =
+                    liveStats.total > 0
+                      ? Math.round((count / liveStats.total) * 100)
+                      : 0;
+                  const active = statusFilter === st;
                   return (
                     <button
                       key={st}
                       type="button"
-                      aria-pressed={statusFilter === st}
-                      className={`status-filter-chip ${statusFilter === st ? "active" : ""}`}
+                      aria-pressed={active}
+                      className={`status-bar-btn ${active ? "active" : ""}`}
                       onClick={() =>
                         setStatusFilter((prev) => (prev === st ? "all" : st))
                       }
                     >
-                      <Icon size={12} aria-hidden="true" />
-                      <span>{QUEUE_STATUS_META[st].shortLabel}</span>
+                      <span className="status-bar-left">
+                        <span className="status-bar-name">
+                          {QUEUE_STATUS_META[st].shortLabel}
+                        </span>
+                        <span className="status-bar-track" aria-hidden="true">
+                          <span
+                            className={`status-bar-fill fill-${st}`}
+                            style={{
+                              width: `${Math.max(pct, count > 0 ? 10 : 0)}%`,
+                            }}
+                          />
+                        </span>
+                      </span>
+                      <span className={`status-bar-pill pill-${st} num`}>
+                        {count}
+                      </span>
                     </button>
                   );
                 })}
               </div>
-            )}
-          </section>
+            </section>
+          )}
 
           {liveEntries.length > 0 && (
             <section className="ledger-section" aria-label="Live now">
@@ -786,11 +840,11 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
                   <h2 className="section-heading">Live Now</h2>
                 </span>
                 <span className="section-count num">
-                  {liveEntries.length} active · last 90m
+                  {liveEntries.length} active
                 </span>
               </div>
-              <div className="list-card">
-                {liveEntries.map(renderLedgerRow)}
+              <div className="place-cards-stack">
+                {liveEntries.map(renderPlaceCard)}
               </div>
             </section>
           )}
@@ -811,60 +865,58 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
               </div>
 
               {filtered.length === 0 ? (
-                <div className="list-card">
-                  <div className="empty-state">
-                    <span className="empty-state-icon" aria-hidden="true">
-                      <Search size={18} />
-                    </span>
-                    <p>
-                      {query.trim().length > 0
-                        ? `No listing matched “${query.trim()}”. Add this office, clinic, or pop-up release so others in Bataan can see its live queue.`
-                        : "No locations match your current town, category, or status filters."}
-                    </p>
-                    <div className="empty-state-actions">
-                      {!includeNearby && query.trim().length > 0 && (
-                        <button
-                          type="button"
-                          className="btn"
-                          disabled={loadingNearby}
-                          onClick={() => void handleToggleNearbyCatalog()}
-                        >
-                          <Building2 size={14} />
-                          <span>
-                            {loadingNearby
-                              ? "Loading..."
-                              : "Search all Bataan places"}
-                          </span>
-                        </button>
-                      )}
-                      {hasActiveFilters && (
-                        <button
-                          type="button"
-                          className="btn"
-                          onClick={clearFilters}
-                        >
-                          Clear filters
-                        </button>
-                      )}
+                <div className="empty-state">
+                  <span className="empty-state-icon" aria-hidden="true">
+                    <Search size={18} />
+                  </span>
+                  <p>
+                    {query.trim().length > 0
+                      ? `No listing matched “${query.trim()}”. Add this office, clinic, or pop-up release so others in Bataan can see its live queue.`
+                      : "No locations match your current town, category, or status filters."}
+                  </p>
+                  <div className="empty-state-actions">
+                    {!includeNearby && query.trim().length > 0 && (
                       <button
                         type="button"
-                        className="btn btn-primary"
-                        onClick={() => setShowAddPlaceModal(true)}
+                        className="btn"
+                        disabled={loadingNearby}
+                        onClick={() => void handleToggleNearbyCatalog()}
                       >
-                        <Plus size={14} />
+                        <Building2 size={14} />
                         <span>
-                          {query.trim().length > 0
-                            ? `Add “${query.trim()}”`
-                            : "Add place or pop-up"}
+                          {loadingNearby
+                            ? "Loading..."
+                            : "Search all Bataan places"}
                         </span>
                       </button>
-                    </div>
+                    )}
+                    {hasActiveFilters && (
+                      <button
+                        type="button"
+                        className="btn"
+                        onClick={clearFilters}
+                      >
+                        Clear filters
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => setShowAddPlaceModal(true)}
+                    >
+                      <Plus size={14} />
+                      <span>
+                        {query.trim().length > 0
+                          ? `Add “${query.trim()}”`
+                          : "Add place or pop-up"}
+                      </span>
+                    </button>
                   </div>
                 </div>
               ) : (
                 <>
-                  <div className="list-card">
-                    {visibleDirectoryEntries.map(renderLedgerRow)}
+                  <div className="place-cards-stack">
+                    {visibleDirectoryEntries.map(renderPlaceCard)}
                   </div>
                   {remainingDirectoryCount > 0 && (
                     <div className="load-more-row">
@@ -894,12 +946,56 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
             on your device. Map data © OpenStreetMap contributors.
           </div>
           <div className="footer-links">
-            <a href="/">About CrowdQ PH</a>
-            <a href="/llms.txt">AI / AEO Index (llms.txt)</a>
+            <a href="/">Home</a>
+            <a href="/llms.txt">AI Index (llms.txt)</a>
             <a href="/.well-known/mcp.json">MCP Endpoint</a>
           </div>
         </footer>
       </div>
+
+      <nav className="bottom-dock-wrap" aria-label="Quick navigation">
+        <div className="bottom-dock">
+          <a href="/" className="dock-item" aria-label="Home">
+            <Home size={19} />
+          </a>
+          <button
+            type="button"
+            className={`dock-item ${!userCoords ? "active" : ""}`}
+            onClick={() => {
+              setUserCoords(null);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            aria-label="Live Board"
+          >
+            <LayoutGrid size={19} />
+          </button>
+          <button
+            type="button"
+            className={`dock-item ${userCoords ? "active" : ""}`}
+            onClick={handleToggleNearMe}
+            aria-label="Sort by nearest places"
+          >
+            <LocateFixed size={19} />
+          </button>
+          <button
+            type="button"
+            className="dock-item"
+            onClick={() => setShowAddPlaceModal(true)}
+            aria-label="Add place"
+          >
+            <Plus size={20} />
+          </button>
+          <button
+            type="button"
+            className="dock-item"
+            onClick={refreshSnapshot}
+            disabled={refreshing}
+            aria-label="Sync live board"
+          >
+            <RefreshCw size={18} className={refreshing ? "spin" : ""} />
+          </button>
+        </div>
+      </nav>
 
       {showAddPlaceModal && (
         <AddPlaceModal

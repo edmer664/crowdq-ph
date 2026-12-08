@@ -1,5 +1,5 @@
 ---
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import {
   BlockerChip,
@@ -13,7 +13,6 @@ import {
   selectFeaturedPlaces,
 } from '@/domain/landing';
 import {
-  OPERATIONAL_BLOCKER_LABELS,
   OPERATIONAL_BLOCKERS,
   QUEUE_STATUS_META,
   QUEUE_STATUSES,
@@ -32,6 +31,24 @@ Astro.response.headers.set(
 const snapshot = await getBoardSnapshot();
 const featuredPlaces = selectFeaturedPlaces(snapshot, 4);
 const coverage = computeCoverageStats(snapshot);
+
+const waffleTotal = 48;
+const liveCells = Math.min(
+  waffleTotal,
+  coverage.totalLivePlaces > 0
+    ? Math.max(4, Math.round((coverage.totalLivePlaces / Math.max(coverage.totalPlaces, 1)) * waffleTotal))
+    : 0
+);
+const monitoredCells = Math.min(waffleTotal, Math.max(liveCells, 33));
+const waffleCells = Array.from({ length: waffleTotal }, (_, idx) => {
+  if (idx < liveCells) {
+    return 'live';
+  }
+  if (idx < monitoredCells) {
+    return 'monitored';
+  }
+  return 'idle';
+});
 
 const title = 'CrowdQ PH — Live Queue & Service Board for Bataan';
 const description =
@@ -58,38 +75,24 @@ const jsonLd = {
 
 const principles = [
   {
+    idx: '01',
     title: 'Spot cut-offs before commuting',
     body: 'See live advisories like No stock, System offline, Staff out, or Cut-off before spending fare and hours on a closed counter.',
   },
   {
-    title: 'Two taps from the line, no login',
-    body: 'No accounts, passwords, or modal forms. Open any row, tap Short, Moderate, Long, or Cut-off, and help everyone behind you.',
+    idx: '02',
+    title: 'Two taps from the line, zero accounts',
+    body: 'No login walls, passwords, or modal forms. Open any place, tap Short, Moderate, Long, or Cut-off, and help everyone behind you.',
   },
   {
+    idx: '03',
     title: 'Freshness enforced every 90 minutes',
-    body: 'Stale reports expire automatically after 90 minutes. Newer updates carry more weight and conflicting reports show a mixed flag.',
+    body: 'Reports expire automatically after 90 minutes. Newer updates carry more weight and conflicting reports surface a mixed flag.',
   },
   {
-    title: 'Lightweight for mobile data',
-    body: 'Zero heavy map tiles, installable offline shell, on-device GPS sorting, and one-tap Google Maps directions when you head out.',
-  },
-];
-
-const workflowSteps = [
-  {
-    step: '1',
-    title: 'Search by service or town',
-    body: 'Type what you need — rabies, NBI, SSS, police clearance, or your town — or sort by nearest using on-device GPS.',
-  },
-  {
-    step: '2',
-    title: 'Scan visual queue signals',
-    body: 'Check the status badge, 3-bar wait meter, active advisories, and the latest neighbor note posted within 90 minutes.',
-  },
-  {
-    step: '3',
-    title: 'Update in two taps',
-    body: 'Already at the window? Expand the inline shelf beneath any row, pick the queue level, and add an optional advisory.',
+    idx: '04',
+    title: 'Built for mobile data and on-device GPS',
+    body: 'Zero heavy map tiles, installable offline shell, local proximity sorting, and one-tap Google Maps directions.',
   },
 ];
 ---
@@ -102,8 +105,8 @@ const workflowSteps = [
 >
   <a href="#main-content" class="skip-link">Skip to content</a>
 
-  <header class="sticky-header">
-    <div class="header-inner header-inner-wide">
+  <header class="aw-header">
+    <div class="aw-header-inner">
       <a href="/" class="brand-link" aria-label="CrowdQ PH home">
         <img src="/icon.svg" alt="" class="brand-mark" width="28" height="28" />
         <span class="brand-wordmark">
@@ -112,171 +115,218 @@ const workflowSteps = [
         </span>
       </a>
 
-      <nav class="landing-nav" aria-label="Primary navigation">
-        <a href="#how-it-works" class="landing-nav-link">How it works</a>
-        <a href="#coverage" class="landing-nav-link">Coverage</a>
-        <a href="#brand" class="landing-nav-link">Open &amp; Civic</a>
+      <nav class="aw-nav" aria-label="Primary navigation">
+        <a href="#index" class="aw-nav-link">Directory</a>
+        <a href="#signals" class="aw-nav-link">Signals</a>
+        <a href="#open" class="aw-nav-link">Open Data</a>
         <a href="/board" class="btn btn-primary">
-          <span>Open Live Board</span>
-          <ArrowRight size={14} aria-hidden="true" />
+          <span>Open Board</span>
+          <span class="aw-cta-circle" aria-hidden="true">
+            <ArrowUpRight size={15} />
+          </span>
         </a>
       </nav>
     </div>
   </header>
 
-  <div class="landing-shell">
+  <div class="aw-shell">
     <main id="main-content">
-      <section class="landing-hero" aria-label="CrowdQ PH overview">
-        <div>
-          <h1 class="landing-h1">
-            Check the line in Bataan before you leave home.
-          </h1>
-          <p class="landing-lead">
-            Live, community-reported queue lengths, cut-offs, and service
-            advisories for hospitals, animal bite clinics, government agencies,
-            municipal halls, barangays, and pop-up releases across Bataan.
-          </p>
+      <section class="aw-hero" aria-label="CrowdQ PH overview">
+        <h1 class="aw-display">
+          Check the line in Bataan before you leave.
+        </h1>
 
-          <div class="landing-cta-row">
-            <a href="/board" class="btn btn-primary btn-lg">
-              <span>Open Live Board</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </a>
-            <a href="#how-it-works" class="btn btn-lg">How it works</a>
-          </div>
-
-          <div class="hero-fact-strip num">
-            <span><strong>{coverage.totalPlaces}</strong> locations</span>
-            <span class="sep">·</span>
-            <span><strong>{coverage.coveredMunicipalities}</strong> Bataan towns</span>
-            <span class="sep">·</span>
-            <span><strong>90m</strong> auto-expiry</span>
-          </div>
-        </div>
-
-        <aside
-          class="preview-panel"
-          aria-label="Live Bataan departure board preview"
-        >
-          <div class="preview-panel-head">
-            <span class="preview-panel-title">
-              <span
-                class={`pulse-dot ${coverage.totalLivePlaces === 0 ? 'pulse-dot-idle' : ''}`}
-                aria-hidden="true"
-              />
-              <span>Bataan Live Board</span>
-            </span>
-            <span class="preview-panel-meta num">
-              {
-                coverage.totalLivePlaces > 0
-                  ? `${coverage.totalLivePlaces} active now`
-                  : `${coverage.totalPlaces} monitored`
-              }
-            </span>
-          </div>
-
-          <div class="preview-list">
-            {
-              featuredPlaces.map((item) => (
-                <a href={`/place/${item.place.slug}`} class="preview-row">
-                  <CategoryIconBadge category={item.place.category} size="md" />
-                  <div class="preview-row-main">
-                    <span class="preview-row-name">{item.place.name}</span>
-                    <span class="preview-row-sub">
-                      <span>{item.place.municipality}</span>
-                      <span class="sep">·</span>
-                      <span>Peak {item.place.typicalPeak}</span>
-                    </span>
-                    {item.activeBlockers.length > 0 && (
-                      <span class="preview-row-blocker">
-                        {item.activeBlockers
-                          .map((b) => OPERATIONAL_BLOCKER_LABELS[b])
-                          .join(' · ')}
-                      </span>
-                    )}
-                  </div>
-                  <div class="preview-row-signal">
-                    <StatusPill status={item.resolvedStatus} showMeter />
-                    <span class="signal-time num">
-                      {item.activeReportCount > 0
-                        ? `${item.activeReportCount} report${item.activeReportCount === 1 ? '' : 's'}`
-                        : 'No recent'}
-                    </span>
-                  </div>
-                </a>
-              ))
-            }
-          </div>
-
-          <div class="preview-panel-foot">
-            <a href="/board" class="text-link-accent">
-              <span>View all {coverage.totalPlaces} Bataan locations</span>
-              <ArrowRight size={14} aria-hidden="true" />
-            </a>
-          </div>
-        </aside>
-      </section>
-
-      <section class="landing-section" aria-labelledby="why-heading">
-        <div class="section-head-row">
+        <div class="aw-hero-lower">
           <div>
-            <h2 id="why-heading" class="landing-h2">
-              Built for everyday errands, not guesswork.
-            </h2>
-            <p class="landing-section-copy">
-              Quick observations from neighbors already in line, organized into
-              a calm, fast-scanning board.
+            <p class="aw-lead">
+              A live, community-reported queue monitor for Bataan hospitals,
+              animal bite clinics, government agencies, municipal halls,
+              barangays, and pop-up releases.
             </p>
+
+            <div class="aw-cta-group">
+              <a href="/board" class="btn btn-primary btn-lg">
+                <span>Open Live Board</span>
+                <span class="aw-cta-circle" aria-hidden="true">
+                  <ArrowRight size={15} />
+                </span>
+              </a>
+              <a href="#index" class="btn btn-lg">Explore Bataan</a>
+            </div>
+
+            <div class="aw-hero-facts num">
+              <span><strong>{coverage.totalPlaces}</strong> places</span>
+              <span class="sep">·</span>
+              <span><strong>{coverage.coveredMunicipalities}</strong> towns</span>
+              <span class="sep">·</span>
+              <span><strong>90m</strong> live window</span>
+            </div>
+          </div>
+
+          <aside
+            class="aw-preview-frame"
+            aria-label="Live Bataan queue board preview"
+          >
+            <div class="aw-preview-head">
+              <span class="aw-preview-title">
+                <span
+                  class={`pulse-dot ${coverage.totalLivePlaces === 0 ? 'pulse-dot-idle' : ''}`}
+                  aria-hidden="true"
+                />
+                <span>Queue Monitor</span>
+              </span>
+              <span class="section-count num">
+                {
+                  coverage.totalLivePlaces > 0
+                    ? `${coverage.totalLivePlaces} active now`
+                    : `${coverage.totalPlaces} monitored`
+                }
+              </span>
+            </div>
+
+            <div class="aw-preview-list">
+              {
+                featuredPlaces.map((item) => (
+                  <a href={`/place/${item.place.slug}`} class="aw-preview-row">
+                    <CategoryIconBadge category={item.place.category} size="sm" />
+                    <div style="min-width: 0;">
+                      <span class="aw-preview-name">{item.place.name}</span>
+                      <span class="aw-preview-sub">
+                        {item.place.municipality} · Peak {item.place.typicalPeak}
+                      </span>
+                    </div>
+                    <StatusPill status={item.resolvedStatus} showMeter />
+                  </a>
+                ))
+              }
+            </div>
+
+            <a href="/board" class="aw-preview-foot">
+              <span>View all {coverage.totalPlaces} Bataan locations</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="aw-section" aria-labelledby="why-heading">
+        <div class="aw-section-grid">
+          <div class="aw-matrix-card">
+            <div class="aw-matrix-top">
+              <div>
+                <div class="aw-mega-num num">{coverage.totalPlaces}</div>
+                <div class="aw-matrix-caption">
+                  Monitored civic stations across all{' '}
+                  {coverage.coveredMunicipalities} Bataan municipalities
+                </div>
+              </div>
+            </div>
+            <div class="waffle-grid" aria-hidden="true">
+              {
+                waffleCells.map((state) => (
+                  <span class={`waffle-cell ${state}`} />
+                ))
+              }
+            </div>
+          </div>
+
+          <div>
+            <h2 id="why-heading" class="aw-h2">
+              Real-time street truth, not guesswork.
+            </h2>
+            <p class="aw-copy">
+              Built so residents can check a queue or share a two-tap update
+              from the line without accounts or clutter.
+            </p>
+
+            <div class="aw-principles" style="margin-top: 24px;">
+              {
+                principles.map((item) => (
+                  <div class="aw-principle-row">
+                    <span class="aw-principle-idx num">{item.idx}</span>
+                    <div>
+                      <h3 class="aw-principle-title">{item.title}</h3>
+                      <p class="aw-principle-body">{item.body}</p>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="principle-grid">
+      <section id="index" class="aw-section" aria-labelledby="index-heading">
+        <div class="aw-section-grid" style="align-items: end;">
+          <h2 id="index-heading" class="aw-h2">
+            Province-wide directory
+          </h2>
+          <p class="aw-copy" style="margin-top: 0;">
+            Jump straight into any service category or municipality across
+            Bataan.
+          </p>
+        </div>
+
+        <div class="aw-index-list">
           {
-            principles.map((item) => (
-              <div class="principle-item">
-                <h3 class="principle-title">{item.title}</h3>
-                <p class="principle-text">{item.body}</p>
-              </div>
+            coverage.categories.map((row) => (
+              <a
+                href={buildLandingBoardHref({ category: row.category })}
+                class="aw-index-row"
+              >
+                <CategoryIconBadge category={row.category} size="md" />
+                <div style="min-width: 0;">
+                  <span class="aw-index-name">{row.label}</span>
+                  <span class="aw-index-examples">
+                    {row.examples.join(' · ')}
+                  </span>
+                </div>
+                <span class="aw-index-count num">{row.count} listed</span>
+                <span class="aw-index-arrow" aria-hidden="true">
+                  <ArrowUpRight size={15} />
+                </span>
+              </a>
+            ))
+          }
+        </div>
+
+        <div class="aw-towns-grid" aria-label="Bataan municipalities">
+          {
+            coverage.municipalities.map((row) => (
+              <a
+                href={buildLandingBoardHref({ town: row.municipality })}
+                class="aw-town-pill"
+              >
+                <span>{row.municipality}</span>
+                <span class="aw-town-count num">{row.count}</span>
+              </a>
             ))
           }
         </div>
       </section>
 
-      <section
-        id="how-it-works"
-        class="landing-section"
-        aria-labelledby="how-heading"
-      >
-        <div class="section-head-row">
-          <h2 id="how-heading" class="landing-h2">How the live board works</h2>
-          <span class="section-head-note">No account required</span>
+      <section id="signals" class="aw-section" aria-labelledby="signals-heading">
+        <div class="aw-section-grid" style="align-items: end;">
+          <h2 id="signals-heading" class="aw-h2">
+            Readable at a single glance.
+          </h2>
+          <p class="aw-copy" style="margin-top: 0;">
+            Every listing pairs a 3-bar wait signal with real-world counter
+            advisories reported within the last 90 minutes.
+          </p>
         </div>
 
-        <ol class="workflow-strip">
-          {
-            workflowSteps.map((item) => (
-              <li class="workflow-step">
-                <div class="workflow-step-head">
-                  <span class="workflow-step-num num">{item.step}.</span>
-                  <h3 class="workflow-step-title">{item.title}</h3>
-                </div>
-                <p class="workflow-step-body">{item.body}</p>
-              </li>
-            ))
-          }
-        </ol>
-
-        <div class="signal-legend">
-          <div class="signal-legend-col">
-            <h3 class="signal-ref-title">Queue status signals</h3>
-            <div class="signal-ref-list">
+        <div class="aw-signal-strip">
+          <div class="aw-signal-box">
+            <h3 class="aw-signal-title">Queue Status Signals</h3>
+            <div class="aw-signal-rows">
               {
                 QUEUE_STATUSES.map((status) => {
                   const meta = QUEUE_STATUS_META[status];
                   return (
-                    <div class="signal-ref-row">
+                    <div class="aw-signal-row">
                       <StatusPill status={status} showMeter />
-                      <span class="signal-ref-desc">{meta.description}</span>
+                      <span class="aw-signal-desc">{meta.description}</span>
                     </div>
                   );
                 })
@@ -284,8 +334,8 @@ const workflowSteps = [
             </div>
           </div>
 
-          <div class="signal-legend-col">
-            <h3 class="signal-ref-title">Operational advisories</h3>
+          <div class="aw-signal-box">
+            <h3 class="aw-signal-title">Operational Advisories</h3>
             <div class="advisory-ref-list">
               {
                 OPERATIONAL_BLOCKERS.map((blocker) => (
@@ -297,90 +347,22 @@ const workflowSteps = [
         </div>
       </section>
 
-      <section
-        id="coverage"
-        class="landing-section"
-        aria-labelledby="coverage-heading"
-      >
-        <div class="section-head-row">
-          <h2 id="coverage-heading" class="landing-h2">
-            Province-wide Bataan coverage
-          </h2>
-          <span class="section-head-note num">
-            {coverage.totalPlaces} locations across{' '}
-            {coverage.coveredMunicipalities} towns
-          </span>
-        </div>
-
-        <div class="coverage-split">
-          <div class="coverage-card">
-            <div class="coverage-card-head">
-              <h3 class="section-heading">Service Categories</h3>
-              <span class="section-count">Tap to filter</span>
-            </div>
-            <div>
-              {
-                coverage.categories.map((row) => (
-                  <a
-                    href={buildLandingBoardHref({ category: row.category })}
-                    class="coverage-cat-row"
-                  >
-                    <CategoryIconBadge category={row.category} size="sm" />
-                    <div class="coverage-cat-info">
-                      <span class="coverage-cat-name">{row.label}</span>
-                      <span class="coverage-cat-examples">
-                        {row.examples.join(' · ')}
-                      </span>
-                    </div>
-                    <span class="coverage-count num">{row.count}</span>
-                  </a>
-                ))
-              }
-            </div>
-          </div>
-
-          <div class="coverage-card">
-            <div class="coverage-card-head">
-              <h3 class="section-heading">Municipalities</h3>
-              <span class="section-count">Select town</span>
-            </div>
-            <div class="town-ledger-grid">
-              {
-                coverage.municipalities.map((row) => (
-                  <a
-                    href={buildLandingBoardHref({ town: row.municipality })}
-                    class="town-ledger-link"
-                  >
-                    <span class="town-ledger-name">{row.municipality}</span>
-                    <span class="coverage-count num">{row.count}</span>
-                  </a>
-                ))
-              }
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="brand"
-        class="landing-section"
-        aria-labelledby="brand-heading"
-      >
-        <div class="brand-split">
+      <section id="open" class="aw-section" aria-labelledby="open-heading">
+        <div class="aw-section-grid">
           <div>
-            <h2 id="brand-heading" class="landing-h2">
+            <h2 id="open-heading" class="aw-h2">
               Independent civic utility, open by design.
             </h2>
-            <p class="landing-section-copy">
+            <p class="aw-copy">
               CrowdQ PH is a neutral community utility — never an official LGU
-              portal and never gated behind an account. Machine-readable
+              portal and never locked behind a sign-in wall. Live JSON
               snapshots and MCP endpoints stay open for residents and civic
               tools.
             </p>
             <div class="open-endpoints">
-              <a href="/llms.txt" class="text-link-accent">AI Index (llms.txt)</a>
-              <a href="/.well-known/mcp.json" class="text-link-accent">MCP Manifest</a>
-              <a href="/api/snapshot" class="text-link-accent">JSON Snapshot</a>
+              <a href="/llms.txt" class="btn btn-sm">AI Index (llms.txt)</a>
+              <a href="/.well-known/mcp.json" class="btn btn-sm">MCP Manifest</a>
+              <a href="/api/snapshot" class="btn btn-sm">JSON Snapshot</a>
             </div>
           </div>
 
@@ -410,7 +392,7 @@ const workflowSteps = [
                 />
                 <div>
                   <div class="specimen-title">Monochrome Mark</div>
-                  <div class="specimen-meta num">#111315 on #F7F8FA · 17.4:1</div>
+                  <div class="specimen-meta num">#111315 on #F3F2EC · 17.4:1</div>
                 </div>
               </div>
             </div>
@@ -437,19 +419,21 @@ const workflowSteps = [
         </div>
       </section>
 
-      <section class="landing-closing" aria-label="Open live queue board">
+      <section class="aw-closing" aria-label="Open live queue board">
         <div>
-          <h2 class="landing-closing-title">
+          <h2 class="aw-closing-h2">
             Heading out for an errand today?
           </h2>
-          <p class="landing-closing-copy">
+          <p class="aw-copy" style="margin-top: 4px;">
             Check the queue in seconds, or post a quick update from the line to
             help the next neighbor in Bataan.
           </p>
         </div>
         <a href="/board" class="btn btn-primary btn-lg">
           <span>Open Live Board</span>
-          <ArrowRight size={15} aria-hidden="true" />
+          <span class="aw-cta-circle" aria-hidden="true">
+            <ArrowUpRight size={15} />
+          </span>
         </a>
       </section>
     </main>

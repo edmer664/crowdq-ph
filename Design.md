@@ -1,4 +1,4 @@
-# CrowdQ PH Brand & Design Guidelines: Soft Minimalist Civic Utility
+# CrowdQ PH Brand & Design Guidelines: Warm Organic Utility & Editorial Landing
 
 ## Brand Identity & Positioning
 
@@ -9,7 +9,10 @@
 
 ## Visual Direction
 
-Soft, modern, compact minimalist UI built on standard UI/UX patterns. Calm mist canvas (`#F7F8FA`) paired with crisp white surface cards (`#FFFFFF`) and ultra-subtle hairline borders (`1px solid #E5E7EB`). Zero harsh black dividers, zero gradients, zero blurred drop shadows, zero glassmorphism. Fast visual identification through category icon tiles, soft-tinted semantic status pills with 3-bar wait meters, and icon-backed operational advisory chips.
+Two cohesive modes sharing one warm organic palette:
+
+- **Landing Page (`/`)**: Awwwards-inspired editorial architecture with monumental display typography, asymmetric hero layout, geometric 48-cell Bataan coverage waffle matrix, hover-illuminated full-width category index rows, and a live preview frame matching the app.
+- **Main App (`/board`, `/place/:slug`)**: Soft warm-stone canvas (`#F3F2EC`) with pure white generously rounded cards (`24px` radius), warm sand active pill tabs (`#E7E5D9`), interactive horizontal pill-bar Queue Monitor summary, circular icon chrome, and a floating white bottom pill navigation dock with vibrant lime (`#B8F338`) active highlight.
 
 ## Logo System: The Counter-Stub Q
 
@@ -23,11 +26,11 @@ The CrowdQ PH brand mark is a 1-bit architectural monogram (**Counter-Stub Q**) 
   - **Counter-Stub**: Solid `22x22` block (`x="80" y="80" rx="3"`), flush with the ring's outer right (`102`) and outer bottom (`102`), separated from both ring terminals by an exact `16`-unit negative-space channel.
 - **Color Variants**:
   - **Primary App Icon (`public/icon.svg`)**: `#FFFFFF` mark on `#0F766E` squircle (`5.47:1` WCAG AA contrast).
-  - **Monochrome Light (`public/logo-mark.svg`)**: `#111315` ink mark on `#F7F8FA` or `#FFFFFF` (`17.4:1` contrast).
+  - **Monochrome Light (`public/logo-mark.svg`)**: `#111315` ink mark on `#F3F2EC` or `#FFFFFF` (`17.4:1` contrast).
   - **Monochrome Dark**: `#FFFFFF` mark on `#111315`.
 - **Wordmark Lockup**:
-  - `CrowdQ`: `Plus Jakarta Sans`, weight `800`, tracking `-0.025em`, color `#18181B`.
-  - `PH`: `Plus Jakarta Sans`, weight `600`, tracking `+0.02em`, size `0.85em`, matched baseline, color `#71717A` (Muted Ink), unboxed (no pill badge, no border, no `/` or `//` delimiter).
+  - `CrowdQ`: `Plus Jakarta Sans`, weight `800`, tracking `-0.025em`, color `#181816`.
+  - `PH`: `Plus Jakarta Sans`, weight `600`, tracking `+0.02em`, size `0.85em`, matched baseline, color `#7C7A71` (Muted Ink), unboxed (no pill badge, no border, no `/` or `//` delimiter).
   - Spacing: `28x28px` squircle mark + `10px` gap + `CrowdQ PH`.
 
 ## Non-Negotiable Brand Guardrails (Adversarial Review Lock)
@@ -41,32 +44,30 @@ The CrowdQ PH brand mark is a 1-bit architectural monogram (**Counter-Stub Q**) 
 
 ## Color Tokens
 
-- Canvas: `#F7F8FA` (Soft Mist)
-- Surface Card / Input: `#FFFFFF`
-- Surface Subtle: `#F1F5F9`
-- Surface Hover: `#F4F6F9`
-- Hairline Border: `#E5E7EB`
-- Subtle Row Divider: `#EEF0F4`
-- Hover Border: `#CBD5E1`
-- Primary Ink: `#18181B`
-- Secondary Ink: `#52525B`
-- Muted Ink: `#71717A`
-- Primary Action Accent: `#0F766E` (Civic Teal)
-- Primary Action Hover: `#0D625B`
-- Primary Accent Soft: `#F0FDFA` with `#99F6E4` border
+- Canvas: `#F3F2EC` (Warm Stone)
+- Surface Card / Pill Dock: `#FFFFFF`
+- Surface Sand (Active Tabs / Recessed Tracks): `#E7E5D9`
+- Surface Subtle: `#ECEAE0`
+- Hairline Border: `#E2E0D5`
+- Subtle Card Border: `#EEECE3`
+- Primary Ink: `#181816`
+- Secondary Ink: `#57564F`
+- Muted Ink: `#7C7A71`
+- Active Lime Highlight (Bottom Dock / Live Bar / CTA Badge): `#B8F338` with `#181816` ink
+- Brand Icon Accent: `#0F766E` (Civic Teal)
 
 ## Semantic Queue Signal Tokens
 
-- Short: Text `#15803D`, Pill Fill `#ECFDF5`, Border `#BBF7D0` (1/3 wait meter)
-- Moderate: Text `#B45309`, Pill Fill `#FFFBEB`, Border `#FDE68A` (2/3 wait meter)
-- Long: Text `#BE123C`, Pill Fill `#FFF1F2`, Border `#FECDD3` (3/3 wait meter)
-- Cut-off / Unavailable: Text `#475569`, Pill Fill `#F1F5F9`, Border `#CBD5E1`
-- Quiet (No Recent Reports): Text `#64748B`, Pill Fill `#F8FAFC`, Border `#E2E8F0`
-- Disputed (Mixed Reports): Text `#C2410C`, Pill Fill `#FFF7ED`, Border `#FED7AA`
+- Short: Text `#15803D`, Pill Fill `#E7F8EC`, Border `#BBF0CA` (1/3 wait meter)
+- Moderate: Text `#A16207`, Pill Fill `#FEF6D8`, Border `#F8E296` (2/3 wait meter)
+- Long: Text `#BE123C`, Pill Fill `#FDECEF`, Border `#F9CBD4` (3/3 wait meter)
+- Cut-off / Unavailable: Text `#475569`, Pill Fill `#ECEEF2`, Border `#D2D7E0`
+- Quiet (No Recent Reports): Text `#6B6A63`, Pill Fill `#F1F0EA`, Border `#E0DED4`
+- Disputed (Mixed Reports): Text `#C2410C`, Pill Fill `#FFF2E6`, Border `#FCD5B4`
 
 ## Visual Cue System
 
-- **Category Icon Tiles (`src/components/visual-cues.tsx`)**: Every place category renders a calm neutral icon tile (`#F1F5F9` surface, `#52525B` icon) using distinct vector glyphs (`HeartPulse`, `Landmark`, `Building2`, `Users`, `Megaphone`, `CreditCard`, `ShoppingBag`, `Bus`) so color stays reserved exclusively for semantic queue signals and the Civic Teal primary accent.
+- **Category Icon Avatars (`src/components/visual-cues.tsx`)**: Circular warm-stone icon avatars (`HeartPulse`, `Landmark`, `Building2`, `Users`, `Megaphone`, `CreditCard`, `ShoppingBag`, `Bus`) keeping color reserved for semantic queue signals and active lime navigation.
 - **Status Pills & 3-Bar Wait Meter**: Every queue status renders a pill badge combining a semantic icon, concise label, and a 3-bar fill meter (`1` for Short, `2` for Moderate, `3` for Long).
 - **Operational Advisory Chips**: Every blocker displays a dedicated icon (`UserX`, `Clock`, `WifiOff`, `PackageX`, `UtensilsCrossed`) in a compact pill chip.
 
@@ -75,15 +76,10 @@ The CrowdQ PH brand mark is a 1-bit architectural monogram (**Counter-Stub Q**) 
 - Single Sans Family: `Plus Jakarta Sans`, -apple-system, BlinkMacSystemFont, sans-serif
 - Tabular Numerals: `font-variant-numeric: tabular-nums` on all distances, timestamps, and counts
 - Tracking floor: `-0.025em`
-- Border Radius Scale: `--radius-sm: 6px`, `--radius-md: 10px`, `--radius-lg: 14px`, `--radius-full: 9999px`
+- Border Radius Scale: `--radius-sm: 10px`, `--radius-md: 16px`, `--radius-lg: 24px`, `--radius-full: 9999px`
 
-## Standard UI/UX & Accessibility Rules
+## Interaction & Accessibility Rules
 
-- Sticky `56px` navigation header with `1px solid #E5E7EB` hairline and skip-to-content link
-- Flat editorial landing sections and hairline-divided metadata panels — zero nested cards, zero hero-metric boxes, and zero repetitive icon-plus-text card grids
-- Underline category tabs on `/board` with unboxed search/filter controls above grouped white list cards (`14px` radius, `#EEF0F4` row dividers)
-- Inline 2-tap reporting shelf directly beneath any row with icon-backed status tiles and advisory toggles
-- Universal intent search with clear (`X`) button, optional status filter chips, client-side GPS proximity, and saved town anchor
-- Outbound Google Maps directions link per location (zero heavy map tiles)
-- Browser surfaces themed (`::selection`, `caret-color`, crisp `:focus-visible` outline)
-- Permanent rule: No hero brows (eyebrow headers) and no `//` delimiters anywhere
+- Floating bottom pill navigation dock on `/board` and `/place/:slug` with lime active circle and clear `aria-label`s
+- Individual white rounded place cards (`24px` radius) with inline 2-tap reporting shelf directly beneath each card
+- Zero gradients, zero `box-shadow`, zero `backdrop-filter`, zero hero brows, and zero `//` delimiters anywhere

@@ -4,7 +4,9 @@ import {
   Check,
   Clock,
   Flame,
+  Home,
   Info,
+  LayoutGrid,
   MapPin,
   MessageSquarePlus,
   Navigation,
@@ -120,32 +122,35 @@ export function PlaceDetailView({
         </div>
       )}
 
-      <header className="sticky-header">
-        <div className="header-inner">
-          <a href="/board" className="btn btn-ghost">
-            <ArrowLeft size={15} />
+      <header className="app-topbar">
+        <div className="app-topbar-inner">
+          <a href="/board" className="btn btn-sm">
+            <ArrowLeft size={14} />
             <span>Live Board</span>
           </a>
           <div className="topbar-actions">
             <button
               type="button"
-              className="btn btn-ghost"
+              className="icon-circle-btn"
               onClick={handleRefresh}
               disabled={refreshing}
               aria-label="Refresh location status"
             >
-              <RefreshCw size={14} className={refreshing ? "spin" : ""} />
-              <span>{refreshing ? "Syncing" : "Sync"}</span>
+              <RefreshCw size={15} className={refreshing ? "spin" : ""} />
             </button>
-            <button type="button" className="btn" onClick={handleShare}>
-              <Share2 size={14} />
-              <span>Share</span>
+            <button
+              type="button"
+              className="icon-circle-btn"
+              onClick={handleShare}
+              aria-label="Share location"
+            >
+              <Share2 size={15} />
             </button>
           </div>
         </div>
       </header>
 
-      <div className="page-shell">
+      <div className="app-shell">
         <main id="main-content">
           <section className="detail-hero-card" aria-label="Current status">
             <div className="detail-hero-top">
@@ -157,7 +162,7 @@ export function PlaceDetailView({
                   <span className="sep">·</span>
                   <span>{PLACE_CATEGORY_LABELS[place.category]}</span>
                   {placeSnapshot.isCommunityUnverified && (
-                    <span className="community-tag">Community-added</span>
+                    <span className="community-tag">Community</span>
                   )}
                 </div>
               </div>
@@ -188,7 +193,7 @@ export function PlaceDetailView({
             <div className="detail-cta-row">
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-lime"
                 aria-expanded={showComposer}
                 onClick={() => setShowComposer((prev) => !prev)}
               >
@@ -271,53 +276,87 @@ export function PlaceDetailView({
               <span className="section-count num">Last 90 minutes</span>
             </div>
 
-            <div className="list-card">
-              {placeSnapshot.recentReports.length === 0 ? (
-                <div className="empty-state">
-                  <span className="empty-state-icon" aria-hidden="true">
-                    <Clock size={18} />
-                  </span>
-                  <p>
-                    No one has checked in here during the last 90 minutes. If
-                    you are here right now, post a quick status so others can
-                    plan their trip.
-                  </p>
-                </div>
-              ) : (
-                <div className="timeline-list">
-                  {placeSnapshot.recentReports.map((report) => (
-                    <div key={report.id} className="timeline-row">
-                      <div className="timeline-rail" aria-hidden="true">
-                        <span
-                          className={`timeline-dot timeline-dot-${report.status}`}
-                        />
-                      </div>
-                      <div>
-                        <div className="timeline-row-top">
-                          <StatusPill status={report.status} showMeter />
-                          <span className="signal-time num">
-                            {formatRelativeTime(report.createdAtMs, nowMs)}
-                          </span>
-                        </div>
-                        {report.blockers.length > 0 && (
-                          <div className="row-advisories">
-                            {report.blockers.map((blocker) => (
-                              <BlockerChip key={blocker} blocker={blocker} />
-                            ))}
-                          </div>
-                        )}
-                        {report.note && (
-                          <p className="row-note-line">“{report.note}”</p>
-                        )}
-                      </div>
+            {placeSnapshot.recentReports.length === 0 ? (
+              <div className="empty-state">
+                <span className="empty-state-icon" aria-hidden="true">
+                  <Clock size={18} />
+                </span>
+                <p>
+                  No one has checked in here during the last 90 minutes. If you
+                  are here right now, post a quick status so others can plan
+                  their trip.
+                </p>
+              </div>
+            ) : (
+              <div className="timeline-card">
+                {placeSnapshot.recentReports.map((report) => (
+                  <div key={report.id} className="timeline-row">
+                    <div className="timeline-rail" aria-hidden="true">
+                      <span
+                        className={`timeline-dot timeline-dot-${report.status}`}
+                      />
                     </div>
-                  ))}
-                </div>
-              )}
-            </div>
+                    <div>
+                      <div className="timeline-row-top">
+                        <StatusPill status={report.status} showMeter />
+                        <span className="signal-time num">
+                          {formatRelativeTime(report.createdAtMs, nowMs)}
+                        </span>
+                      </div>
+                      {report.blockers.length > 0 && (
+                        <div className="row-advisories">
+                          {report.blockers.map((blocker) => (
+                            <BlockerChip key={blocker} blocker={blocker} />
+                          ))}
+                        </div>
+                      )}
+                      {report.note && (
+                        <p className="row-note-line">“{report.note}”</p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
         </main>
       </div>
+
+      <nav className="bottom-dock-wrap" aria-label="Quick navigation">
+        <div className="bottom-dock">
+          <a href="/" className="dock-item" aria-label="Home">
+            <Home size={19} />
+          </a>
+          <a href="/board" className="dock-item" aria-label="Live Board">
+            <LayoutGrid size={19} />
+          </a>
+          <button
+            type="button"
+            className="dock-item active"
+            onClick={() => setShowComposer((prev) => !prev)}
+            aria-label="Report queue status"
+          >
+            <MessageSquarePlus size={19} />
+          </button>
+          <a
+            href={buildDirectionsUrl(place)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="dock-item"
+            aria-label="Open directions"
+          >
+            <Navigation size={18} />
+          </a>
+          <button
+            type="button"
+            className="dock-item"
+            onClick={handleShare}
+            aria-label="Share place"
+          >
+            <Share2 size={18} />
+          </button>
+        </div>
+      </nav>
     </>
   );
 }
