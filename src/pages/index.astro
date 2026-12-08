@@ -1,7 +1,22 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { CrowdQBoard } from '@/components/CrowdQBoard';
 import { getBoardSnapshot } from '@/domain/store';
+import {
+  buildLandingBoardHref,
+  computeCoverageStats,
+  selectFeaturedPlaces,
+} from '@/domain/landing';
+import {
+  OPERATIONAL_BLOCKER_LABELS,
+  OPERATIONAL_BLOCKERS,
+  QUEUE_STATUS_META,
+  QUEUE_STATUSES,
+} from '@/domain/types';
+
+const searchParam = Astro.url.searchParams.get('q');
+if (searchParam && searchParam.trim().length > 0) {
+  return Astro.redirect(buildLandingBoardHref({ query: searchParam }));
+}
 
 Astro.response.headers.set(
   'Cache-Control',
@@ -9,17 +24,18 @@ Astro.response.headers.set(
 );
 
 const snapshot = await getBoardSnapshot();
-const title = 'CrowdQ PH — Bataan Live Queue & Service Board';
+const featuredPlaces = selectFeaturedPlaces(snapshot, 4);
+const coverage = computeCoverageStats(snapshot);
+
+const title = 'CrowdQ PH — Live Queue & Service Board for Bataan';
 const description =
-  'Check real-time crowdsourced queue lengths and service advisories for Bataan hospitals, animal bite clinics, NBI, police clearance, SSS, LTO, barangay halls, and pop-up releases.';
+  'Check real-time queue lengths, cut-offs, and service advisories for Bataan hospitals, animal bite clinics, NBI, SSS, LTO, municipal halls, and pop-up releases before you leave home.';
 
 const origin = Astro.url.origin;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
+  '@type': 'WebSite',
   name: 'CrowdQ PH',
-  applicationCategory: 'CivicUtilityApplication',
-  operatingSystem: 'Web',
   url: origin,
   description,
   areaServed: {
@@ -28,12 +44,415 @@ const jsonLd = {
   },
   potentialAction: {
     '@type': 'SearchAction',
-    target: `${origin}/?q={search_term_string}`,
+    target: `${origin}/board?q={search_term_string}`,
     'query-input': 'required name=search_term_string',
   },
 };
+
+const ledgerPrinciples = [
+  {
+    index: '01',
+    title: 'Spot cut-offs and stockouts before commuting',
+    body: 'See live advisories like No stock / vaccine, System offline, Staff out, or Cut-off so you do not spend fare and hours on a closed counter.',
+  },
+  {
+    index: '02',
+    title: 'Two taps from the line, zero accounts',
+    body: 'No login walls, no passwords, and no pop-up forms. Tap a location, pick Short, Moderate, Long, or Cut-off, and your update helps everyone behind you.',
+  },
+  {
+    index: '03',
+    title: 'Freshness enforced every 90 minutes',
+    body: 'Reports expire automatically after 90 minutes. Newer updates carry more weight, conflicting reports show a disputed flag, and spam bursts are filtered.',
+  },
+  {
+    index: '04',
+    title: 'Built for bright sunlight and slow mobile data',
+    body: 'High-contrast warm paper palette with crisp ink, zero heavy map tiles, installable offline shell, and one-tap Google Maps directions when you are ready to go.',
+  },
+];
+
+const workflowSteps = [
+  {
+    step: '1',
+    title: 'Search by service or town',
+    body: 'Type what you need — rabies, NBI, SSS, police clearance, Bataeño Pass, or your municipality — or sort by nearest using on-device GPS.',
+  },
+  {
+    step: '2',
+    title: 'Read the live departure board',
+    body: 'Check the current queue signal, operational blockers, and the latest neighbor note posted within the last 90 minutes.',
+  },
+  {
+    step: '3',
+    title: 'Update the board in two taps',
+    body: 'Already at the window? Open the inline shelf beneath any row, tap the queue status, and optionally flag a blocker or short note.',
+  },
+];
 ---
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
-  <CrowdQBoard client:load initialSnapshot={snapshot} />
+  <div class="landing-shell">
+    <header class="landing-topbar">
+      <a href="/" class="brand-link" aria-label="CrowdQ PH home">
+        <img src="/icon.svg" alt="" class="brand-mark" width="28" height="28" />
+        <span class="brand-wordmark">
+          <span class="brand-name">CrowdQ</span>
+          <span class="brand-region">PH</span>
+        </span>
+      </a>
+
+      <nav class="landing-nav" aria-label="Primary navigation">
+        <a href="#how-it-works" class="landing-nav-link">How it works</a>
+        <a href="#coverage" class="landing-nav-link">Coverage</a>
+        <a href="#brand" class="landing-nav-link">Brand</a>
+        <a href="/board" class="btn btn-primary">Open Live Board</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="landing-hero" aria-label="CrowdQ PH overview">
+        <div class="landing-hero-copy">
+          <h1 class="landing-h1">
+            Check the line in Bataan before you leave home.
+          </h1>
+          <p class="landing-lead">
+            CrowdQ PH is a live, community-reported queue and service board for
+            hospitals, animal bite clinics, government agencies, municipal
+            halls, barangay offices, and pop-up releases across Bataan.
+          </p>
+
+          <div class="landing-cta-row">
+            <a href="/board" class="btn btn-primary btn-lg">Open Live Board</a>
+            <a href="#how-it-works" class="btn btn-lg">How it works</a>
+          </div>
+
+          <dl class="landing-metrics">
+            <div class="landing-metric">
+              <dt>Listed locations</dt>
+              <dd class="num">{coverage.totalPlaces}</dd>
+            </div>
+            <div class="landing-metric">
+              <dt>Bataan towns</dt>
+              <dd class="num">{coverage.coveredMunicipalities}</dd>
+            </div>
+            <div class="landing-metric">
+              <dt>Auto-expiry</dt>
+              <dd class="num">90m</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside
+          class="preview-panel"
+          aria-label="Live Bataan departure board preview"
+        >
+          <div class="preview-panel-head">
+            <span class="preview-panel-title">Bataan Live Ledger</span>
+            <span class="preview-panel-meta num">
+              {
+                coverage.totalLivePlaces > 0
+                  ? `${coverage.totalLivePlaces} active now`
+                  : `${coverage.totalPlaces} monitored`
+              }
+            </span>
+          </div>
+
+          <div class="preview-list">
+            {
+              featuredPlaces.map((item) => {
+                const meta = QUEUE_STATUS_META[item.resolvedStatus];
+                return (
+                  <a href={`/place/${item.place.slug}`} class="preview-row">
+                    <div class="preview-row-main">
+                      <span class="preview-row-name">{item.place.name}</span>
+                      <span class="preview-row-sub">
+                        <span>{item.place.municipality}</span>
+                        <span class="sep">·</span>
+                        <span>Peak {item.place.typicalPeak}</span>
+                      </span>
+                      {item.activeBlockers.length > 0 && (
+                        <span class="preview-row-blocker">
+                          {item.activeBlockers
+                            .map((b) => OPERATIONAL_BLOCKER_LABELS[b])
+                            .join(' · ')}
+                        </span>
+                      )}
+                    </div>
+                    <div class="preview-row-signal">
+                      <span
+                        class={`signal-readout signal-${item.resolvedStatus}`}
+                      >
+                        <span class="signal-dot" aria-hidden="true" />
+                        {meta.shortLabel}
+                      </span>
+                      <span class="signal-time num">
+                        {item.activeReportCount > 0
+                          ? `${item.activeReportCount} report${item.activeReportCount === 1 ? '' : 's'}`
+                          : 'No recent'}
+                      </span>
+                    </div>
+                  </a>
+                );
+              })
+            }
+          </div>
+
+          <div class="preview-panel-foot">
+            <a href="/board" class="text-action">
+              View all {coverage.totalPlaces} Bataan locations →
+            </a>
+          </div>
+        </aside>
+      </section>
+
+      <section class="landing-section" aria-labelledby="why-heading">
+        <div class="landing-split">
+          <div class="landing-split-intro">
+            <h2 id="why-heading" class="landing-h2">
+              Built for everyday errands, not guesswork.
+            </h2>
+            <p class="landing-section-copy">
+              A single trip to an animal bite clinic, NBI clearance center, or
+              municipal hall can take half a day. CrowdQ PH turns quick
+              observations from people already in line into a calm, readable
+              departure board.
+            </p>
+          </div>
+
+          <ol class="principle-ledger">
+            {
+              ledgerPrinciples.map((item) => (
+                <li class="principle-row">
+                  <span class="principle-num num">{item.index}</span>
+                  <div class="principle-body">
+                    <h3 class="principle-title">{item.title}</h3>
+                    <p class="principle-text">{item.body}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <section
+        id="how-it-works"
+        class="landing-section"
+        aria-labelledby="how-heading"
+      >
+        <div class="section-head-row">
+          <h2 id="how-heading" class="landing-h2">How the live board works</h2>
+          <span class="section-head-note">No account required</span>
+        </div>
+
+        <ol class="workflow-ledger">
+          {
+            workflowSteps.map((item) => (
+              <li class="workflow-step">
+                <span class="workflow-step-num num">{item.step}</span>
+                <h3 class="workflow-step-title">{item.title}</h3>
+                <p class="workflow-step-body">{item.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="signal-reference">
+          <div class="signal-ref-block">
+            <h3 class="signal-ref-title">Queue status signals</h3>
+            <div class="signal-ref-grid">
+              {
+                QUEUE_STATUSES.map((status) => {
+                  const meta = QUEUE_STATUS_META[status];
+                  return (
+                    <div class="signal-ref-item">
+                      <span class={`signal-readout signal-${status}`}>
+                        <span class="signal-dot" aria-hidden="true" />
+                        {meta.shortLabel}
+                      </span>
+                      <span class="signal-ref-desc">{meta.description}</span>
+                    </div>
+                  );
+                })
+              }
+            </div>
+          </div>
+
+          <div class="signal-ref-block">
+            <h3 class="signal-ref-title">Operational advisories</h3>
+            <div class="advisory-ref-list">
+              {
+                OPERATIONAL_BLOCKERS.map((blocker) => (
+                  <span class="advisory-item">
+                    {OPERATIONAL_BLOCKER_LABELS[blocker]}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="coverage"
+        class="landing-section"
+        aria-labelledby="coverage-heading"
+      >
+        <div class="section-head-row">
+          <h2 id="coverage-heading" class="landing-h2">
+            Province-wide Bataan coverage
+          </h2>
+          <span class="section-head-note num">
+            {coverage.totalPlaces} locations across{' '}
+            {coverage.coveredMunicipalities} towns
+          </span>
+        </div>
+
+        <div class="coverage-split">
+          <div class="coverage-categories">
+            <div class="ledger-heading-row">
+              <h3 class="ledger-heading">Service Categories</h3>
+              <span class="ledger-count">Tap to filter board</span>
+            </div>
+            <div class="ledger-list">
+              {
+                coverage.categories.map((row) => (
+                  <a
+                    href={buildLandingBoardHref({ category: row.category })}
+                    class="coverage-cat-row"
+                  >
+                    <div class="coverage-cat-info">
+                      <span class="coverage-cat-name">{row.label}</span>
+                      <span class="coverage-cat-examples">
+                        {row.examples.join(' · ')}
+                      </span>
+                    </div>
+                    <span class="coverage-cat-count num">
+                      {row.count} listed
+                    </span>
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="coverage-towns">
+            <div class="ledger-heading-row">
+              <h3 class="ledger-heading">Municipalities</h3>
+              <span class="ledger-count">Select your town</span>
+            </div>
+            <div class="town-ledger-grid">
+              {
+                coverage.municipalities.map((row) => (
+                  <a
+                    href={buildLandingBoardHref({ town: row.municipality })}
+                    class="town-ledger-link"
+                  >
+                    <span class="town-ledger-name">{row.municipality}</span>
+                    <span class="town-ledger-count num">{row.count}</span>
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="brand"
+        class="landing-section"
+        aria-labelledby="brand-heading"
+      >
+        <div class="landing-split">
+          <div class="landing-split-intro">
+            <h2 id="brand-heading" class="landing-h2">
+              Independent civic ledger, open by design.
+            </h2>
+            <p class="landing-section-copy">
+              CrowdQ PH is built as a neutral public utility — never an official
+              LGU seal and never locked behind an account. Our Counter-Stub Q
+              mark uses pure two-color geometry so it stays sharp at 16px, on
+              monochrome printouts, and under noon glare.
+            </p>
+            <div class="open-endpoints">
+              <a href="/llms.txt" class="text-action">AI / AEO Index (llms.txt)</a>
+              <a href="/.well-known/mcp.json" class="text-action">MCP Manifest</a>
+              <a href="/api/snapshot" class="text-action">Live JSON Snapshot</a>
+            </div>
+          </div>
+
+          <div class="brand-specimen">
+            <div class="brand-specimen-row">
+              <div class="specimen-tile">
+                <img
+                  src="/icon.svg"
+                  alt="CrowdQ PH primary Civic Teal app icon"
+                  width="56"
+                  height="56"
+                  class="specimen-icon"
+                />
+                <div>
+                  <div class="specimen-title">Primary App Icon</div>
+                  <div class="specimen-meta num">#FFFFFF on #0F766E · 5.47:1</div>
+                </div>
+              </div>
+
+              <div class="specimen-tile">
+                <img
+                  src="/logo-mark.svg"
+                  alt="CrowdQ PH monochrome ink mark"
+                  width="56"
+                  height="56"
+                  class="specimen-icon-raw"
+                />
+                <div>
+                  <div class="specimen-title">Monochrome Print Mark</div>
+                  <div class="specimen-meta num">#111315 on #F8F7F4 · 17.4:1</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="brand-specimen-lockup">
+              <div class="brand-link">
+                <img src="/icon.svg" alt="" width="32" height="32" class="brand-mark-lg" />
+                <span class="brand-wordmark brand-wordmark-lg">
+                  <span class="brand-name">CrowdQ</span>
+                  <span class="brand-region">PH</span>
+                </span>
+              </div>
+              <span class="specimen-meta">
+                Plus Jakarta Sans · 800 / 600 · Unboxed PH qualifier
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-closing" aria-label="Open live queue board">
+        <div>
+          <h2 class="landing-closing-title">Heading out for an errand today?</h2>
+          <p class="landing-closing-copy">
+            Check the queue in seconds, or post a quick update from the line to
+            help the next neighbor in Bataan.
+          </p>
+        </div>
+        <a href="/board" class="btn btn-primary btn-lg">Open Live Board</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        CrowdQ PH — Independent community-reported queue board for Bataan.
+        Updates expire automatically after 90 minutes. No accounts required;
+        location stays on your device.
+      </div>
+      <div class="footer-links">
+        <a href="/board">Live Queue Board</a>
+        <a href="/llms.txt">AI / AEO Index (llms.txt)</a>
+        <a href="/.well-known/mcp.json">MCP Endpoint</a>
+        <a href="/api/snapshot">JSON Snapshot</a>
+      </div>
+    </footer>
+  </div>
 </BaseLayout>

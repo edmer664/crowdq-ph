@@ -100,7 +100,7 @@ export function PlaceDetailView({
       )}
 
       <header className="topbar">
-        <a href="/" className="btn btn-ghost">
+        <a href="/board" className="btn btn-ghost">
           <ArrowLeft size={15} />
           All Locations
         </a>

@@ -9,7 +9,7 @@ const nowMs = Date.now();
 const placeSnapshot = await getPlaceSnapshotBySlug(slug, nowMs);
 
 if (!placeSnapshot) {
-  return Astro.redirect('/');
+  return Astro.redirect('/board');
 }
 
 Astro.response.headers.set(
