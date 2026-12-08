@@ -21,6 +21,7 @@ const jsonLd = {
   applicationCategory: 'CivicUtilityApplication',
   operatingSystem: 'Web',
   url: `${origin}/board`,
+  image: `${origin}/og-image.png`,
   description,
   areaServed: {
     '@type': 'AdministrativeArea',
@@ -34,6 +35,12 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/board"
+  ogImageAlt="CrowdQ PH — Live Bataan queue board across all 12 municipalities"
+  jsonLd={jsonLd}
+>
   <CrowdQBoard client:load initialSnapshot={snapshot} />
 </BaseLayout>

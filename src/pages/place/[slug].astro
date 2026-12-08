@@ -53,11 +53,17 @@ const SCHEMA_TYPE_BY_CATEGORY: Record<PlaceCategory, string> = {
 
 const schemaType = SCHEMA_TYPE_BY_CATEGORY[placeSnapshot.place.category];
 
-const jsonLd: Record<string, unknown> = {
+const origin = Astro.url.origin;
+const canonicalPath = `/place/${placeSnapshot.place.slug}`;
+const canonicalUrl = `${origin}${canonicalPath}`;
+const ogImageAlt = `${placeSnapshot.place.name} in ${placeSnapshot.place.municipality}, Bataan — ${statusMeta.label} on CrowdQ PH`;
+
+const placeJsonLd: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': schemaType,
   name: placeSnapshot.place.name,
-  url: Astro.url.href,
+  url: canonicalUrl,
+  image: `${origin}/og-image.png`,
   description,
   address: {
     '@type': 'PostalAddress',
@@ -77,9 +83,42 @@ const jsonLd: Record<string, unknown> = {
       }
     : {}),
 };
+
+const breadcrumbJsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'CrowdQ PH',
+      item: `${origin}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Live Queue Board',
+      item: `${origin}/board`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: placeSnapshot.place.name,
+      item: canonicalUrl,
+    },
+  ],
+};
+
+const jsonLd = [placeJsonLd, breadcrumbJsonLd];
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogImageAlt={ogImageAlt}
+  jsonLd={jsonLd}
+>
   <PlaceDetailView
     client:load
     initialPlaceSnapshot={placeSnapshot}

@@ -37,8 +37,8 @@ CrowdQ PH is a real-time, crowdsourced queue and service availability board for 
 
 - **Dedicated place pages**: Server-rendered `/place/:slug` pages with live status, active advisories, inline reporting, location metadata (address, typical hours, usual peak window, helpful reminders), and a 90-minute recent crowd reports timeline; resolves both active board places and unpromoted OpenStreetMap catalog slugs seamlessly.
 - **Native & clipboard sharing**: Uses Web Share API with clipboard copy fallback for Messenger/Facebook sharing.
-- **SEO & structured data**: Dynamic status-aware `<title>`, Open Graph/Twitter metadata, and Schema.org JSON-LD (`MedicalClinic`, `Event`, `GovernmentOffice`, `BankOrCreditUnion`, `LocalBusiness`, or `BusStation` with `GeoCoordinates`).
-- **Files**: `src/pages/place/[slug].astro`, `src/components/PlaceDetailView.tsx`, `src/layouts/BaseLayout.astro`
+- **SEO, Open Graph & structured data**: Dynamic status-aware `<title>`, normalized `<link rel="canonical">`, `robots` and geo metadata (`PH-BAN`), `1200x630` Open Graph (`og:image`, `og:locale`) and `summary_large_image` Twitter Cards, dynamic `/robots.txt` and `/sitemap.xml`, plus Schema.org JSON-LD (`MedicalClinic`, `Event`, `GovernmentOffice`, `BankOrCreditUnion`, `LocalBusiness`, or `BusStation` with `GeoCoordinates` and `BreadcrumbList`).
+- **Files**: `src/pages/place/[slug].astro`, `src/components/PlaceDetailView.tsx`, `src/layouts/BaseLayout.astro`, `src/domain/metadata.ts`, `src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts`
 
 ## Domain Engine & Guardrails
 
@@ -84,10 +84,10 @@ CrowdQ PH is a real-time, crowdsourced queue and service availability board for 
 
 ### 9. PWA, Styling & Verification
 
-- **PWA shell**: Web manifest, SVG brand icon, and network-first service worker caching shell assets while bypassing `/api/*`.
+- **PWA shell, favicons & social preview**: Installable web manifest (`public/manifest.webmanifest`) with separate standard and maskable `192x192`/`512x512` PNG icons and app shortcuts, full favicon suite (`public/favicon.ico`, `public/favicon-16x16.png`, `public/favicon-32x32.png`, `public/apple-touch-icon.png`, `public/icon.svg`), editorial `1200x630` Open Graph image (`public/og-image.png`), and same-origin network-first service worker (`public/sw.js`) caching shell assets while bypassing `/api/*`.
 - **Design system**: Soft minimalist civic utility tokens (`#F7F8FA` mist canvas, `#FFFFFF` cards, `#E5E7EB` hairlines), shared visual cue registry (`src/components/visual-cues.tsx` with category icon tiles, status pills with 3-bar wait meters, and icon-backed advisory chips), sticky navigation, skip-to-content links, and accessible focus states.
-- **Formal verification & CI**: Property-based (`fast-check`) and contract tests via Vitest covering anti-abuse, consensus, geo/MCP invariants, feature-map drift, zero code comments, and minimal Markdown documentation guardrails; enforced in Netlify builds and GitHub Actions CI (`npm run verify && npm run build`).
-- **Files**: `public/manifest.webmanifest`, `public/sw.js`, `public/icon.svg`, `public/logo-mark.svg`, `Design.md`, `src/styles/global.css`, `src/verification/formal.test.ts`, `src/verification/geo-mcp.test.ts`, `src/verification/osm-nearby.test.ts`, `src/verification/landing-brand.test.ts`, `src/verification/feature-map.test.ts`, `astro.config.mjs`, `netlify.toml`, `.github/workflows/ci.yml`, `vitest.config.ts`
+- **Formal verification & CI**: Property-based (`fast-check`) and contract tests via Vitest covering anti-abuse, consensus, geo/MCP invariants, PWA/favicon/SEO/OG metadata contracts, feature-map drift, zero code comments, and minimal Markdown documentation guardrails; enforced in Netlify builds and GitHub Actions CI (`npm run verify && npm run build`).
+- **Files**: `public/manifest.webmanifest`, `public/sw.js`, `public/icon.svg`, `public/logo-mark.svg`, `public/favicon.ico`, `public/favicon-16x16.png`, `public/favicon-32x32.png`, `public/apple-touch-icon.png`, `public/icon-192.png`, `public/icon-512.png`, `public/icon-maskable-192.png`, `public/icon-maskable-512.png`, `public/og-image.png`, `Design.md`, `src/styles/global.css`, `src/verification/formal.test.ts`, `src/verification/geo-mcp.test.ts`, `src/verification/osm-nearby.test.ts`, `src/verification/landing-brand.test.ts`, `src/verification/pwa-seo.test.ts`, `src/verification/feature-map.test.ts`, `astro.config.mjs`, `netlify.toml`, `.github/workflows/ci.yml`, `vitest.config.ts`
 
 ## Route & Endpoint Index
 
@@ -104,3 +104,5 @@ CrowdQ PH is a real-time, crowdsourced queue and service availability board for 
 | `/.well-known/mcp.json` | `GET`         | MCP & AEO discovery manifest              | `src/pages/.well-known/mcp.json.ts` |
 | `/llms.txt`             | `GET`         | Concise AI index of currently live queues | `src/pages/llms.txt.ts`             |
 | `/llms-full.txt`        | `GET`         | Complete plain-text Bataan directory      | `src/pages/llms-full.txt.ts`        |
+| `/robots.txt`           | `GET`         | Crawler directives and sitemap pointer    | `src/pages/robots.txt.ts`           |
+| `/sitemap.xml`          | `GET`         | Dynamic XML sitemap of all routes/places  | `src/pages/sitemap.xml.ts`          |
