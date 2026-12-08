@@ -145,6 +145,7 @@ const rolloutCells = [
       </a>
 
       <nav class="aw-nav" aria-label="Primary navigation">
+        <a href="#demo" class="aw-nav-link">30s Demo</a>
         <a href="#how" class="aw-nav-link">How it works</a>
         <a href="#rollout" class="aw-nav-link">Rollout</a>
         <a href="#directory" class="aw-nav-link">Bataan Directory</a>
@@ -263,6 +264,31 @@ const rolloutCells = [
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </aside>
+        </div>
+      </section>
+
+      <section id="demo" class="aw-section" aria-labelledby="demo-heading">
+        <div class="aw-video-head">
+          <h2 id="demo-heading" class="aw-h2">
+            See how CrowdQ PH works in 30 seconds.
+          </h2>
+          <p class="aw-copy">
+            Check live queues before leaving home, update any office in two taps
+            without an account, and follow our Bataan-first rollout.
+          </p>
+        </div>
+
+        <div class="aw-video-frame">
+          <video
+            class="aw-video-player"
+            controls
+            playsinline
+            preload="metadata"
+            poster="/explainer-poster.jpg"
+            aria-label="CrowdQ PH 30-second product explainer video"
+          >
+            <source src="/explainer.mp4" type="video/mp4" />
+          </video>
         </div>
       </section>
 

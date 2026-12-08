@@ -2584,3 +2584,35 @@ textarea:focus-visible {
 .peak-spark-dot {
   fill: var(--accent);
 }
+
+.aw-video-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 860px) {
+  .aw-video-head {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.aw-video-frame {
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  padding: 10px;
+}
+
+.aw-video-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  object-fit: cover;
+}

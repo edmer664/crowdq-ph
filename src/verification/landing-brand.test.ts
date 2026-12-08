@@ -181,6 +181,18 @@ describe("Formal Verification: Brand Logo & Design Guardrails", () => {
       expect(BLOCKER_ICON_MAP[blocker]).toBeDefined();
     }
   });
+
+  it("embeds the 30-second web-optimized explainer video with poster and controls on the landing page", () => {
+    const videoPath = resolve(process.cwd(), "public/explainer.mp4");
+    const posterPath = resolve(process.cwd(), "public/explainer-poster.jpg");
+    expect(readFileSync(videoPath).byteLength).toBeGreaterThan(100_000);
+    expect(readFileSync(posterPath).byteLength).toBeGreaterThan(5_000);
+    expect(indexAstro).toContain('src="/explainer.mp4"');
+    expect(indexAstro).toContain('poster="/explainer-poster.jpg"');
+    expect(indexAstro).toContain("controls");
+    expect(indexAstro).toContain("playsinline");
+    expect(indexAstro).toContain('preload="metadata"');
+  });
 });
 
 describe("Formal Verification: Landing Page Data & Routing Invariants", () => {
