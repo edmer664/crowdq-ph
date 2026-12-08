@@ -135,10 +135,51 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
         void 0;
       }
     }
+    let cancelled = false;
+    const hasExplicitTown = Boolean(
+      paramTown &&
+      (BATAAN_MUNICIPALITIES as readonly string[]).includes(paramTown),
+    );
+    if (
+      !hasExplicitTown &&
+      typeof navigator !== "undefined" &&
+      navigator.geolocation
+    ) {
+      setLocating(true);
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          if (cancelled) {
+            return;
+          }
+          setUserCoords({
+            lat: position.coords.latitude,
+            lng: position.coords.longitude,
+          });
+          setMunicipality("all");
+          setLocating(false);
+          setVisibleLimit(DIRECTORY_PAGE_SIZE);
+          void ensureNearbyCatalogLoaded().then((loaded) => {
+            if (!cancelled && loaded) {
+              setIncludeNearby(true);
+            }
+          });
+        },
+        () => {
+          if (!cancelled) {
+            setLocating(false);
+          }
+        },
+        { enableHighAccuracy: false, timeout: 7000, maximumAge: 120_000 },
+      );
+    }
+
     const intervalId = window.setInterval(() => {
       setClockNowMs(Date.now());
     }, 30_000);
-    return () => window.clearInterval(intervalId);
+    return () => {
+      cancelled = true;
+      window.clearInterval(intervalId);
+    };
   }, []);
 
   const nowMs = Math.max(clockNowMs, snapshot.generatedAtMs);

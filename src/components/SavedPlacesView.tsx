@@ -10,7 +10,11 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { buildDirectionsUrl } from "@/domain/geo";
+import {
+  buildDirectionsUrl,
+  formatDistanceKm,
+  haversineKm,
+} from "@/domain/geo";
 import { resolveSavedPlaceSnapshots } from "@/domain/saved-places";
 import {
   PLACE_CATEGORY_LABELS,
@@ -43,16 +47,40 @@ export function SavedPlacesView({ initialSnapshot }: SavedPlacesViewProps) {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | QueueStatus>("all");
   const [expandedPlaceId, setExpandedPlaceId] = useState<string | null>(null);
+  const [userCoords, setUserCoords] = useState<{
+    lat: number;
+    lng: number;
+  } | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const { savedEntries, hydrated, removeSave } = useSavedPlaces();
 
   useEffect(() => {
     setClockNowMs(Date.now());
+    let cancelled = false;
+    if (typeof navigator !== "undefined" && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          if (!cancelled) {
+            setUserCoords({
+              lat: position.coords.latitude,
+              lng: position.coords.longitude,
+            });
+          }
+        },
+        () => {
+          void 0;
+        },
+        { enableHighAccuracy: false, timeout: 7000, maximumAge: 120_000 },
+      );
+    }
     const intervalId = window.setInterval(() => {
       setClockNowMs(Date.now());
     }, 30_000);
-    return () => window.clearInterval(intervalId);
+    return () => {
+      cancelled = true;
+      window.clearInterval(intervalId);
+    };
   }, []);
 
   const nowMs = Math.max(clockNowMs, snapshot.generatedAtMs);
@@ -106,28 +134,60 @@ export function SavedPlacesView({ initialSnapshot }: SavedPlacesViewProps) {
 
   const filteredSaved = useMemo(() => {
     const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    return savedSnapshots.filter((item) => {
-      if (statusFilter !== "all" && item.resolvedStatus !== statusFilter) {
-        return false;
-      }
-      if (terms.length === 0) {
-        return true;
-      }
-      const haystack = [
-        item.place.name,
-        item.place.municipality,
-        item.place.address,
-        PLACE_CATEGORY_LABELS[item.place.category],
-        ...(item.place.tags ?? []),
-        item.latestNote ?? "",
-      ]
-        .join(" ")
-        .toLowerCase();
-      return terms.every((term) => haystack.includes(term));
-    });
-  }, [savedSnapshots, query, statusFilter]);
+    const enriched = savedSnapshots
+      .map((item) => {
+        const distanceKm =
+          userCoords &&
+          typeof item.place.lat === "number" &&
+          typeof item.place.lng === "number"
+            ? haversineKm(
+                userCoords.lat,
+                userCoords.lng,
+                item.place.lat,
+                item.place.lng,
+              )
+            : null;
+        return { item, distanceKm };
+      })
+      .filter(({ item }) => {
+        if (statusFilter !== "all" && item.resolvedStatus !== statusFilter) {
+          return false;
+        }
+        if (terms.length === 0) {
+          return true;
+        }
+        const haystack = [
+          item.place.name,
+          item.place.municipality,
+          item.place.address,
+          PLACE_CATEGORY_LABELS[item.place.category],
+          ...(item.place.tags ?? []),
+          item.latestNote ?? "",
+        ]
+          .join(" ")
+          .toLowerCase();
+        return terms.every((term) => haystack.includes(term));
+      });
 
-  function renderSavedCard(item: PlaceSnapshot) {
+    if (userCoords) {
+      enriched.sort((a, b) => {
+        const aDist = a.distanceKm ?? Number.POSITIVE_INFINITY;
+        const bDist = b.distanceKm ?? Number.POSITIVE_INFINITY;
+        if (Math.abs(aDist - bDist) > 0.05) {
+          return aDist - bDist;
+        }
+        return b.item.activeReportCount - a.item.activeReportCount;
+      });
+    }
+
+    return enriched;
+  }, [savedSnapshots, query, statusFilter, userCoords]);
+
+  function renderSavedCard(entry: {
+    item: PlaceSnapshot;
+    distanceKm: number | null;
+  }) {
+    const { item, distanceKm } = entry;
     const isExpanded = expandedPlaceId === item.place.id;
 
     return (
@@ -162,6 +222,12 @@ export function SavedPlacesView({ initialSnapshot }: SavedPlacesViewProps) {
 
             <div className="row-sub">
               <span>{item.place.municipality}</span>
+              {distanceKm !== null && (
+                <>
+                  <span className="sep">·</span>
+                  <span className="num">{formatDistanceKm(distanceKm)}</span>
+                </>
+              )}
               <span className="sep">·</span>
               <span>{PLACE_CATEGORY_LABELS[item.place.category]}</span>
             </div>
