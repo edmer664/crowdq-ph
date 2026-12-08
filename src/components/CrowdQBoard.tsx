@@ -83,16 +83,39 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
 
   useEffect(() => {
     setClockNowMs(Date.now());
-    try {
-      const savedTown = window.localStorage.getItem(TOWN_STORAGE_KEY);
-      if (
-        savedTown &&
-        (BATAAN_MUNICIPALITIES as readonly string[]).includes(savedTown)
-      ) {
-        setMunicipality(savedTown as BataanMunicipality);
+    const params = new URLSearchParams(window.location.search);
+    const paramQuery = params.get("q");
+    const paramTown = params.get("town");
+    const paramCategory = params.get("category");
+
+    if (paramQuery && paramQuery.trim().length > 0) {
+      setQuery(paramQuery.trim());
+    }
+    if (
+      paramCategory &&
+      (paramCategory === "all" ||
+        paramCategory === "live" ||
+        (PLACE_CATEGORIES as readonly string[]).includes(paramCategory))
+    ) {
+      setCategory(paramCategory as "all" | "live" | PlaceCategory);
+    }
+    if (
+      paramTown &&
+      (BATAAN_MUNICIPALITIES as readonly string[]).includes(paramTown)
+    ) {
+      setMunicipality(paramTown as BataanMunicipality);
+    } else {
+      try {
+        const savedTown = window.localStorage.getItem(TOWN_STORAGE_KEY);
+        if (
+          savedTown &&
+          (BATAAN_MUNICIPALITIES as readonly string[]).includes(savedTown)
+        ) {
+          setMunicipality(savedTown as BataanMunicipality);
+        }
+      } catch {
+        void 0;
       }
-    } catch {
-      void 0;
     }
     const intervalId = window.setInterval(() => {
       setClockNowMs(Date.now());
@@ -506,9 +529,12 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
       )}
 
       <header className="topbar">
-        <a href="/" className="brand-link">
-          <img src="/icon.svg" alt="CrowdQ PH" className="brand-mark" />
-          <span className="brand-name">CrowdQ PH</span>
+        <a href="/" className="brand-link" aria-label="CrowdQ PH home">
+          <img src="/icon.svg" alt="" className="brand-mark" />
+          <span className="brand-wordmark">
+            <span className="brand-name">CrowdQ</span>
+            <span className="brand-region">PH</span>
+          </span>
         </a>
         <div className="topbar-actions">
           <button
@@ -753,6 +779,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
           on your device. Map data © OpenStreetMap contributors.
         </div>
         <div className="footer-links">
+          <a href="/">About CrowdQ PH</a>
           <a href="/llms.txt">AI / AEO Index (llms.txt)</a>
           <a href="/.well-known/mcp.json">MCP Endpoint</a>
         </div>

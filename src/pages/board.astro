@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CrowdQBoard } from '@/components/CrowdQBoard';
+import { getBoardSnapshot } from '@/domain/store';
+
+Astro.response.headers.set(
+  'Cache-Control',
+  'public, s-maxage=30, stale-while-revalidate=120'
+);
+
+const snapshot = await getBoardSnapshot();
+const title = 'Live Queue Board — CrowdQ PH';
+const description =
+  'Check real-time crowdsourced queue lengths and service advisories for Bataan hospitals, animal bite clinics, NBI, police clearance, SSS, LTO, barangay halls, and pop-up releases.';
+
+const origin = Astro.url.origin;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'CrowdQ PH Live Board',
+  applicationCategory: 'CivicUtilityApplication',
+  operatingSystem: 'Web',
+  url: `${origin}/board`,
+  description,
+  areaServed: {
+    '@type': 'AdministrativeArea',
+    name: 'Bataan, Philippines',
+  },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${origin}/board?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <CrowdQBoard client:load initialSnapshot={snapshot} />
+</BaseLayout>

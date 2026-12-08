@@ -2,9 +2,9 @@
   "name": "CrowdQ PH — Bataan Live Queue Board",
   "short_name": "CrowdQ PH",
   "description": "Live crowdsourced queue and service availability board for clinics, hospitals, government offices, and barangay halls in Bataan.",
-  "start_url": "/",
+  "start_url": "/board",
   "display": "standalone",
-  "background_color": "#F7F6F2",
+  "background_color": "#F8F7F4",
   "theme_color": "#0F766E",
   "icons": [
     {
