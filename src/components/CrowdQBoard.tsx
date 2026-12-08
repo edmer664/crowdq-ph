@@ -3,6 +3,7 @@ import {
   Activity,
   Building2,
   Check,
+  ChevronDown,
   Home,
   LayoutGrid,
   LocateFixed,
@@ -747,6 +748,11 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
                   </option>
                 ))}
               </select>
+              <ChevronDown
+                size={14}
+                className="select-trailing-icon"
+                aria-hidden="true"
+              />
             </span>
 
             <button

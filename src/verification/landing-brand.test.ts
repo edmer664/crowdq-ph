@@ -176,6 +176,16 @@ describe("Formal Verification: Brand Logo & Design Guardrails", () => {
     );
   });
 
+  it("ensures the mobile town dropdown picker meets touch-target sizing and full-width layout", () => {
+    const townSelectRule = globalCss.match(/\.town-select\s*\{[^}]*\}/);
+    expect(townSelectRule).not.toBeNull();
+    expect(townSelectRule![0]).toContain("appearance: none");
+
+    expect(globalCss).toMatch(
+      /@media\s*\(max-width:\s*540px\)\s*\{[\s\S]*?\.context-bar\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)[\s\S]*?\.select-wrap\s*\{[^}]*grid-column:\s*1\s*\/\s*-1[\s\S]*?\.town-select\s*\{[^}]*width:\s*100%[\s\S]*?min-height:\s*44px/,
+    );
+  });
+
   it("provides total visual cue coverage for every category, status, and operational blocker", () => {
     for (const category of PLACE_CATEGORIES) {
       expect(CATEGORY_ICON_MAP[category]).toBeDefined();
