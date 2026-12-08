@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
+  Bookmark,
   Building2,
   Check,
   ChevronDown,
@@ -21,23 +22,22 @@ import {
   formatDistanceKm,
   haversineKm,
 } from "@/domain/geo";
+import { resolveSavedPlaceSnapshots } from "@/domain/saved-places";
 import {
   BATAAN_MUNICIPALITIES,
   PLACE_CATEGORIES,
   PLACE_CATEGORY_LABELS,
-  QUEUE_STATUS_META,
-  QUEUE_STATUSES,
   type BataanMunicipality,
   type BoardSnapshot,
   type PlaceCategory,
   type PlaceSnapshot,
   type PublicPlace,
-  type QueueStatus,
 } from "@/domain/types";
 import { AddPlaceModal } from "./AddPlaceModal";
 import { InlineReportShelf } from "./InlineReportShelf";
 import { PeakHoursSparkline } from "./PeakHoursChart";
 import { formatRelativeTime } from "./client-utils";
+import { useSavedPlaces } from "./useSavedPlaces";
 import {
   BlockerChip,
   CATEGORY_ICON_MAP,
@@ -84,7 +84,6 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
   const [category, setCategory] = useState<"all" | "live" | PlaceCategory>(
     "all",
   );
-  const [statusFilter, setStatusFilter] = useState<"all" | QueueStatus>("all");
   const [userCoords, setUserCoords] = useState<{
     lat: number;
     lng: number;
@@ -99,6 +98,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
   const [refreshing, setRefreshing] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const { savedEntries, savedIds, isSaved, toggleSave } = useSavedPlaces();
 
   useEffect(() => {
     setClockNowMs(Date.now());
@@ -371,9 +371,6 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
       ) {
         return false;
       }
-      if (statusFilter !== "all" && item.resolvedStatus !== statusFilter) {
-        return false;
-      }
       if (terms.length === 0) {
         return true;
       }
@@ -392,46 +389,113 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
     }
 
     return matched;
-  }, [enrichedPlaces, query, municipality, category, statusFilter, userCoords]);
+  }, [enrichedPlaces, query, municipality, category, userCoords]);
 
   const liveStats = useMemo(() => {
-    const counts: Record<QueueStatus, number> = {
-      short: 0,
-      moderate: 0,
-      long: 0,
-      cutoff: 0,
-    };
     let total = 0;
     for (const item of snapshot.places) {
       if (item.activeReportCount > 0 && item.resolvedStatus !== "no_recent") {
-        counts[item.resolvedStatus] += 1;
         total += 1;
       }
     }
-    return { counts, total };
+    return { total };
   }, [snapshot.places]);
+
+  const savedFilteredEntries = useMemo(() => {
+    if (savedEntries.length === 0) {
+      return [];
+    }
+    const resolved = resolveSavedPlaceSnapshots(savedEntries, combinedPlaces);
+    const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+
+    const matched = resolved
+      .map((item) => {
+        const distanceKm =
+          userCoords &&
+          typeof item.place.lat === "number" &&
+          typeof item.place.lng === "number"
+            ? haversineKm(
+                userCoords.lat,
+                userCoords.lng,
+                item.place.lat,
+                item.place.lng,
+              )
+            : null;
+        const haystack = [
+          item.place.name,
+          item.place.municipality,
+          item.place.address,
+          PLACE_CATEGORY_LABELS[item.place.category],
+          ...(item.place.tags ?? []),
+          item.latestNote ?? "",
+        ]
+          .join(" ")
+          .toLowerCase();
+        return { item, haystack, distanceKm };
+      })
+      .filter(({ item, haystack }) => {
+        if (
+          municipality !== "all" &&
+          item.place.municipality !== municipality
+        ) {
+          return false;
+        }
+        if (category === "live" && item.activeReportCount === 0) {
+          return false;
+        }
+        if (
+          category !== "all" &&
+          category !== "live" &&
+          item.place.category !== category
+        ) {
+          return false;
+        }
+        if (terms.length === 0) {
+          return true;
+        }
+        return terms.every((term) => haystack.includes(term));
+      });
+
+    if (userCoords) {
+      matched.sort((a, b) => {
+        const aDist = a.distanceKm ?? Number.POSITIVE_INFINITY;
+        const bDist = b.distanceKm ?? Number.POSITIVE_INFINITY;
+        if (Math.abs(aDist - bDist) > 0.05) {
+          return aDist - bDist;
+        }
+        return b.item.activeReportCount - a.item.activeReportCount;
+      });
+    }
+
+    return matched;
+  }, [savedEntries, combinedPlaces, query, municipality, category, userCoords]);
 
   const liveEntries = useMemo(
     () =>
       userCoords
         ? []
-        : filtered.filter(({ item }) => item.activeReportCount > 0),
-    [filtered, userCoords],
+        : filtered.filter(
+            ({ item }) =>
+              item.activeReportCount > 0 && !savedIds.has(item.place.id),
+          ),
+    [filtered, userCoords, savedIds],
   );
 
   const directoryEntries = useMemo(
     () =>
       userCoords
-        ? filtered
-        : filtered.filter(({ item }) => item.activeReportCount === 0),
-    [filtered, userCoords],
+        ? filtered.filter(({ item }) => !savedIds.has(item.place.id))
+        : filtered.filter(
+            ({ item }) =>
+              item.activeReportCount === 0 && !savedIds.has(item.place.id),
+          ),
+    [filtered, userCoords, savedIds],
   );
 
   const hasActiveFilters =
     query.trim().length > 0 ||
     municipality !== "all" ||
     category !== "all" ||
-    statusFilter !== "all" ||
     userCoords !== null ||
     includeNearby;
 
@@ -439,7 +503,6 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
     setQuery("");
     handleTownChange("all");
     setCategory("all");
-    setStatusFilter("all");
     setUserCoords(null);
     setIncludeNearby(false);
     setVisibleLimit(DIRECTORY_PAGE_SIZE);
@@ -458,6 +521,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
   }) {
     const { item, distanceKm } = entry;
     const isExpanded = expandedPlaceId === item.place.id;
+    const saved = isSaved(item.place.id);
 
     return (
       <article key={item.place.id} className="place-card">
@@ -472,6 +536,27 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
               {item.isCommunityUnverified && (
                 <span className="community-tag">Community</span>
               )}
+              <button
+                type="button"
+                className={`save-pin-btn ${saved ? "active" : ""}`}
+                aria-pressed={saved}
+                aria-label={
+                  saved
+                    ? `Remove ${item.place.name} from saved places`
+                    : `Save ${item.place.name}`
+                }
+                title={saved ? "Saved" : "Save place"}
+                onClick={() => {
+                  const nowSaved = toggleSave(item.place);
+                  showToastMessage(
+                    nowSaved
+                      ? `Saved ${item.place.name} to your places.`
+                      : `Removed ${item.place.name} from saved places.`,
+                  );
+                }}
+              >
+                <Bookmark size={14} fill={saved ? "currentColor" : "none"} />
+              </button>
             </div>
 
             <div className="row-sub">
@@ -783,66 +868,24 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
             )}
           </div>
 
-          {liveStats.total > 0 && (
-            <section className="monitor-card" aria-label="Live queue summary">
-              <div className="monitor-head">
-                <span className="monitor-label">Live Queue Status</span>
-                {statusFilter !== "all" && (
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    onClick={() => setStatusFilter("all")}
-                  >
-                    Show all
-                  </button>
-                )}
-              </div>
-
-              <div className="monitor-stat">
-                <span className="monitor-big-num num">{liveStats.total}</span>
-                <span className="monitor-stat-desc">
-                  active location{liveStats.total === 1 ? "" : "s"} in the last
-                  90m
+          {savedFilteredEntries.length > 0 && (
+            <section className="ledger-section" aria-label="Saved places">
+              <div className="section-bar">
+                <span className="section-bar-left">
+                  <Bookmark size={14} aria-hidden="true" />
+                  <h2 className="section-heading">Saved Places</h2>
                 </span>
+                <div className="section-bar-right">
+                  <span className="section-count num">
+                    {savedFilteredEntries.length} saved
+                  </span>
+                  <a href="/saved" className="btn btn-ghost btn-sm">
+                    View all
+                  </a>
+                </div>
               </div>
-
-              <div className="status-bars-stack">
-                {QUEUE_STATUSES.map((st) => {
-                  const count = liveStats.counts[st];
-                  const pct =
-                    liveStats.total > 0
-                      ? Math.round((count / liveStats.total) * 100)
-                      : 0;
-                  const active = statusFilter === st;
-                  return (
-                    <button
-                      key={st}
-                      type="button"
-                      aria-pressed={active}
-                      className={`status-bar-btn ${active ? "active" : ""}`}
-                      onClick={() =>
-                        setStatusFilter((prev) => (prev === st ? "all" : st))
-                      }
-                    >
-                      <span className="status-bar-left">
-                        <span className="status-bar-name">
-                          {QUEUE_STATUS_META[st].shortLabel}
-                        </span>
-                        <span className="status-bar-track" aria-hidden="true">
-                          <span
-                            className={`status-bar-fill fill-${st}`}
-                            style={{
-                              width: `${Math.max(pct, count > 0 ? 10 : 0)}%`,
-                            }}
-                          />
-                        </span>
-                      </span>
-                      <span className={`status-bar-pill pill-${st} num`}>
-                        {count}
-                      </span>
-                    </button>
-                  );
-                })}
+              <div className="place-cards-stack">
+                {savedFilteredEntries.map(renderPlaceCard)}
               </div>
             </section>
           )}
@@ -879,7 +922,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
                 </span>
               </div>
 
-              {filtered.length === 0 ? (
+              {filtered.length === 0 && savedFilteredEntries.length === 0 ? (
                 <div className="empty-state">
                   <span className="empty-state-icon" aria-hidden="true">
                     <Search size={18} />
@@ -962,6 +1005,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
           </div>
           <div className="footer-links">
             <a href="/">Home</a>
+            <a href="/saved">Saved Places</a>
             <a href="/llms.txt">AI Index (llms.txt)</a>
             <a href="/.well-known/mcp.json">MCP Endpoint</a>
           </div>
@@ -984,6 +1028,9 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
           >
             <LayoutGrid size={19} />
           </button>
+          <a href="/saved" className="dock-item" aria-label="Saved places">
+            <Bookmark size={18} />
+          </a>
           <button
             type="button"
             className={`dock-item ${userCoords ? "active" : ""}`}
@@ -1028,14 +1075,12 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
             setShowAddPlaceModal(false);
             setQuery(addedPlace.name);
             setCategory("all");
-            setStatusFilter("all");
             showToastMessage(`Added ${addedPlace.name}. Salamat!`);
           }}
           onDuplicateSelect={(existingPlace) => {
             setShowAddPlaceModal(false);
             setQuery(existingPlace.name);
             setCategory("all");
-            setStatusFilter("all");
             setExpandedPlaceId(existingPlace.id);
           }}
         />

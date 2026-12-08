@@ -1,0 +1,175 @@
+---
+import { ArrowLeft, ArrowUpRight, Activity, Building2, MapPin } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { computeCoverageStats } from '@/domain/landing';
+import { BATAAN_OSM_CATALOG } from '@/domain/osm-catalog';
+import { getBoardSnapshot } from '@/domain/store';
+import {
+  QUEUE_STATUS_META,
+  QUEUE_STATUSES,
+  type QueueStatus,
+} from '@/domain/types';
+
+Astro.response.headers.set(
+  'Cache-Control',
+  'public, s-maxage=30, stale-while-revalidate=120'
+);
+
+const snapshot = await getBoardSnapshot();
+const coverage = computeCoverageStats(snapshot);
+
+const counts: Record<QueueStatus, number> = {
+  short: 0,
+  moderate: 0,
+  long: 0,
+  cutoff: 0,
+};
+let totalActive = 0;
+
+for (const item of snapshot.places) {
+  if (item.activeReportCount > 0 && item.resolvedStatus !== 'no_recent') {
+    counts[item.resolvedStatus] += 1;
+    totalActive += 1;
+  }
+}
+
+const title = 'System Queue Status — CrowdQ PH';
+const description =
+  'Live 90-minute system-wide queue posture and coverage summary across Bataan hospitals, clinics, government offices, and barangay halls.';
+
+const origin = Astro.url.origin;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'System Queue Status — CrowdQ PH',
+  url: `${origin}/status`,
+  description,
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/status"
+  ogImageAlt="CrowdQ PH — Live Bataan system queue status"
+  jsonLd={jsonLd}
+>
+  <a href="#main-content" class="skip-link">Skip to status</a>
+
+  <header class="app-topbar">
+    <div class="app-topbar-inner">
+      <a href="/" class="btn btn-sm">
+        <ArrowLeft size={14} />
+        <span>Overview</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="/board" class="btn btn-primary btn-sm">
+          <span>Open Board</span>
+          <ArrowUpRight size={14} />
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <main id="main-content">
+      <div class="app-hero-row">
+        <div>
+          <h1 class="app-hero-title">System Queue Status</h1>
+          <p class="app-hero-sub num">
+            Overall 90-minute posture across {snapshot.places.length} Bataan
+            places
+          </p>
+        </div>
+        <a href="/saved" class="btn btn-sm">
+          <span>Saved Places</span>
+        </a>
+      </div>
+
+      <section class="monitor-card" aria-label="Live queue summary">
+        <div class="monitor-head">
+          <span class="monitor-label">Live Queue Status</span>
+          <a href="/board?category=live" class="btn btn-ghost btn-sm">
+            View live places
+          </a>
+        </div>
+
+        <div class="monitor-stat">
+          <span class="monitor-big-num num">{totalActive}</span>
+          <span class="monitor-stat-desc">
+            active location{totalActive === 1 ? '' : 's'} in the last 90m
+          </span>
+        </div>
+
+        <div class="status-bars-stack">
+          {
+            QUEUE_STATUSES.map((st) => {
+              const count = counts[st];
+              const pct =
+                totalActive > 0 ? Math.round((count / totalActive) * 100) : 0;
+              return (
+                <div class="status-bar-btn" style="cursor: default;">
+                  <span class="status-bar-left">
+                    <span class="status-bar-name">
+                      {QUEUE_STATUS_META[st].shortLabel}
+                    </span>
+                    <span class="status-bar-track" aria-hidden="true">
+                      <span
+                        class={`status-bar-fill fill-${st}`}
+                        style={`width: ${Math.max(pct, count > 0 ? 10 : 0)}%`}
+                      />
+                    </span>
+                  </span>
+                  <span class={`status-bar-pill pill-${st} num`}>{count}</span>
+                </div>
+              );
+            })
+          }
+        </div>
+      </section>
+
+      <section class="detail-info-card" aria-label="Directory coverage">
+        <div class="detail-info-cell">
+          <Activity size={15} className="info-cell-icon" aria-hidden="true" />
+          <div>
+            <div class="meta-label">Monitored Anchor & Community Places</div>
+            <div class="meta-value num">{snapshot.places.length} locations</div>
+          </div>
+        </div>
+
+        <div class="detail-info-cell">
+          <MapPin size={15} className="info-cell-icon" aria-hidden="true" />
+          <div>
+            <div class="meta-label">Bataan Municipalities Covered</div>
+            <div class="meta-value num">
+              {coverage.coveredMunicipalities} of 12 municipalities
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-info-cell">
+          <Building2 size={15} className="info-cell-icon" aria-hidden="true" />
+          <div>
+            <div class="meta-label">OpenStreetMap Nearby Directory</div>
+            <div class="meta-value num">
+              {BATAAN_OSM_CATALOG.length} establishments ready on demand
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        CrowdQ PH system-wide 90-minute queue posture for Bataan. No accounts
+        required; location stays on your device.
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/board">Live Board</a>
+        <a href="/saved">Saved Places</a>
+        <a href="/api/snapshot">JSON Snapshot</a>
+      </div>
+    </footer>
+  </div>
+</BaseLayout>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
+  Bookmark,
   Check,
   Clock,
   Flame,
@@ -23,6 +24,7 @@ import {
 import { InlineReportShelf } from "./InlineReportShelf";
 import { PeakHoursCard } from "./PeakHoursChart";
 import { formatRelativeTime } from "./client-utils";
+import { useSavedPlaces } from "./useSavedPlaces";
 import {
   BlockerChip,
   CategoryIconBadge,
@@ -45,9 +47,11 @@ export function PlaceDetailView({
   const [refreshing, setRefreshing] = useState(false);
   const [showComposer, setShowComposer] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const { isSaved, toggleSave } = useSavedPlaces();
 
   const meta = QUEUE_STATUS_META[placeSnapshot.resolvedStatus];
   const place = placeSnapshot.place;
+  const saved = isSaved(place.id);
 
   useEffect(() => {
     setNowMs(Math.max(Date.now(), generatedAtMs));
@@ -212,6 +216,22 @@ export function PlaceDetailView({
                 <Navigation size={14} />
                 <span>Directions</span>
               </a>
+              <button
+                type="button"
+                className={`btn ${saved ? "btn-saved" : ""}`}
+                aria-pressed={saved}
+                onClick={() => {
+                  const nowSaved = toggleSave(place);
+                  showToastMessage(
+                    nowSaved
+                      ? `Saved ${place.name} to your places.`
+                      : `Removed ${place.name} from saved places.`,
+                  );
+                }}
+              >
+                <Bookmark size={14} fill={saved ? "currentColor" : "none"} />
+                <span>{saved ? "Saved" : "Save"}</span>
+              </button>
             </div>
 
             {showComposer && (
@@ -336,6 +356,9 @@ export function PlaceDetailView({
           </a>
           <a href="/board" className="dock-item" aria-label="Live Board">
             <LayoutGrid size={19} />
+          </a>
+          <a href="/saved" className="dock-item" aria-label="Saved places">
+            <Bookmark size={18} />
           </a>
           <button
             type="button"

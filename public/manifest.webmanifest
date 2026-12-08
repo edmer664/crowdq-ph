@@ -59,6 +59,19 @@
       ]
     },
     {
+      "name": "Saved Places",
+      "short_name": "Saved",
+      "description": "Quick-glance live queues for your frequently visited Bataan locations",
+      "url": "/saved",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Bataan Overview",
       "short_name": "Overview",
       "description": "View Bataan coverage by municipality and service category",

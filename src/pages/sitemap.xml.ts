@@ -19,6 +19,18 @@ export const GET: APIRoute = async ({ url }) => {
       changefreq: "always",
       priority: 0.9,
     },
+    {
+      path: "/saved",
+      lastmod: generatedIso,
+      changefreq: "daily",
+      priority: 0.7,
+    },
+    {
+      path: "/status",
+      lastmod: generatedIso,
+      changefreq: "hourly",
+      priority: 0.6,
+    },
   ];
 
   for (const item of snapshot.places) {

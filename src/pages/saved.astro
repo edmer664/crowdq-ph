@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SavedPlacesView } from '@/components/SavedPlacesView';
+import { getBoardSnapshot } from '@/domain/store';
+
+Astro.response.headers.set(
+  'Cache-Control',
+  'public, s-maxage=30, stale-while-revalidate=120'
+);
+
+const snapshot = await getBoardSnapshot();
+const title = 'Saved Places — CrowdQ PH';
+const description =
+  'Quick-glance live queue status for your frequently visited Bataan clinics, government offices, banks, and barangay halls saved on this device.';
+
+const origin = Astro.url.origin;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Saved Places — CrowdQ PH',
+  url: `${origin}/saved`,
+  description,
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/saved"
+  ogImageAlt="CrowdQ PH — Saved Bataan locations on your device"
+  jsonLd={jsonLd}
+>
+  <SavedPlacesView client:load initialSnapshot={snapshot} />
+</BaseLayout>

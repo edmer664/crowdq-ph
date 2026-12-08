@@ -298,6 +298,17 @@ textarea:focus-visible {
   border-color: var(--lime-hover);
 }
 
+.btn-saved {
+  background: var(--surface-sand, #e7e5d9);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.btn-saved:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  border-color: var(--border-hover);
+}
+
 .btn-ghost {
   border-color: transparent;
   background: transparent;
@@ -903,6 +914,12 @@ textarea:focus-visible {
   color: var(--ink-muted);
 }
 
+.section-bar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .place-cards-stack {
   display: flex;
   flex-direction: column;
@@ -952,6 +969,36 @@ textarea:focus-visible {
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
+}
+
+.save-pin-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: var(--canvas);
+  color: var(--ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.save-pin-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--ink);
+}
+
+.save-pin-btn.active {
+  background: var(--surface-sand, #e7e5d9);
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 .row-name {
