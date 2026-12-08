@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import {
   buildPageMetadata,
+  resolveGaMeasurementId,
   SITE_LANGUAGE,
   type OpenGraphType,
 } from '@/domain/metadata';
@@ -43,6 +44,10 @@ const meta = buildPageMetadata({
 });
 
 const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const gaMeasurementId = resolveGaMeasurementId(
+  import.meta.env.PUBLIC_GA_MEASUREMENT_ID ??
+    process.env.PUBLIC_GA_MEASUREMENT_ID,
+);
 ---
 
 <!doctype html>
@@ -103,6 +108,20 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       jsonLdBlocks.map((block) => (
         <script type="application/ld+json" set:html={JSON.stringify(block)} />
       ))
+    }
+    {
+      gaMeasurementId && (
+        <>
+          <script
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+          />
+          <script
+            is:inline
+            set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaMeasurementId}',{anonymize_ip:true});`}
+          />
+        </>
+      )
     }
   </head>
   <body>

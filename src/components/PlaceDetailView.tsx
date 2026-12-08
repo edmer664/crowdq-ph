@@ -22,6 +22,7 @@ import {
 } from "@/domain/types";
 import { InlineReportShelf } from "./InlineReportShelf";
 import { PeakHoursCard } from "./PeakHoursChart";
+import { trackAnalyticsEvent } from "./analytics";
 import { formatRelativeTime } from "./client-utils";
 import { useSavedPlaces } from "./useSavedPlaces";
 import {
@@ -98,6 +99,10 @@ export function PlaceDetailView({
           text: shareText,
           url: shareUrl,
         });
+        trackAnalyticsEvent("place_shared", {
+          place_slug: place.slug,
+          method: "web_share",
+        });
         return;
       } catch (err) {
         if ((err as DOMException)?.name === "AbortError") {
@@ -107,6 +112,10 @@ export function PlaceDetailView({
     }
     try {
       await navigator.clipboard.writeText(shareUrl);
+      trackAnalyticsEvent("place_shared", {
+        place_slug: place.slug,
+        method: "clipboard",
+      });
       showToastMessage("Link copied. Ready to paste in Messenger or Facebook.");
     } catch {
       showToastMessage("Copy the URL from your browser bar to share.");
@@ -221,6 +230,14 @@ export function PlaceDetailView({
                 aria-pressed={saved}
                 onClick={() => {
                   const nowSaved = toggleSave(place);
+                  trackAnalyticsEvent(
+                    nowSaved ? "place_saved" : "place_unsaved",
+                    {
+                      place_slug: place.slug,
+                      municipality: place.municipality,
+                      category: place.category,
+                    },
+                  );
                   showToastMessage(
                     nowSaved
                       ? `Saved ${place.name} to your places.`
@@ -246,6 +263,10 @@ export function PlaceDetailView({
                   }
                   setNowMs(Date.now());
                   setShowComposer(false);
+                  trackAnalyticsEvent("queue_report_submitted", {
+                    place_slug: place.slug,
+                    municipality: place.municipality,
+                  });
                   showToastMessage("Live status updated. Salamat!");
                 }}
               />

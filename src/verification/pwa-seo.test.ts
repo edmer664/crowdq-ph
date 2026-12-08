@@ -9,6 +9,7 @@ import {
   DEFAULT_OG_IMAGE_HEIGHT,
   DEFAULT_OG_IMAGE_WIDTH,
   normalizeCanonicalUrl,
+  resolveGaMeasurementId,
   SITE_BACKGROUND_COLOR,
   SITE_THEME_COLOR,
 } from "@/domain/metadata";
@@ -285,6 +286,22 @@ describe("Formal Verification: SEO & Metadata Builders", () => {
         },
       ),
       { numRuns: 100 },
+    );
+  });
+
+  it("validates GA4 measurement IDs strictly and rejects unsafe inputs", () => {
+    expect(resolveGaMeasurementId(" g-abc123xyz0 ")).toBe("G-ABC123XYZ0");
+    expect(resolveGaMeasurementId("G-1234567890")).toBe("G-1234567890");
+    expect(resolveGaMeasurementId("")).toBeNull();
+    expect(resolveGaMeasurementId(null)).toBeNull();
+    expect(resolveGaMeasurementId("G-12';alert(1);//")).toBeNull();
+    expect(resolveGaMeasurementId("UA-12345-1")).toBeNull();
+
+    fc.assert(
+      fc.property(fc.stringMatching(/^[a-z0-9]{4,16}$/), (suffix) => {
+        const resolved = resolveGaMeasurementId(`g-${suffix}`);
+        expect(resolved).toBe(`G-${suffix.toUpperCase()}`);
+      }),
     );
   });
 });

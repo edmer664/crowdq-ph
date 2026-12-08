@@ -26,6 +26,7 @@ import {
 } from "@/domain/types";
 import { InlineReportShelf } from "./InlineReportShelf";
 import { PeakHoursSparkline } from "./PeakHoursChart";
+import { trackAnalyticsEvent } from "./analytics";
 import { formatRelativeTime } from "./client-utils";
 import { useSavedPlaces } from "./useSavedPlaces";
 import {
@@ -211,6 +212,11 @@ export function SavedPlacesView({ initialSnapshot }: SavedPlacesViewProps) {
                 title="Remove from saved places"
                 onClick={() => {
                   removeSave(item.place.id);
+                  trackAnalyticsEvent("place_unsaved", {
+                    place_slug: item.place.slug,
+                    municipality: item.place.municipality,
+                    category: item.place.category,
+                  });
                   showToastMessage(
                     `Removed ${item.place.name} from saved places.`,
                   );
@@ -300,6 +306,10 @@ export function SavedPlacesView({ initialSnapshot }: SavedPlacesViewProps) {
               setSnapshot(nextSnapshot);
               setClockNowMs(Date.now());
               setExpandedPlaceId(null);
+              trackAnalyticsEvent("queue_report_submitted", {
+                place_slug: item.place.slug,
+                municipality: item.place.municipality,
+              });
               showToastMessage(`Updated ${placeName}. Salamat!`);
             }}
           />

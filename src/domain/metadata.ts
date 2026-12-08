@@ -136,6 +136,14 @@ export function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
+export function resolveGaMeasurementId(rawId?: string | null): string | null {
+  if (!rawId) {
+    return null;
+  }
+  const trimmed = rawId.trim().toUpperCase();
+  return /^G-[A-Z0-9]{4,20}$/.test(trimmed) ? trimmed : null;
+}
+
 export function buildSitemapXml(
   origin: string,
   entries: SitemapEntry[],

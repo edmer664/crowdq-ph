@@ -35,6 +35,7 @@ import {
 import { AddPlaceModal } from "./AddPlaceModal";
 import { InlineReportShelf } from "./InlineReportShelf";
 import { PeakHoursSparkline } from "./PeakHoursChart";
+import { trackAnalyticsEvent } from "./analytics";
 import { formatRelativeTime } from "./client-utils";
 import { useSavedPlaces } from "./useSavedPlaces";
 import {
@@ -588,6 +589,14 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
                 title={saved ? "Saved" : "Save place"}
                 onClick={() => {
                   const nowSaved = toggleSave(item.place);
+                  trackAnalyticsEvent(
+                    nowSaved ? "place_saved" : "place_unsaved",
+                    {
+                      place_slug: item.place.slug,
+                      municipality: item.place.municipality,
+                      category: item.place.category,
+                    },
+                  );
                   showToastMessage(
                     nowSaved
                       ? `Saved ${item.place.name} to your places.`
@@ -679,6 +688,10 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
               setSnapshot(nextSnapshot);
               setClockNowMs(Date.now());
               setExpandedPlaceId(null);
+              trackAnalyticsEvent("queue_report_submitted", {
+                place_slug: item.place.slug,
+                municipality: item.place.municipality,
+              });
               showToastMessage(`Updated ${placeName}. Salamat!`);
             }}
           />
@@ -1112,6 +1125,11 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
             setShowAddPlaceModal(false);
             setQuery(addedPlace.name);
             setCategory("all");
+            trackAnalyticsEvent("place_added", {
+              place_slug: addedPlace.slug,
+              municipality: addedPlace.municipality,
+              category: addedPlace.category,
+            });
             showToastMessage(`Added ${addedPlace.name}. Salamat!`);
           }}
           onDuplicateSelect={(existingPlace) => {
