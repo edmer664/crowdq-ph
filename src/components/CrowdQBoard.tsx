@@ -5,7 +5,6 @@ import {
   Building2,
   Check,
   ChevronDown,
-  Home,
   LayoutGrid,
   LocateFixed,
   MapPin,
@@ -1014,9 +1013,6 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
 
       <nav className="bottom-dock-wrap" aria-label="Quick navigation">
         <div className="bottom-dock">
-          <a href="/" className="dock-item" aria-label="Home">
-            <Home size={19} />
-          </a>
           <button
             type="button"
             className={`dock-item ${!userCoords ? "active" : ""}`}

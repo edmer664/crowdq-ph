@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   Bookmark,
   Check,
-  Home,
   LayoutGrid,
   MessageSquarePlus,
   Navigation,
@@ -450,9 +449,6 @@ export function SavedPlacesView({ initialSnapshot }: SavedPlacesViewProps) {
 
       <nav className="bottom-dock-wrap" aria-label="Quick navigation">
         <div className="bottom-dock">
-          <a href="/" className="dock-item" aria-label="Home">
-            <Home size={19} />
-          </a>
           <a href="/board" className="dock-item" aria-label="Live Board">
             <LayoutGrid size={19} />
           </a>
