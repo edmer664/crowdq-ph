@@ -33,6 +33,7 @@ import {
   type PublicPlace,
 } from "@/domain/types";
 import { AddPlaceModal } from "./AddPlaceModal";
+import { BottomDock } from "./BottomDock";
 import { InlineReportShelf } from "./InlineReportShelf";
 import { PeakHoursSparkline } from "./PeakHoursChart";
 import { trackAnalyticsEvent } from "./analytics";
@@ -1065,49 +1066,47 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
         </footer>
       </div>
 
-      <nav className="bottom-dock-wrap" aria-label="Quick navigation">
-        <div className="bottom-dock">
-          <button
-            type="button"
-            className={`dock-item ${!userCoords ? "active" : ""}`}
-            onClick={() => {
-              setUserCoords(null);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            aria-label="Live Board"
-          >
-            <LayoutGrid size={19} />
-          </button>
-          <a href="/saved" className="dock-item" aria-label="Saved places">
-            <Bookmark size={18} />
-          </a>
-          <button
-            type="button"
-            className={`dock-item ${userCoords ? "active" : ""}`}
-            onClick={handleToggleNearMe}
-            aria-label="Sort by nearest places"
-          >
-            <LocateFixed size={19} />
-          </button>
-          <button
-            type="button"
-            className="dock-item"
-            onClick={() => setShowAddPlaceModal(true)}
-            aria-label="Add place"
-          >
-            <Plus size={20} />
-          </button>
-          <button
-            type="button"
-            className="dock-item"
-            onClick={refreshSnapshot}
-            disabled={refreshing}
-            aria-label="Sync live board"
-          >
-            <RefreshCw size={18} className={refreshing ? "spin" : ""} />
-          </button>
-        </div>
-      </nav>
+      <BottomDock>
+        <button
+          type="button"
+          className={`dock-item ${!userCoords ? "active" : ""}`}
+          onClick={() => {
+            setUserCoords(null);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          aria-label="Live Board"
+        >
+          <LayoutGrid size={19} />
+        </button>
+        <a href="/saved" className="dock-item" aria-label="Saved places">
+          <Bookmark size={18} />
+        </a>
+        <button
+          type="button"
+          className={`dock-item ${userCoords ? "active" : ""}`}
+          onClick={handleToggleNearMe}
+          aria-label="Sort by nearest places"
+        >
+          <LocateFixed size={19} />
+        </button>
+        <button
+          type="button"
+          className="dock-item"
+          onClick={() => setShowAddPlaceModal(true)}
+          aria-label="Add place"
+        >
+          <Plus size={20} />
+        </button>
+        <button
+          type="button"
+          className="dock-item"
+          onClick={refreshSnapshot}
+          disabled={refreshing}
+          aria-label="Sync live board"
+        >
+          <RefreshCw size={18} className={refreshing ? "spin" : ""} />
+        </button>
+      </BottomDock>
 
       {showAddPlaceModal && (
         <AddPlaceModal

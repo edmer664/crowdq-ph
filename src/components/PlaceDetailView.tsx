@@ -20,6 +20,7 @@ import {
   type BoardSnapshot,
   type PlaceSnapshot,
 } from "@/domain/types";
+import { BottomDock } from "./BottomDock";
 import { InlineReportShelf } from "./InlineReportShelf";
 import { PeakHoursCard } from "./PeakHoursChart";
 import { trackAnalyticsEvent } from "./analytics";
@@ -369,41 +370,39 @@ export function PlaceDetailView({
         </main>
       </div>
 
-      <nav className="bottom-dock-wrap" aria-label="Quick navigation">
-        <div className="bottom-dock">
-          <a href="/board" className="dock-item" aria-label="Live Board">
-            <LayoutGrid size={19} />
-          </a>
-          <a href="/saved" className="dock-item" aria-label="Saved places">
-            <Bookmark size={18} />
-          </a>
-          <button
-            type="button"
-            className="dock-item active"
-            onClick={() => setShowComposer((prev) => !prev)}
-            aria-label="Report queue status"
-          >
-            <MessageSquarePlus size={19} />
-          </button>
-          <a
-            href={buildDirectionsUrl(place)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="dock-item"
-            aria-label="Open directions"
-          >
-            <Navigation size={18} />
-          </a>
-          <button
-            type="button"
-            className="dock-item"
-            onClick={handleShare}
-            aria-label="Share place"
-          >
-            <Share2 size={18} />
-          </button>
-        </div>
-      </nav>
+      <BottomDock>
+        <a href="/board" className="dock-item" aria-label="Live Board">
+          <LayoutGrid size={19} />
+        </a>
+        <a href="/saved" className="dock-item" aria-label="Saved places">
+          <Bookmark size={18} />
+        </a>
+        <button
+          type="button"
+          className="dock-item active"
+          onClick={() => setShowComposer((prev) => !prev)}
+          aria-label="Report queue status"
+        >
+          <MessageSquarePlus size={19} />
+        </button>
+        <a
+          href={buildDirectionsUrl(place)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="dock-item"
+          aria-label="Open directions"
+        >
+          <Navigation size={18} />
+        </a>
+        <button
+          type="button"
+          className="dock-item"
+          onClick={handleShare}
+          aria-label="Share place"
+        >
+          <Share2 size={18} />
+        </button>
+      </BottomDock>
     </>
   );
 }

@@ -18,7 +18,7 @@ CrowdQ PH is a real-time, crowdsourced queue and service availability board for 
   - **Category tabs**: `All`, `Live now`, `Health & Pharmacies`, `Gov Agencies`, `City & Municipal`, `Barangay Halls`, `Pop-Up & Releases`, `Banks & ATMs`, `Groceries & Food`, and `Transport Hubs`.
 - **Manual sync & relative clocks**: Live refresh via `GET /api/snapshot` and 30-second client-side timestamp updates.
 - **Outbound directions**: Direct Google Maps search/coordinate link per place without loading map tiles.
-- **Files**: `src/pages/index.astro`, `src/pages/board.astro`, `src/pages/saved.astro`, `src/pages/status.astro`, `src/domain/landing.ts`, `src/domain/saved-places.ts`, `src/pages/api/nearby.ts`, `src/components/CrowdQBoard.tsx`, `src/components/SavedPlacesView.tsx`, `src/components/useSavedPlaces.ts`, `src/components/analytics.ts`, `src/components/visual-cues.tsx`, `src/domain/geo.ts`, `src/domain/osm-catalog.ts`, `src/domain/bataan-osm-pois.json`, `src/components/client-utils.ts`
+- **Files**: `src/pages/index.astro`, `src/pages/board.astro`, `src/pages/saved.astro`, `src/pages/status.astro`, `src/domain/landing.ts`, `src/domain/saved-places.ts`, `src/pages/api/nearby.ts`, `src/components/CrowdQBoard.tsx`, `src/components/SavedPlacesView.tsx`, `src/components/BottomDock.tsx`, `src/components/useSavedPlaces.ts`, `src/components/analytics.ts`, `src/components/visual-cues.tsx`, `src/domain/geo.ts`, `src/domain/osm-catalog.ts`, `src/domain/bataan-osm-pois.json`, `src/components/client-utils.ts`
 
 ### 2. Inline 2-Tap Queue Reporting
 

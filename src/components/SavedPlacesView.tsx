@@ -24,6 +24,7 @@ import {
   type PlaceSnapshot,
   type QueueStatus,
 } from "@/domain/types";
+import { BottomDock } from "./BottomDock";
 import { InlineReportShelf } from "./InlineReportShelf";
 import { PeakHoursSparkline } from "./PeakHoursChart";
 import { trackAnalyticsEvent } from "./analytics";
@@ -523,30 +524,28 @@ export function SavedPlacesView({ initialSnapshot }: SavedPlacesViewProps) {
         </footer>
       </div>
 
-      <nav className="bottom-dock-wrap" aria-label="Quick navigation">
-        <div className="bottom-dock">
-          <a href="/board" className="dock-item" aria-label="Live Board">
-            <LayoutGrid size={19} />
-          </a>
-          <a
-            href="/saved"
-            className="dock-item active"
-            aria-label="Saved places"
-            aria-current="page"
-          >
-            <Bookmark size={18} />
-          </a>
-          <button
-            type="button"
-            className="dock-item"
-            onClick={refreshSnapshot}
-            disabled={refreshing}
-            aria-label="Sync saved places"
-          >
-            <RefreshCw size={18} className={refreshing ? "spin" : ""} />
-          </button>
-        </div>
-      </nav>
+      <BottomDock>
+        <a href="/board" className="dock-item" aria-label="Live Board">
+          <LayoutGrid size={19} />
+        </a>
+        <a
+          href="/saved"
+          className="dock-item active"
+          aria-label="Saved places"
+          aria-current="page"
+        >
+          <Bookmark size={18} />
+        </a>
+        <button
+          type="button"
+          className="dock-item"
+          onClick={refreshSnapshot}
+          disabled={refreshing}
+          aria-label="Sync saved places"
+        >
+          <RefreshCw size={18} className={refreshing ? "spin" : ""} />
+        </button>
+      </BottomDock>
     </>
   );
 }

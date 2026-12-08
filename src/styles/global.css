@@ -70,6 +70,7 @@ html,
 body {
   margin: 0;
   padding: 0;
+  overflow-x: clip;
   background-color: var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -1363,6 +1364,7 @@ textarea:focus-visible {
   justify-content: center;
   pointer-events: none;
   padding: 0 16px;
+  transform: translate3d(0, 0, 0);
 }
 
 .bottom-dock {
