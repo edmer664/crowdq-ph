@@ -1,5 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
-import { LocateFixed, MapPin, Plus, RefreshCw, Search } from "lucide-react";
+import {
+  Building2,
+  LocateFixed,
+  MapPin,
+  Plus,
+  RefreshCw,
+  Search,
+} from "lucide-react";
+import { normalizePlaceKey } from "@/domain/consensus";
 import {
   buildDirectionsUrl,
   formatDistanceKm,
@@ -26,6 +34,26 @@ interface CrowdQBoardProps {
 }
 
 const TOWN_STORAGE_KEY = "crowdq_ph_my_town_v1";
+const DIRECTORY_PAGE_SIZE = 40;
+const COMMERCIAL_CATEGORIES = new Set<PlaceCategory>([
+  "bank",
+  "retail_food",
+  "transport",
+]);
+
+function toQuietOsmSnapshot(place: PublicPlace): PlaceSnapshot {
+  return {
+    place,
+    resolvedStatus: "no_recent",
+    activeReportCount: 0,
+    isDisputed: false,
+    isCommunityUnverified: false,
+    activeBlockers: [],
+    latestNote: null,
+    lastReportedAtMs: null,
+    recentReports: [],
+  };
+}
 
 export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
   const [snapshot, setSnapshot] = useState<BoardSnapshot>(initialSnapshot);
@@ -44,6 +72,10 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
     lng: number;
   } | null>(null);
   const [locating, setLocating] = useState(false);
+  const [includeNearby, setIncludeNearby] = useState(false);
+  const [osmCatalog, setOsmCatalog] = useState<PublicPlace[] | null>(null);
+  const [loadingNearby, setLoadingNearby] = useState(false);
+  const [visibleLimit, setVisibleLimit] = useState(DIRECTORY_PAGE_SIZE);
   const [expandedPlaceId, setExpandedPlaceId] = useState<string | null>(null);
   const [showAddPlaceModal, setShowAddPlaceModal] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -60,7 +92,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
         setMunicipality(savedTown as BataanMunicipality);
       }
     } catch {
-      // ignore storage access issues
+      void 0;
     }
     const intervalId = window.setInterval(() => {
       setClockNowMs(Date.now());
@@ -86,7 +118,58 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
         window.localStorage.setItem(TOWN_STORAGE_KEY, nextTown);
       }
     } catch {
+      void 0;
+    }
+  }
+
+  async function ensureNearbyCatalogLoaded(): Promise<boolean> {
+    if (osmCatalog !== null) {
+      return true;
+    }
+    setLoadingNearby(true);
+    try {
+      const response = await fetch("/api/nearby");
+      if (!response.ok) {
+        showToastMessage("Could not load nearby places right now.");
+        return false;
+      }
+      const payload = (await response.json()) as { places?: PublicPlace[] };
+      setOsmCatalog(Array.isArray(payload.places) ? payload.places : []);
+      return true;
+    } catch {
+      showToastMessage("Network error while loading nearby places.");
+      return false;
+    } finally {
+      setLoadingNearby(false);
+    }
+  }
+
+  async function handleToggleNearbyCatalog() {
+    if (includeNearby) {
+      setIncludeNearby(false);
+      setVisibleLimit(DIRECTORY_PAGE_SIZE);
       return;
+    }
+    const loaded = await ensureNearbyCatalogLoaded();
+    if (loaded) {
+      setIncludeNearby(true);
+      setVisibleLimit(DIRECTORY_PAGE_SIZE);
+    }
+  }
+
+  async function handleCategoryChange(next: "all" | "live" | PlaceCategory) {
+    setCategory(next);
+    setVisibleLimit(DIRECTORY_PAGE_SIZE);
+    if (
+      next !== "all" &&
+      next !== "live" &&
+      COMMERCIAL_CATEGORIES.has(next) &&
+      !includeNearby
+    ) {
+      const loaded = await ensureNearbyCatalogLoaded();
+      if (loaded) {
+        setIncludeNearby(true);
+      }
     }
   }
 
@@ -110,6 +193,12 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
         });
         setMunicipality("all");
         setLocating(false);
+        setVisibleLimit(DIRECTORY_PAGE_SIZE);
+        void ensureNearbyCatalogLoaded().then((loaded) => {
+          if (loaded) {
+            setIncludeNearby(true);
+          }
+        });
         showToastMessage("Sorted by nearest places to you.");
       },
       () => {
@@ -142,8 +231,72 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
     }
   }
 
+  const combinedPlaces = useMemo(() => {
+    if (!includeNearby || !osmCatalog || osmCatalog.length === 0) {
+      return snapshot.places;
+    }
+    const activeIds = new Set(snapshot.places.map((item) => item.place.id));
+    const activeByKey = new Map<string, PublicPlace[]>();
+    for (const item of snapshot.places) {
+      const key = normalizePlaceKey(item.place.name, item.place.municipality);
+      const list = activeByKey.get(key);
+      if (list) {
+        list.push(item.place);
+      } else {
+        activeByKey.set(key, [item.place]);
+      }
+    }
+    const extraSnapshots: PlaceSnapshot[] = [];
+    for (const osmPlace of osmCatalog) {
+      if (activeIds.has(osmPlace.id)) {
+        continue;
+      }
+      const key = normalizePlaceKey(osmPlace.name, osmPlace.municipality);
+      const keyMatches = activeByKey.get(key);
+      const duplicateNearby =
+        keyMatches?.some((existing) => {
+          if (
+            typeof existing.lat === "number" &&
+            typeof existing.lng === "number" &&
+            typeof osmPlace.lat === "number" &&
+            typeof osmPlace.lng === "number"
+          ) {
+            return (
+              haversineKm(
+                existing.lat,
+                existing.lng,
+                osmPlace.lat,
+                osmPlace.lng,
+              ) <= 0.15
+            );
+          }
+          return true;
+        }) ?? false;
+      if (!duplicateNearby) {
+        extraSnapshots.push(toQuietOsmSnapshot(osmPlace));
+      }
+    }
+    return [...snapshot.places, ...extraSnapshots];
+  }, [snapshot.places, includeNearby, osmCatalog]);
+
+  const indexedPlaces = useMemo(() => {
+    return combinedPlaces.map((item) => ({
+      item,
+      haystack: [
+        item.place.name,
+        item.place.municipality,
+        item.place.address,
+        PLACE_CATEGORY_LABELS[item.place.category],
+        ...(item.place.tags ?? []),
+        item.latestNote ?? "",
+      ]
+        .join(" ")
+        .toLowerCase(),
+    }));
+  }, [combinedPlaces]);
+
   const enrichedPlaces = useMemo(() => {
-    return snapshot.places.map((item) => {
+    return indexedPlaces.map(({ item, haystack }) => {
       const distanceKm =
         userCoords &&
         typeof item.place.lat === "number" &&
@@ -155,14 +308,14 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
               item.place.lng,
             )
           : null;
-      return { item, distanceKm };
+      return { item, haystack, distanceKm };
     });
-  }, [snapshot.places, userCoords]);
+  }, [indexedPlaces, userCoords]);
 
   const filtered = useMemo(() => {
     const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-    const matched = enrichedPlaces.filter(({ item }) => {
+    const matched = enrichedPlaces.filter(({ item, haystack }) => {
       if (municipality !== "all" && item.place.municipality !== municipality) {
         return false;
       }
@@ -179,16 +332,6 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
       if (terms.length === 0) {
         return true;
       }
-      const haystack = [
-        item.place.name,
-        item.place.municipality,
-        item.place.address,
-        PLACE_CATEGORY_LABELS[item.place.category],
-        ...(item.place.tags ?? []),
-        item.latestNote ?? "",
-      ]
-        .join(" ")
-        .toLowerCase();
       return terms.every((term) => haystack.includes(term));
     });
 
@@ -231,14 +374,24 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
     query.trim().length > 0 ||
     municipality !== "all" ||
     category !== "all" ||
-    userCoords !== null;
+    userCoords !== null ||
+    includeNearby;
 
   function clearFilters() {
     setQuery("");
     handleTownChange("all");
     setCategory("all");
     setUserCoords(null);
+    setIncludeNearby(false);
+    setVisibleLimit(DIRECTORY_PAGE_SIZE);
   }
+
+  const visibleDirectoryEntries = useMemo(
+    () => directoryEntries.slice(0, visibleLimit),
+    [directoryEntries, visibleLimit],
+  );
+  const remainingDirectoryCount =
+    directoryEntries.length - visibleDirectoryEntries.length;
 
   function renderLedgerRow(entry: {
     item: PlaceSnapshot;
@@ -388,9 +541,12 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
               type="search"
               aria-label="Search by service, clinic, agency, or pop-up"
               className="search-input"
-              placeholder="Try rabies, NBI, police clearance, SSS, ayuda, barangay..."
+              placeholder="Try rabies, NBI, BPI, Mercury Drug, SSS, Jollibee, barangay..."
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setVisibleLimit(DIRECTORY_PAGE_SIZE);
+              }}
             />
           </div>
 
@@ -408,6 +564,21 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
                 : userCoords
                   ? "Nearest to you"
                   : "Near me"}
+            </button>
+
+            <button
+              type="button"
+              className={`loc-btn ${includeNearby ? "active" : ""}`}
+              onClick={() => void handleToggleNearbyCatalog()}
+              disabled={loadingNearby}
+              aria-pressed={includeNearby}
+            >
+              <Building2 size={14} />
+              {loadingNearby
+                ? "Loading places..."
+                : includeNearby
+                  ? "All Bataan places"
+                  : "Include nearby places"}
             </button>
 
             <select
@@ -444,16 +615,16 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
               type="button"
               aria-pressed={category === "all"}
               className={`scope-tab ${category === "all" ? "active" : ""}`}
-              onClick={() => setCategory("all")}
+              onClick={() => void handleCategoryChange("all")}
             >
-              All <span className="num">({snapshot.places.length})</span>
+              All <span className="num">({combinedPlaces.length})</span>
             </button>
             {totalLiveCount > 0 && (
               <button
                 type="button"
                 aria-pressed={category === "live"}
                 className={`scope-tab ${category === "live" ? "active" : ""}`}
-                onClick={() => setCategory("live")}
+                onClick={() => void handleCategoryChange("live")}
               >
                 Live now <span className="num">({totalLiveCount})</span>
               </button>
@@ -464,7 +635,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
                 type="button"
                 aria-pressed={category === cat}
                 className={`scope-tab ${category === cat ? "active" : ""}`}
-                onClick={() => setCategory(cat)}
+                onClick={() => void handleCategoryChange(cat)}
               >
                 {PLACE_CATEGORY_LABELS[cat]}
               </button>
@@ -509,6 +680,19 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
                     : "No locations match your current town and category filters."}
                 </p>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  {!includeNearby && query.trim().length > 0 && (
+                    <button
+                      type="button"
+                      className="btn"
+                      disabled={loadingNearby}
+                      onClick={() => void handleToggleNearbyCatalog()}
+                    >
+                      <Building2 size={15} />
+                      {loadingNearby
+                        ? "Loading..."
+                        : "Search all Bataan places"}
+                    </button>
+                  )}
                   {hasActiveFilters && (
                     <button
                       type="button"
@@ -531,9 +715,32 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
                 </div>
               </div>
             ) : (
-              <div className="ledger-list">
-                {directoryEntries.map(renderLedgerRow)}
-              </div>
+              <>
+                <div className="ledger-list">
+                  {visibleDirectoryEntries.map(renderLedgerRow)}
+                </div>
+                {remainingDirectoryCount > 0 && (
+                  <div
+                    style={{
+                      marginTop: 14,
+                      display: "flex",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={() =>
+                        setVisibleLimit(
+                          (current) => current + DIRECTORY_PAGE_SIZE,
+                        )
+                      }
+                    >
+                      Show more ({remainingDirectoryCount} more)
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </section>
         )}
@@ -543,7 +750,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
         <div>
           Community-reported queue board for Bataan. Updates expire
           automatically after 90 minutes. No accounts required; location stays
-          on your device.
+          on your device. Map data © OpenStreetMap contributors.
         </div>
         <div className="footer-links">
           <a href="/llms.txt">AI / AEO Index (llms.txt)</a>

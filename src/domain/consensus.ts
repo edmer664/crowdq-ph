@@ -141,7 +141,11 @@ export function isCommunityPlaceVerified(
   place: Place,
   allPlaceReports: readonly QueueReport[],
 ): boolean {
-  if (place.source === "seeded" || place.isVerified === true) {
+  if (
+    place.source === "seeded" ||
+    place.source === "osm" ||
+    place.isVerified === true
+  ) {
     return true;
   }
   const distinctSubnets = new Set<string>();

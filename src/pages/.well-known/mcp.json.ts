@@ -7,7 +7,7 @@ export const GET: APIRoute = async ({ url }) => {
     title: "CrowdQ PH — Bataan Live Queue & Service Board",
     version: "1.0.0",
     description:
-      "Query real-time crowdsourced queue lengths and operational advisories across Bataan clinics, hospitals, government agencies, barangay halls, and pop-up releases, or submit a rate-limited queue status report.",
+      "Query real-time crowdsourced queue lengths and operational advisories across Bataan clinics, pharmacies, hospitals, government agencies, barangay halls, banks, groceries, transport hubs, and pop-up releases, or submit a rate-limited queue status report.",
     transport: {
       type: "streamable-http",
       endpoint: `${origin}/api/mcp`,
@@ -16,6 +16,7 @@ export const GET: APIRoute = async ({ url }) => {
       llmsTxt: `${origin}/llms.txt`,
       llmsFullTxt: `${origin}/llms-full.txt`,
       snapshotJson: `${origin}/api/snapshot`,
+      nearbyCatalogJson: `${origin}/api/nearby`,
     },
     tools: ["search_queues", "get_place_status", "report_queue_status"],
     guardrails: {

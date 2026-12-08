@@ -1,5 +1,7 @@
 import { z } from "zod";
+import { aggregatePlaceSnapshot } from "./consensus";
 import { buildDirectionsUrl, formatDistanceKm, haversineKm } from "./geo";
+import { BATAAN_OSM_CATALOG } from "./osm-catalog";
 import {
   getBoardSnapshot,
   getPlaceSnapshotBySlug,
@@ -34,6 +36,7 @@ const searchQueuesArgsSchema = z.object({
   query: z.string().trim().max(100).optional().default(""),
   municipality: z.enum(BATAAN_MUNICIPALITIES).optional(),
   category: z.enum(PLACE_CATEGORIES).optional(),
+  includeNearby: z.boolean().optional().default(false),
   lat: z.number().min(-90).max(90).optional(),
   lng: z.number().min(-180).max(180).optional(),
   limit: z.number().int().min(1).max(20).optional().default(10),
@@ -47,14 +50,14 @@ export const MCP_TOOLS = [
   {
     name: "search_queues",
     description:
-      "Search live queue lengths and operational advisories across Bataan clinics, hospitals, government agencies (SSS, LTO, PSA, NBI, Police Clearance), municipal/barangay halls, and pop-up releases. Supports service keywords and optional lat/lng proximity sorting.",
+      "Search live queue lengths and operational advisories across Bataan clinics, pharmacies, hospitals, government agencies (SSS, LTO, PSA, NBI, Police Clearance), municipal/barangay halls, banks, groceries, fast food, transport hubs, and pop-up releases. Supports service keywords, optional OpenStreetMap nearby catalog expansion, and lat/lng proximity sorting.",
     inputSchema: {
       type: "object",
       properties: {
         query: {
           type: "string",
           description:
-            "Optional keyword such as rabies, nbi, police clearance, sss, ayuda, or barangay name",
+            "Optional keyword such as rabies, nbi, police clearance, sss, bpi, mercury drug, ayuda, or barangay name",
         },
         municipality: {
           type: "string",
@@ -63,6 +66,11 @@ export const MCP_TOOLS = [
         category: {
           type: "string",
           enum: [...PLACE_CATEGORIES],
+        },
+        includeNearby: {
+          type: "boolean",
+          description:
+            "Set true to also search the full OpenStreetMap Bataan establishment catalog (banks, pharmacies, clinics, groceries, fast food, transport hubs, barangay halls)",
         },
         lat: {
           type: "number",
@@ -172,12 +180,26 @@ export async function handleMcpRequest(
       }
 
       const board = await getBoardSnapshot();
+      const shouldIncludeOsm =
+        parsed.data.includeNearby ||
+        parsed.data.category === "bank" ||
+        parsed.data.category === "retail_food" ||
+        parsed.data.category === "transport";
+      const activeIds = new Set(board.places.map((item) => item.place.id));
+      const candidatePool = shouldIncludeOsm
+        ? [
+            ...board.places,
+            ...BATAAN_OSM_CATALOG.filter((p) => !activeIds.has(p.id)).map((p) =>
+              aggregatePlaceSnapshot(p, [], board.generatedAtMs),
+            ),
+          ]
+        : board.places;
       const terms = parsed.data.query
         .toLowerCase()
         .split(/\s+/)
         .filter(Boolean);
 
-      const matches = board.places
+      const matches = candidatePool
         .filter((item) => {
           if (
             parsed.data.municipality &&

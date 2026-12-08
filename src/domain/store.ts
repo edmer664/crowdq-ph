@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import { getStore } from "@netlify/blobs";
 import {
+  checkDailyOsmPromotionCap,
   checkDailyPlaceCreationCap,
   checkReportCooldown,
   computeSubnetBurstWeight,
@@ -14,6 +15,7 @@ import {
 import { BATAAN_SEED_PLACES } from "./bataan-seed";
 import {
   ACTIVE_WINDOW_MS,
+  aggregatePlaceSnapshot,
   buildBoardSnapshot,
   findDuplicatePlace,
   isCommunityPlaceVerified,
@@ -21,6 +23,8 @@ import {
   slugifyPlace,
   toPublicPlace,
 } from "./consensus";
+import { haversineKm } from "./geo";
+import { findOsmCatalogPlaceByIdOrSlug } from "./osm-catalog";
 import type {
   BoardSnapshot,
   CreatePlaceInput,
@@ -156,6 +160,9 @@ async function ensureNeonSchema(
           typical_hours TEXT NOT NULL DEFAULT '',
           typical_peak TEXT NOT NULL DEFAULT '',
           notes TEXT,
+          tags JSONB NOT NULL DEFAULT '[]'::jsonb,
+          lat DOUBLE PRECISION,
+          lng DOUBLE PRECISION,
           source TEXT NOT NULL DEFAULT 'community',
           is_verified BOOLEAN NOT NULL DEFAULT FALSE,
           created_by_hash TEXT,
@@ -163,6 +170,9 @@ async function ensureNeonSchema(
           created_at_ms BIGINT NOT NULL
         )
       `;
+      await sql`ALTER TABLE places ADD COLUMN IF NOT EXISTS tags JSONB NOT NULL DEFAULT '[]'::jsonb`;
+      await sql`ALTER TABLE places ADD COLUMN IF NOT EXISTS lat DOUBLE PRECISION`;
+      await sql`ALTER TABLE places ADD COLUMN IF NOT EXISTS lng DOUBLE PRECISION`;
       await sql`
         CREATE TABLE IF NOT EXISTS reports (
           id TEXT PRIMARY KEY,
@@ -214,7 +224,7 @@ async function loadAllPlacesAndReports(nowMs: number): Promise<{
     await ensureNeonSchema(sql);
 
     const placeRows = (await sql`
-      SELECT id, slug, name, municipality, category, address, typical_hours, typical_peak, notes, source, is_verified, created_by_hash, created_by_subnet_hash, created_at_ms
+      SELECT id, slug, name, municipality, category, address, typical_hours, typical_peak, notes, tags, lat, lng, source, is_verified, created_by_hash, created_by_subnet_hash, created_at_ms
       FROM places
       ORDER BY created_at_ms DESC
     `) as Record<string, unknown>[];
@@ -238,7 +248,16 @@ async function loadAllPlacesAndReports(nowMs: number): Promise<{
       typicalPeak: String(row.typical_peak ?? "Morning hours"),
       notes: row.notes ? String(row.notes) : undefined,
       tags: Array.isArray(row.tags) ? (row.tags as string[]) : [],
-      source: row.source === "seeded" ? "seeded" : "community",
+      lat:
+        row.lat !== null && row.lat !== undefined ? Number(row.lat) : undefined,
+      lng:
+        row.lng !== null && row.lng !== undefined ? Number(row.lng) : undefined,
+      source:
+        row.source === "seeded"
+          ? "seeded"
+          : row.source === "osm"
+            ? "osm"
+            : "community",
       isVerified: Boolean(row.is_verified),
       createdByHash: row.created_by_hash
         ? String(row.created_by_hash)
@@ -358,21 +377,60 @@ export async function getPlaceSnapshotBySlug(
   nowMs = Date.now(),
 ): Promise<PlaceSnapshot | null> {
   const board = await getBoardSnapshot(nowMs);
-  return (
-    board.places.find(
-      (item) => item.place.slug === slug || item.place.id === slug,
-    ) ?? null
+  const existing = board.places.find(
+    (item) => item.place.slug === slug || item.place.id === slug,
   );
+  if (existing) {
+    return existing;
+  }
+  const osmPlace = findOsmCatalogPlaceByIdOrSlug(slug);
+  if (osmPlace) {
+    return aggregatePlaceSnapshot(osmPlace, [], nowMs);
+  }
+  return null;
 }
 
 export type SubmitReportResult =
   | { ok: true; snapshot: BoardSnapshot; reportId: string }
   | {
       ok: false;
-      code: "NOT_FOUND" | "COOLDOWN";
+      code: "NOT_FOUND" | "COOLDOWN" | "DAILY_LIMIT";
       message: string;
       retryAfterSeconds?: number;
     };
+
+function findNearbyMatchingPlace(
+  existingPlaces: readonly Place[],
+  candidate: Place,
+): Place | null {
+  const candidateKey = normalizePlaceKey(
+    candidate.name,
+    candidate.municipality,
+  );
+  for (const existing of existingPlaces) {
+    if (
+      normalizePlaceKey(existing.name, existing.municipality) !== candidateKey
+    ) {
+      continue;
+    }
+    if (
+      typeof existing.lat === "number" &&
+      typeof existing.lng === "number" &&
+      typeof candidate.lat === "number" &&
+      typeof candidate.lng === "number"
+    ) {
+      if (
+        haversineKm(existing.lat, existing.lng, candidate.lat, candidate.lng) <=
+        0.15
+      ) {
+        return existing;
+      }
+      continue;
+    }
+    return existing;
+  }
+  return null;
+}
 
 export async function submitQueueReport(
   input: SubmitReportInput,
@@ -381,19 +439,52 @@ export async function submitQueueReport(
   sourceChannel: ReportSourceChannel = "web",
 ): Promise<SubmitReportResult> {
   const { places, reports, rawState } = await loadAllPlacesAndReports(nowMs);
-  const place = places.find(
-    (item) => item.id === input.placeId || item.slug === input.placeId,
-  );
-  if (!place) {
-    return { ok: false, code: "NOT_FOUND", message: "Location not found." };
-  }
-
   const { deviceHash, subnetHash } = deriveIdentityHashes(
     rawIp,
     input.clientToken,
     nowMs,
     getSecretSalt(),
   );
+
+  let place = places.find(
+    (item) => item.id === input.placeId || item.slug === input.placeId,
+  );
+  let promotedPlace: Place | null = null;
+
+  if (!place) {
+    const osmPlace = findOsmCatalogPlaceByIdOrSlug(input.placeId);
+    if (!osmPlace) {
+      return { ok: false, code: "NOT_FOUND", message: "Location not found." };
+    }
+    const existingMatch = findNearbyMatchingPlace(places, osmPlace);
+    if (existingMatch) {
+      place = existingMatch;
+    } else {
+      const promoCap = checkDailyOsmPromotionCap(
+        places,
+        deviceHash,
+        nowMs,
+        subnetHash,
+      );
+      if (!promoCap.allowed) {
+        return {
+          ok: false,
+          code: "DAILY_LIMIT",
+          message:
+            "Daily limit reached: you can activate up to 5 new nearby places per day.",
+        };
+      }
+      promotedPlace = {
+        ...osmPlace,
+        source: "osm",
+        isVerified: true,
+        createdByHash: deviceHash,
+        createdBySubnetHash: subnetHash,
+        createdAtMs: nowMs,
+      };
+      place = promotedPlace;
+    }
+  }
 
   const cooldown = checkReportCooldown(reports, place.id, deviceHash, nowMs);
   if (!cooldown.allowed) {
@@ -442,6 +533,31 @@ export async function submitQueueReport(
   if (dbUrl) {
     const sql = neon(dbUrl);
     await ensureNeonSchema(sql);
+    if (promotedPlace) {
+      await sql`
+        INSERT INTO places (id, slug, normalized_key, name, municipality, category, address, typical_hours, typical_peak, tags, lat, lng, source, is_verified, created_by_hash, created_by_subnet_hash, created_at_ms)
+        VALUES (
+          ${promotedPlace.id},
+          ${promotedPlace.slug},
+          ${`osm:${promotedPlace.id}`},
+          ${promotedPlace.name},
+          ${promotedPlace.municipality},
+          ${promotedPlace.category},
+          ${promotedPlace.address},
+          ${promotedPlace.typicalHours},
+          ${promotedPlace.typicalPeak},
+          ${JSON.stringify(promotedPlace.tags)}::jsonb,
+          ${promotedPlace.lat ?? null},
+          ${promotedPlace.lng ?? null},
+          ${promotedPlace.source},
+          TRUE,
+          ${promotedPlace.createdByHash ?? null},
+          ${promotedPlace.createdBySubnetHash ?? null},
+          ${promotedPlace.createdAtMs}
+        )
+        ON CONFLICT DO NOTHING
+      `;
+    }
     await sql`
       INSERT INTO reports (id, place_id, status, blockers, note, device_hash, subnet_hash, weight, created_at_ms)
       VALUES (
@@ -465,11 +581,16 @@ export async function submitQueueReport(
     return { ok: true, snapshot, reportId: newReport.id };
   }
 
-  const nextCommunityPlaces = rawState.communityPlaces.map((item) =>
+  const baseCommunityPlaces = rawState.communityPlaces.map((item) =>
     item.id === place.id && becomesVerified
       ? { ...item, isVerified: true }
       : item,
   );
+  const nextCommunityPlaces =
+    promotedPlace &&
+    !baseCommunityPlaces.some((item) => item.id === promotedPlace.id)
+      ? [promotedPlace, ...baseCommunityPlaces]
+      : baseCommunityPlaces;
   const nextState: PersistedState = {
     communityPlaces: nextCommunityPlaces,
     reports: [newReport, ...rawState.reports].slice(0, 1500),
@@ -590,7 +711,7 @@ export async function createCommunityPlace(
     await ensureNeonSchema(sql);
     try {
       await sql`
-        INSERT INTO places (id, slug, normalized_key, name, municipality, category, address, typical_hours, typical_peak, source, is_verified, created_by_hash, created_by_subnet_hash, created_at_ms)
+        INSERT INTO places (id, slug, normalized_key, name, municipality, category, address, typical_hours, typical_peak, tags, source, is_verified, created_by_hash, created_by_subnet_hash, created_at_ms)
         VALUES (
           ${newPlace.id},
           ${newPlace.slug},
@@ -601,6 +722,7 @@ export async function createCommunityPlace(
           ${newPlace.address},
           ${newPlace.typicalHours},
           ${newPlace.typicalPeak},
+          ${JSON.stringify(newPlace.tags)}::jsonb,
           ${newPlace.source},
           FALSE,
           ${newPlace.createdByHash},

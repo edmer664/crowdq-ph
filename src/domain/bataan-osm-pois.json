@@ -1,0 +1,7173 @@
+[
+  {
+    "id": "osm-n-9887802310",
+    "slug": "osm-n-9887802310",
+    "name": "1754 Pizza",
+    "municipality": "Orion",
+    "category": "retail_food",
+    "address": "Orion, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.63069,
+    "lng": 120.57375
+  },
+  {
+    "id": "osm-n-14004592455",
+    "slug": "osm-n-14004592455",
+    "name": "2109",
+    "municipality": "Mariveles",
+    "category": "gov_agency",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "post office"
+    ],
+    "lat": 14.45436,
+    "lng": 120.59126
+  },
+  {
+    "id": "osm-r-18110980",
+    "slug": "osm-r-18110980",
+    "name": "2nd Special Action Battalion",
+    "municipality": "Morong",
+    "category": "gov_agency",
+    "address": "Morong, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.75348,
+    "lng": 120.27927
+  },
+  {
+    "id": "osm-n-10314908509",
+    "slug": "osm-n-10314908509",
+    "name": "305th CDC, 3rd RCDG HQ, ARESCOM PA",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.68481,
+    "lng": 120.51835
+  },
+  {
+    "id": "osm-n-13910947061",
+    "slug": "osm-n-13910947061",
+    "name": "A. Rivera Barangay Disaster Risk Reduction and Management Committee",
+    "municipality": "Hermosa",
+    "category": "barangay",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.83086,
+    "lng": 120.51165
+  },
+  {
+    "id": "osm-n-11749920643",
+    "slug": "osm-n-11749920643",
+    "name": "A. Rivera Local Government Unit",
+    "municipality": "Hermosa",
+    "category": "gov_agency",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.83086,
+    "lng": 120.5117
+  },
+  {
+    "id": "osm-n-1367547238",
+    "slug": "osm-n-1367547238",
+    "name": "Abucay Fish Port",
+    "municipality": "Abucay",
+    "category": "transport",
+    "address": "Abucay, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "ferry terminal",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.72138,
+    "lng": 120.53568
+  },
+  {
+    "id": "osm-n-1367547424",
+    "slug": "osm-n-1367547424",
+    "name": "Abucay health Center",
+    "municipality": "Abucay",
+    "category": "health",
+    "address": "Abucay, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "hospital"
+    ],
+    "lat": 14.72136,
+    "lng": 120.5354
+  },
+  {
+    "id": "osm-w-475991121",
+    "slug": "osm-w-475991121",
+    "name": "Alangan Barangay Offiice",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.53793,
+    "lng": 120.59482
+  },
+  {
+    "id": "osm-w-473723693",
+    "slug": "osm-w-473723693",
+    "name": "Alas-asin Barangay Hall",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "24/7",
+    "tags": [
+      "townhall",
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.46107,
+    "lng": 120.53244
+  },
+  {
+    "id": "osm-n-6351454013",
+    "slug": "osm-n-6351454013",
+    "name": "Alion",
+    "municipality": "Limay",
+    "category": "city_municipal",
+    "address": "Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall"
+    ],
+    "lat": 14.49095,
+    "lng": 120.58077
+  },
+  {
+    "id": "osm-w-468651364",
+    "slug": "osm-w-468651364",
+    "name": "Almacen Barangay Hall",
+    "municipality": "Hermosa",
+    "category": "barangay",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.83632,
+    "lng": 120.51729
+  },
+  {
+    "id": "osm-n-11211735717",
+    "slug": "osm-n-11211735717",
+    "name": "ALT Pharmacy",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.68158,
+    "lng": 120.54112
+  },
+  {
+    "id": "osm-n-9318317066",
+    "slug": "osm-n-9318317066",
+    "name": "Andok's",
+    "municipality": "Limay",
+    "category": "retail_food",
+    "address": "Roman Superhighway, Limay, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "andok's"
+    ],
+    "lat": 14.55781,
+    "lng": 120.58926
+  },
+  {
+    "id": "osm-n-9656007554",
+    "slug": "osm-n-9656007554",
+    "name": "Andok's",
+    "municipality": "Pilar",
+    "category": "retail_food",
+    "address": "Roman Superhighway, Pilar, Bataan",
+    "typicalHours": "24/7",
+    "tags": [
+      "fast food",
+      "andok's"
+    ],
+    "lat": 14.6475,
+    "lng": 120.53804
+  },
+  {
+    "id": "osm-n-9858597317",
+    "slug": "osm-n-9858597317",
+    "name": "Andok's",
+    "municipality": "Dinalupihan",
+    "category": "retail_food",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.84514,
+    "lng": 120.47257
+  },
+  {
+    "id": "osm-n-9860860102",
+    "slug": "osm-n-9860860102",
+    "name": "Andok's",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.67285,
+    "lng": 120.52333
+  },
+  {
+    "id": "osm-n-9917540982",
+    "slug": "osm-n-9917540982",
+    "name": "Andok's",
+    "municipality": "Mariveles",
+    "category": "retail_food",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.43615,
+    "lng": 120.48847
+  },
+  {
+    "id": "osm-n-9887759329",
+    "slug": "osm-n-9887759329",
+    "name": "Angel's Burger",
+    "municipality": "Orion",
+    "category": "retail_food",
+    "address": "Orion, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.62217,
+    "lng": 120.5768
+  },
+  {
+    "id": "osm-w-134881635",
+    "slug": "osm-w-134881635",
+    "name": "Angulo Clinic",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "J. P. Rizal Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67901,
+    "lng": 120.53983
+  },
+  {
+    "id": "osm-w-322190214",
+    "slug": "osm-w-322190214",
+    "name": "Atilano Ricardo Barangay Hall",
+    "municipality": "Bagac",
+    "category": "barangay",
+    "address": "Bagac, Bataan",
+    "typicalHours": "24/7",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.60584,
+    "lng": 120.39879
+  },
+  {
+    "id": "osm-n-11591040869",
+    "slug": "osm-n-11591040869",
+    "name": "Badeths Foodhouse",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.67372,
+    "lng": 120.54212
+  },
+  {
+    "id": "osm-w-112808113",
+    "slug": "osm-w-112808113",
+    "name": "Bagac Town Hall",
+    "municipality": "Bagac",
+    "category": "city_municipal",
+    "address": "Governor J. J. Linao National Road, Bagac, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall"
+    ],
+    "lat": 14.60713,
+    "lng": 120.402
+  },
+  {
+    "id": "osm-w-476001972",
+    "slug": "osm-w-476001972",
+    "name": "Bagumbayan Barangay Hall",
+    "municipality": "Orion",
+    "category": "barangay",
+    "address": "Orion, Bataan",
+    "typicalHours": "24/7",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.62204,
+    "lng": 120.58064
+  },
+  {
+    "id": "osm-w-1526258880",
+    "slug": "osm-w-1526258880",
+    "name": "Bahay Pamahalaan ng Barangay A. Hermosa",
+    "municipality": "Hermosa",
+    "category": "barangay",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.83091,
+    "lng": 120.51168
+  },
+  {
+    "id": "osm-w-468976281",
+    "slug": "osm-w-468976281",
+    "name": "Bahay Pamahalaan ng Barangay Balon Anito",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles-Bagac Road, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.43646,
+    "lng": 120.47239
+  },
+  {
+    "id": "osm-w-476002160",
+    "slug": "osm-w-476002160",
+    "name": "Bahay Pamahalaan ng Barangay Balut",
+    "municipality": "Orion",
+    "category": "barangay",
+    "address": "Orion, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.6227,
+    "lng": 120.5804
+  },
+  {
+    "id": "osm-w-475772589",
+    "slug": "osm-w-475772589",
+    "name": "Bahay Pamahalaan ng Barangay Balut Ⅰ",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "H. de Leon Road, Balut Ⅰ, Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.68607,
+    "lng": 120.55752
+  },
+  {
+    "id": "osm-w-475776572",
+    "slug": "osm-w-475776572",
+    "name": "Bahay Pamahalaan ng Barangay Balut Ⅱ",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Acacia Street, Balut Ⅱ, Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.68845,
+    "lng": 120.55989
+  },
+  {
+    "id": "osm-w-474947484",
+    "slug": "osm-w-474947484",
+    "name": "Bahay Pamahalaan ng Barangay Panilao",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.67009,
+    "lng": 120.54981
+  },
+  {
+    "id": "osm-w-475834459",
+    "slug": "osm-w-475834459",
+    "name": "Bahay Pamahalaan ng Barangay Santa Rosa",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.67514,
+    "lng": 120.54805
+  },
+  {
+    "id": "osm-w-1532498114",
+    "slug": "osm-w-1532498114",
+    "name": "Bahay Pamahalaan ng Barangay Townsite",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "P. Enriquez Street, Townsite, Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.55955,
+    "lng": 120.59338
+  },
+  {
+    "id": "osm-w-1274343505",
+    "slug": "osm-w-1274343505",
+    "name": "Bahay Pamahalaan ng Barangay Tucop",
+    "municipality": "Dinalupihan",
+    "category": "barangay",
+    "address": "Cupang Road, Tucop, Dinalupihan, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.90269,
+    "lng": 120.47683
+  },
+  {
+    "id": "osm-w-475790270",
+    "slug": "osm-w-475790270",
+    "name": "Bahay Pamahalaan ng Barangay Wawa",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.67323,
+    "lng": 120.56375
+  },
+  {
+    "id": "osm-w-476002659",
+    "slug": "osm-w-476002659",
+    "name": "Bahay Pamahalaan ng Barangay Wawa",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "Rizal Street, Wawa, Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.56058,
+    "lng": 120.59929
+  },
+  {
+    "id": "osm-n-4536905889",
+    "slug": "osm-n-4536905889",
+    "name": "Balanga Bataan Post Office",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "post office",
+      "phlpost"
+    ],
+    "lat": 14.67518,
+    "lng": 120.52966
+  },
+  {
+    "id": "osm-n-4125082189",
+    "slug": "osm-n-4125082189",
+    "name": "Balanga City Health Office",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Jasmin Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.68321,
+    "lng": 120.54089
+  },
+  {
+    "id": "osm-n-4125081490",
+    "slug": "osm-n-4125081490",
+    "name": "Balanga City Police Station",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Primrose Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.68326,
+    "lng": 120.5407
+  },
+  {
+    "id": "osm-n-5837788847",
+    "slug": "osm-n-5837788847",
+    "name": "Balanga City Prosecutor's Office",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Jasmin Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.68323,
+    "lng": 120.54092
+  },
+  {
+    "id": "osm-w-274214957",
+    "slug": "osm-w-274214957",
+    "name": "Balanga Medical Center Corporation",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "hospital"
+    ],
+    "lat": 14.67754,
+    "lng": 120.5356
+  },
+  {
+    "id": "osm-n-4139374017",
+    "slug": "osm-n-4139374017",
+    "name": "Balanga Registry of Deeds",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.67507,
+    "lng": 120.52913
+  },
+  {
+    "id": "osm-n-807727103",
+    "slug": "osm-n-807727103",
+    "name": "Balanga Rural Bank",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Don Manuel Banzon Avenue, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.68214,
+    "lng": 120.54122
+  },
+  {
+    "id": "osm-n-14462122967",
+    "slug": "osm-n-14462122967",
+    "name": "Balon Anito Barangay Disaster Risk Reduction and Management Committee",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles-Bagac Road, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.43644,
+    "lng": 120.47235
+  },
+  {
+    "id": "osm-n-13151999823",
+    "slug": "osm-n-13151999823",
+    "name": "Balut Ⅰ Barangay Disaster Risk Reduction and Management Committee",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "H. de Leon Road, Balut Ⅰ, Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.68603,
+    "lng": 120.55747
+  },
+  {
+    "id": "osm-n-13151999825",
+    "slug": "osm-n-13151999825",
+    "name": "Balut Ⅰ Local Government Unit",
+    "municipality": "Pilar",
+    "category": "gov_agency",
+    "address": "H. de Leon Road, Balut Ⅰ, Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.68609,
+    "lng": 120.55751
+  },
+  {
+    "id": "osm-n-13151962292",
+    "slug": "osm-n-13151962292",
+    "name": "Balut Ⅱ Barangay Disaster Risk Reduction and Management Committee",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Acacia Street, Balut Ⅱ, Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.68847,
+    "lng": 120.55987
+  },
+  {
+    "id": "osm-n-13151962295",
+    "slug": "osm-n-13151962295",
+    "name": "Balut Ⅱ Local Government Unit",
+    "municipality": "Pilar",
+    "category": "gov_agency",
+    "address": "Acacia Street, Balut Ⅱ, Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.68844,
+    "lng": 120.55986
+  },
+  {
+    "id": "osm-n-1478864149",
+    "slug": "osm-n-1478864149",
+    "name": "Bank of Commerce",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.67785,
+    "lng": 120.54163
+  },
+  {
+    "id": "osm-n-1367560681",
+    "slug": "osm-n-1367560681",
+    "name": "Bank of Makati",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.68432,
+    "lng": 120.54006
+  },
+  {
+    "id": "osm-n-2697242913",
+    "slug": "osm-n-2697242913",
+    "name": "Bantan Munti Barangay Office",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.656,
+    "lng": 120.5686
+  },
+  {
+    "id": "osm-w-441361798",
+    "slug": "osm-w-441361798",
+    "name": "Barangay Hall (Bantan)",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.65317,
+    "lng": 120.56951
+  },
+  {
+    "id": "osm-n-7640111207",
+    "slug": "osm-n-7640111207",
+    "name": "Barangay Ibayo Health Center",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "hospital"
+    ],
+    "lat": 14.68049,
+    "lng": 120.53699
+  },
+  {
+    "id": "osm-n-13966669403",
+    "slug": "osm-n-13966669403",
+    "name": "Barrio Luz Barangay Disaster Risk Reduction and Management Committee",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "Old National Road, Kitang 2 & Luz, Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.55098,
+    "lng": 120.59682
+  },
+  {
+    "id": "osm-n-13966669405",
+    "slug": "osm-n-13966669405",
+    "name": "Barrio Luz Local Government Unit",
+    "municipality": "Limay",
+    "category": "gov_agency",
+    "address": "Old National Road, Kitang 2 & Luz, Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.551,
+    "lng": 120.59683
+  },
+  {
+    "id": "osm-n-4125081996",
+    "slug": "osm-n-4125081996",
+    "name": "Baseco Barangay Hall",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.43518,
+    "lng": 120.52095
+  },
+  {
+    "id": "osm-n-5234782224",
+    "slug": "osm-n-5234782224",
+    "name": "Bataan Development Bank",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Aguirre Street, Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 09:00-15:00",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.68015,
+    "lng": 120.53992
+  },
+  {
+    "id": "osm-w-274214466",
+    "slug": "osm-w-274214466",
+    "name": "Bataan Doctors Hospital",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "hospital"
+    ],
+    "lat": 14.68299,
+    "lng": 120.54253
+  },
+  {
+    "id": "osm-w-108870904",
+    "slug": "osm-w-108870904",
+    "name": "Bataan General Hospital and Medical Center",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Manahan Street, Balanga City, Bataan",
+    "typicalHours": "24/7",
+    "tags": [
+      "hospital",
+      "department of health"
+    ],
+    "lat": 14.67871,
+    "lng": 120.53036
+  },
+  {
+    "id": "osm-n-4130482390",
+    "slug": "osm-n-4130482390",
+    "name": "Bataan Government Offices",
+    "municipality": "Pilar",
+    "category": "gov_agency",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.65581,
+    "lng": 120.5432
+  },
+  {
+    "id": "osm-w-1373537385",
+    "slug": "osm-w-1373537385",
+    "name": "Bataan Peninsula Medical Center",
+    "municipality": "Dinalupihan",
+    "category": "health",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "hospital"
+    ],
+    "lat": 14.86908,
+    "lng": 120.46071
+  },
+  {
+    "id": "osm-w-274214465",
+    "slug": "osm-w-274214465",
+    "name": "Bataan Saint Joseph Hospital and Medical Center",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Don Manuel Banzon Avenue, Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "hospital"
+    ],
+    "lat": 14.6815,
+    "lng": 120.54158
+  },
+  {
+    "id": "osm-w-109035562",
+    "slug": "osm-w-109035562",
+    "name": "Bataan Transit",
+    "municipality": "Balanga City",
+    "category": "transport",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.68534,
+    "lng": 120.53909
+  },
+  {
+    "id": "osm-w-1444479899",
+    "slug": "osm-w-1444479899",
+    "name": "Bataan Transit - Mariveles Terminal",
+    "municipality": "Mariveles",
+    "category": "transport",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.4347,
+    "lng": 120.48742
+  },
+  {
+    "id": "osm-w-1162775955",
+    "slug": "osm-w-1162775955",
+    "name": "Bataan Transit Terminal",
+    "municipality": "Balanga City",
+    "category": "transport",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.68306,
+    "lng": 120.53788
+  },
+  {
+    "id": "osm-w-184752601",
+    "slug": "osm-w-184752601",
+    "name": "Bataan Transit Terminal",
+    "municipality": "Mariveles",
+    "category": "transport",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.43345,
+    "lng": 120.48355
+  },
+  {
+    "id": "osm-n-4313420392",
+    "slug": "osm-n-4313420392",
+    "name": "Batangas II",
+    "municipality": "Limay",
+    "category": "transport",
+    "address": "Limay, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.49621,
+    "lng": 120.5993
+  },
+  {
+    "id": "osm-w-474994567",
+    "slug": "osm-w-474994567",
+    "name": "Batangas Ⅱ Barangay Hall",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.50052,
+    "lng": 120.60013
+  },
+  {
+    "id": "osm-n-9860754304",
+    "slug": "osm-n-9860754304",
+    "name": "Bautista Eye Center",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "doctors"
+    ],
+    "lat": 14.67718,
+    "lng": 120.52057
+  },
+  {
+    "id": "osm-w-479891217",
+    "slug": "osm-w-479891217",
+    "name": "BDO - FAB Branch",
+    "municipality": "Mariveles",
+    "category": "bank",
+    "address": "P. Roman Boulevard, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.43845,
+    "lng": 120.49807
+  },
+  {
+    "id": "osm-n-3571498195",
+    "slug": "osm-n-3571498195",
+    "name": "BDO (Balanga City #1)",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.67598,
+    "lng": 120.53134
+  },
+  {
+    "id": "osm-n-13248061458",
+    "slug": "osm-n-13248061458",
+    "name": "BDO (Calero Street)",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Calero Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "bdo",
+      "atm"
+    ],
+    "lat": 14.68374,
+    "lng": 120.53791
+  },
+  {
+    "id": "osm-n-1485793084",
+    "slug": "osm-n-1485793084",
+    "name": "BDO (P. Paterno Street)",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "P. Paterno Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "bdo",
+      "bdo unibank",
+      "atm"
+    ],
+    "lat": 14.67871,
+    "lng": 120.54136
+  },
+  {
+    "id": "osm-n-13763127897",
+    "slug": "osm-n-13763127897",
+    "name": "BDO Network Bank",
+    "municipality": "Orani",
+    "category": "bank",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "bdo network bank",
+      "atm"
+    ],
+    "lat": 14.80107,
+    "lng": 120.53647
+  },
+  {
+    "id": "osm-n-13764196978",
+    "slug": "osm-n-13764196978",
+    "name": "BDO Network Bank",
+    "municipality": "Morong",
+    "category": "bank",
+    "address": "Morong, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "bdo network bank",
+      "atm"
+    ],
+    "lat": 14.68072,
+    "lng": 120.27187
+  },
+  {
+    "id": "osm-n-9844540011",
+    "slug": "osm-n-9844540011",
+    "name": "BDO Network Bank",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.67487,
+    "lng": 120.5332
+  },
+  {
+    "id": "osm-n-1952301743",
+    "slug": "osm-n-1952301743",
+    "name": "BEPZ Post Office",
+    "municipality": "Mariveles",
+    "category": "gov_agency",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "post office"
+    ],
+    "lat": 14.44047,
+    "lng": 120.49759
+  },
+  {
+    "id": "osm-w-1148745241",
+    "slug": "osm-w-1148745241",
+    "name": "Biaan Barangay Hall",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Biaan, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.44223,
+    "lng": 120.45164
+  },
+  {
+    "id": "osm-n-14007593838",
+    "slug": "osm-n-14007593838",
+    "name": "Big Save",
+    "municipality": "Mariveles",
+    "category": "retail_food",
+    "address": "Mariveles-Bagac Road, Mariveles, Bataan",
+    "typicalHours": "Mo-Su 09:00-18:00",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.43419,
+    "lng": 120.47985
+  },
+  {
+    "id": "osm-n-11954717869",
+    "slug": "osm-n-11954717869",
+    "name": "BJMP BATAAN DISTRICT JAIL",
+    "municipality": "Hermosa",
+    "category": "gov_agency",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.80369,
+    "lng": 120.49431
+  },
+  {
+    "id": "osm-n-9887732719",
+    "slug": "osm-n-9887732719",
+    "name": "Botika Juan",
+    "municipality": "Orion",
+    "category": "health",
+    "address": "Orion, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.61964,
+    "lng": 120.57797
+  },
+  {
+    "id": "osm-n-360110324",
+    "slug": "osm-n-360110324",
+    "name": "BPI",
+    "municipality": "Limay",
+    "category": "bank",
+    "address": "Roman Superhighway, Limay, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "bpi",
+      "bank of the philippine islands",
+      "atm"
+    ],
+    "lat": 14.52843,
+    "lng": 120.59371
+  },
+  {
+    "id": "osm-n-2697121179",
+    "slug": "osm-n-2697121179",
+    "name": "BPI (J. P. Rizal Street)",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "J. P. Rizal Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "bpi",
+      "atm"
+    ],
+    "lat": 14.67987,
+    "lng": 120.54169
+  },
+  {
+    "id": "osm-n-1367395953",
+    "slug": "osm-n-1367395953",
+    "name": "BPI (Primrose Street)",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Primrose Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "bpi",
+      "atm"
+    ],
+    "lat": 14.68343,
+    "lng": 120.54064
+  },
+  {
+    "id": "osm-w-312187007",
+    "slug": "osm-w-312187007",
+    "name": "BRB trading",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.67766,
+    "lng": 120.54296
+  },
+  {
+    "id": "osm-n-9853741933",
+    "slug": "osm-n-9853741933",
+    "name": "Bulalord Eatery",
+    "municipality": "Abucay",
+    "category": "retail_food",
+    "address": "Abucay, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.71168,
+    "lng": 120.51506
+  },
+  {
+    "id": "osm-w-108762411",
+    "slug": "osm-w-108762411",
+    "name": "Bulwagan ng Kapayapaan",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.67637,
+    "lng": 120.53043
+  },
+  {
+    "id": "osm-w-109044356",
+    "slug": "osm-w-109044356",
+    "name": "Bulwagang Pambarangay ng Doña Francisca Barangay Hall",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "Gumamela Street, Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.68346,
+    "lng": 120.54327
+  },
+  {
+    "id": "osm-w-475226780",
+    "slug": "osm-w-475226780",
+    "name": "Bulwagang Pambarangay ng Landing",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.66853,
+    "lng": 120.57025
+  },
+  {
+    "id": "osm-w-466316207",
+    "slug": "osm-w-466316207",
+    "name": "Bulwagang Pambarangay ng Pantalan Bago",
+    "municipality": "Orani",
+    "category": "barangay",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.80343,
+    "lng": 120.54216
+  },
+  {
+    "id": "osm-w-473243261",
+    "slug": "osm-w-473243261",
+    "name": "Bulwagang Pambarangay ng Puerto Rivas Ibaba",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "J. Dizon Street, Puerto Rivas Ibaba, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.69163,
+    "lng": 120.55822
+  },
+  {
+    "id": "osm-w-472878968",
+    "slug": "osm-w-472878968",
+    "name": "Bulwagang Pambarangay ng Puerto Rivas Itaas",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "J. P. Rizal Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.6903,
+    "lng": 120.55702
+  },
+  {
+    "id": "osm-w-351390819",
+    "slug": "osm-w-351390819",
+    "name": "Bulwagang Pambarangay ng San Jose",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "Sampaguita Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.67585,
+    "lng": 120.53591
+  },
+  {
+    "id": "osm-w-472944441",
+    "slug": "osm-w-472944441",
+    "name": "Bulwagang Pambarangay ng Tortugas",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "M. Delos Reyes Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.69165,
+    "lng": 120.56015
+  },
+  {
+    "id": "osm-w-607542161",
+    "slug": "osm-w-607542161",
+    "name": "Bulwagang Pambarangay ng Wawa",
+    "municipality": "Orion",
+    "category": "barangay",
+    "address": "G.H. Del Pilar Street, Orion, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.62381,
+    "lng": 120.58325
+  },
+  {
+    "id": "osm-n-4424869502",
+    "slug": "osm-n-4424869502",
+    "name": "Bureau of Internal Revenue",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "bureau of internal revenue"
+    ],
+    "lat": 14.67908,
+    "lng": 120.54121
+  },
+  {
+    "id": "osm-w-468607897",
+    "slug": "osm-w-468607897",
+    "name": "Burger King",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Roman Superhighway, Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "burger king"
+    ],
+    "lat": 14.67462,
+    "lng": 120.52207
+  },
+  {
+    "id": "osm-n-2489023397",
+    "slug": "osm-n-2489023397",
+    "name": "Burger Machine",
+    "municipality": "Pilar",
+    "category": "retail_food",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.63164,
+    "lng": 120.50586
+  },
+  {
+    "id": "osm-w-1503984150",
+    "slug": "osm-w-1503984150",
+    "name": "Burgos-Soliman Barangay Hall",
+    "municipality": "Hermosa",
+    "category": "barangay",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.83207,
+    "lng": 120.50854
+  },
+  {
+    "id": "osm-w-471718073",
+    "slug": "osm-w-471718073",
+    "name": "Cabcaben Barangay Hall",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.45438,
+    "lng": 120.59121
+  },
+  {
+    "id": "osm-w-274214756",
+    "slug": "osm-w-274214756",
+    "name": "Calimbas Clinic",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Capitol Drive, Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "doctors"
+    ],
+    "lat": 14.67858,
+    "lng": 120.53921
+  },
+  {
+    "id": "osm-n-5275149624",
+    "slug": "osm-n-5275149624",
+    "name": "Caltek Grilled Chicken/Liempo",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Camacho Street, Balanga City, Bataan",
+    "typicalHours": "Mo-Su 09:00-21:00",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.67818,
+    "lng": 120.54303
+  },
+  {
+    "id": "osm-n-1720647275",
+    "slug": "osm-n-1720647275",
+    "name": "Camaya Coast Ferry 1",
+    "municipality": "Mariveles",
+    "category": "transport",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "ferry terminal",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.45169,
+    "lng": 120.42024
+  },
+  {
+    "id": "osm-n-1720659411",
+    "slug": "osm-n-1720659411",
+    "name": "Camaya Coast Ferry 2",
+    "municipality": "Mariveles",
+    "category": "transport",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "ferry terminal",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.45149,
+    "lng": 120.41997
+  },
+  {
+    "id": "osm-w-469036856",
+    "slug": "osm-w-469036856",
+    "name": "Cataning Barangay Hall",
+    "municipality": "Hermosa",
+    "category": "barangay",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.83305,
+    "lng": 120.50001
+  },
+  {
+    "id": "osm-n-1485786238",
+    "slug": "osm-n-1485786238",
+    "name": "Cells Drugstore",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Manahan Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67771,
+    "lng": 120.53057
+  },
+  {
+    "id": "osm-w-108917529",
+    "slug": "osm-w-108917529",
+    "name": "Centre Plaza Mall",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "mall"
+    ],
+    "lat": 14.67998,
+    "lng": 120.5413
+  },
+  {
+    "id": "osm-w-787211932",
+    "slug": "osm-w-787211932",
+    "name": "Centro Medico De Santisimo Rosario Inc.",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "hospital"
+    ],
+    "lat": 14.67282,
+    "lng": 120.52484
+  },
+  {
+    "id": "osm-n-4910116023",
+    "slug": "osm-n-4910116023",
+    "name": "Chedeng's Pancitan",
+    "municipality": "Orani",
+    "category": "retail_food",
+    "address": "Orani, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.79959,
+    "lng": 120.53715
+  },
+  {
+    "id": "osm-n-9844799823",
+    "slug": "osm-n-9844799823",
+    "name": "Chicken Star",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.68075,
+    "lng": 120.53949
+  },
+  {
+    "id": "osm-n-9853920101",
+    "slug": "osm-n-9853920101",
+    "name": "Chicken Star",
+    "municipality": "Samal",
+    "category": "retail_food",
+    "address": "Samal, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.76032,
+    "lng": 120.49848
+  },
+  {
+    "id": "osm-n-9858597323",
+    "slug": "osm-n-9858597323",
+    "name": "Chicken Star",
+    "municipality": "Dinalupihan",
+    "category": "retail_food",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.84441,
+    "lng": 120.47344
+  },
+  {
+    "id": "osm-n-9858882012",
+    "slug": "osm-n-9858882012",
+    "name": "Chicken Star",
+    "municipality": "Hermosa",
+    "category": "retail_food",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.89324,
+    "lng": 120.53569
+  },
+  {
+    "id": "osm-n-9861035414",
+    "slug": "osm-n-9861035414",
+    "name": "Chicken Star",
+    "municipality": "Pilar",
+    "category": "retail_food",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.66914,
+    "lng": 120.55193
+  },
+  {
+    "id": "osm-n-9844680951",
+    "slug": "osm-n-9844680951",
+    "name": "China Bank Savings",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "china bank savings",
+      "atm"
+    ],
+    "lat": 14.68162,
+    "lng": 120.54144
+  },
+  {
+    "id": "osm-w-471356869",
+    "slug": "osm-w-471356869",
+    "name": "Chinabank",
+    "municipality": "Mariveles",
+    "category": "bank",
+    "address": "P. Roman Boulevard, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.43822,
+    "lng": 120.49762
+  },
+  {
+    "id": "osm-n-5276678325",
+    "slug": "osm-n-5276678325",
+    "name": "Chinabank (Old National Road)",
+    "municipality": "Orani",
+    "category": "bank",
+    "address": "Old National Road, Orani, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "chinabank",
+      "atm"
+    ],
+    "lat": 14.80007,
+    "lng": 120.5367
+  },
+  {
+    "id": "osm-n-5276678324",
+    "slug": "osm-n-5276678324",
+    "name": "Chinabank (Orani #1)",
+    "municipality": "Orani",
+    "category": "bank",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "chinabank",
+      "atm"
+    ],
+    "lat": 14.80205,
+    "lng": 120.53421
+  },
+  {
+    "id": "osm-n-12227819928",
+    "slug": "osm-n-12227819928",
+    "name": "Chooks to Go",
+    "municipality": "Abucay",
+    "category": "retail_food",
+    "address": "Abucay, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "chooks to go"
+    ],
+    "lat": 14.72311,
+    "lng": 120.53534
+  },
+  {
+    "id": "osm-w-1074863271",
+    "slug": "osm-w-1074863271",
+    "name": "Chowking",
+    "municipality": "Hermosa",
+    "category": "retail_food",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.84142,
+    "lng": 120.47483
+  },
+  {
+    "id": "osm-w-476235517",
+    "slug": "osm-w-476235517",
+    "name": "Chowking",
+    "municipality": "Orani",
+    "category": "retail_food",
+    "address": "Old National Road, Orani, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "chowking"
+    ],
+    "lat": 14.80156,
+    "lng": 120.53541
+  },
+  {
+    "id": "osm-n-3571319602",
+    "slug": "osm-n-3571319602",
+    "name": "Chowking (Balanga City #1)",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.67627,
+    "lng": 120.53158
+  },
+  {
+    "id": "osm-w-875015392",
+    "slug": "osm-w-875015392",
+    "name": "Chowking (Roman Superhighway)",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Roman Superhighway, Balanga City, Bataan",
+    "typicalHours": "24/7",
+    "tags": [
+      "fast food",
+      "chowking"
+    ],
+    "lat": 14.67532,
+    "lng": 120.52245
+  },
+  {
+    "id": "osm-w-560460578",
+    "slug": "osm-w-560460578",
+    "name": "Chuzon Supermarket",
+    "municipality": "Mariveles",
+    "category": "retail_food",
+    "address": "Mariveles-Bagac Road, Mariveles, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.43417,
+    "lng": 120.47989
+  },
+  {
+    "id": "osm-w-351390820",
+    "slug": "osm-w-351390820",
+    "name": "City Health Center-1",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic"
+    ],
+    "lat": 14.67568,
+    "lng": 120.53597
+  },
+  {
+    "id": "osm-n-5209610024",
+    "slug": "osm-n-5209610024",
+    "name": "CitySavings Bank",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Don Manuel Banzon Avenue, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.68337,
+    "lng": 120.54021
+  },
+  {
+    "id": "osm-w-168145462",
+    "slug": "osm-w-168145462",
+    "name": "Clinica Zabala",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "P. Paterno Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "doctors"
+    ],
+    "lat": 14.67722,
+    "lng": 120.54251
+  },
+  {
+    "id": "osm-n-4102737889",
+    "slug": "osm-n-4102737889",
+    "name": "Commission on Election",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.67512,
+    "lng": 120.53123
+  },
+  {
+    "id": "osm-n-4125081991",
+    "slug": "osm-n-4125081991",
+    "name": "Consumer's Drug",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "P. Paterno Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67855,
+    "lng": 120.54122
+  },
+  {
+    "id": "osm-w-274291386",
+    "slug": "osm-w-274291386",
+    "name": "Cupang West Barangay Hall",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.67038,
+    "lng": 120.54221
+  },
+  {
+    "id": "osm-n-7600522085",
+    "slug": "osm-n-7600522085",
+    "name": "danda’s pizza",
+    "municipality": "Limay",
+    "category": "retail_food",
+    "address": "Limay, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.56436,
+    "lng": 120.59576
+  },
+  {
+    "id": "osm-n-13763127896",
+    "slug": "osm-n-13763127896",
+    "name": "Darlyn's Drug",
+    "municipality": "Orani",
+    "category": "health",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.8011,
+    "lng": 120.5365
+  },
+  {
+    "id": "osm-n-11182813638",
+    "slug": "osm-n-11182813638",
+    "name": "DBP (Development Bank of the Philippines)",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Capitol Drive, Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 09:00-15:00",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.67655,
+    "lng": 120.53295
+  },
+  {
+    "id": "osm-n-4469614692",
+    "slug": "osm-n-4469614692",
+    "name": "Department of Education Schools Division Office of Bataan",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Bataan Capitol Roundabout, Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.67606,
+    "lng": 120.52833
+  },
+  {
+    "id": "osm-w-1301728607",
+    "slug": "osm-w-1301728607",
+    "name": "Department of Education Schools Division Office of Bataan",
+    "municipality": "Abucay",
+    "category": "gov_agency",
+    "address": "Abucay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "department of education"
+    ],
+    "lat": 14.72808,
+    "lng": 120.52284
+  },
+  {
+    "id": "osm-n-5113030834",
+    "slug": "osm-n-5113030834",
+    "name": "Department of Labor and Employment",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Rotary Avenue, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "department of labor and employme"
+    ],
+    "lat": 14.67757,
+    "lng": 120.52897
+  },
+  {
+    "id": "osm-w-109023540",
+    "slug": "osm-w-109023540",
+    "name": "Department of Public Works & Highways",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.6754,
+    "lng": 120.51587
+  },
+  {
+    "id": "osm-n-9854056618",
+    "slug": "osm-n-9854056618",
+    "name": "Department of Public Works and Highways",
+    "municipality": "Hermosa",
+    "category": "gov_agency",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "department of public works and h"
+    ],
+    "lat": 14.78952,
+    "lng": 120.49065
+  },
+  {
+    "id": "osm-n-6735507786",
+    "slug": "osm-n-6735507786",
+    "name": "Dexter's Pizza",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Saint Joseph Street, Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.68079,
+    "lng": 120.54123
+  },
+  {
+    "id": "osm-w-274219445",
+    "slug": "osm-w-274219445",
+    "name": "Dina Mae's Pharmacy",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67482,
+    "lng": 120.534
+  },
+  {
+    "id": "osm-n-10816925705",
+    "slug": "osm-n-10816925705",
+    "name": "Dinalupihan",
+    "municipality": "Dinalupihan",
+    "category": "bank",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.86719,
+    "lng": 120.46431
+  },
+  {
+    "id": "osm-w-109744576",
+    "slug": "osm-w-109744576",
+    "name": "Dinalupihan District Hospital",
+    "municipality": "Dinalupihan",
+    "category": "health",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "hospital"
+    ],
+    "lat": 14.86534,
+    "lng": 120.46074
+  },
+  {
+    "id": "osm-n-1248735959",
+    "slug": "osm-n-1248735959",
+    "name": "Dinalupihan Police Station",
+    "municipality": "Dinalupihan",
+    "category": "gov_agency",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "philippine national police",
+      "pnp"
+    ],
+    "lat": 14.86694,
+    "lng": 120.46076
+  },
+  {
+    "id": "osm-w-108951357",
+    "slug": "osm-w-108951357",
+    "name": "Dinalupihan Town Hall",
+    "municipality": "Dinalupihan",
+    "category": "city_municipal",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "24/7",
+    "tags": [
+      "townhall",
+      "government"
+    ],
+    "lat": 14.86695,
+    "lng": 120.46104
+  },
+  {
+    "id": "osm-w-109684542",
+    "slug": "osm-w-109684542",
+    "name": "Dinalupihan Transport Terminal",
+    "municipality": "Dinalupihan",
+    "category": "transport",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.86605,
+    "lng": 120.46461
+  },
+  {
+    "id": "osm-w-475241201",
+    "slug": "osm-w-475241201",
+    "name": "Diwa Barangay Hall",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.63238,
+    "lng": 120.50865
+  },
+  {
+    "id": "osm-n-4102676398",
+    "slug": "osm-n-4102676398",
+    "name": "Domino's",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "domino's"
+    ],
+    "lat": 14.68319,
+    "lng": 120.54064
+  },
+  {
+    "id": "osm-n-13764196980",
+    "slug": "osm-n-13764196980",
+    "name": "Dr. Care",
+    "municipality": "Morong",
+    "category": "health",
+    "address": "Morong, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67998,
+    "lng": 120.27113
+  },
+  {
+    "id": "osm-n-9805071510",
+    "slug": "osm-n-9805071510",
+    "name": "DTI Bataan",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Capitol Drive, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.67765,
+    "lng": 120.53713
+  },
+  {
+    "id": "osm-n-7951857573",
+    "slug": "osm-n-7951857573",
+    "name": "Dumangan Store",
+    "municipality": "Abucay",
+    "category": "retail_food",
+    "address": "Dominican Avenue, Abucay, Bataan",
+    "typicalHours": "We-Su 08:00-18:00",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.71568,
+    "lng": 120.50452
+  },
+  {
+    "id": "osm-n-13891992018",
+    "slug": "osm-n-13891992018",
+    "name": "Dunkin'",
+    "municipality": "Dinalupihan",
+    "category": "retail_food",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "dunkin'"
+    ],
+    "lat": 14.84659,
+    "lng": 120.47151
+  },
+  {
+    "id": "osm-n-9844799833",
+    "slug": "osm-n-9844799833",
+    "name": "Dunkin'",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "dunkin'"
+    ],
+    "lat": 14.67939,
+    "lng": 120.54147
+  },
+  {
+    "id": "osm-w-348815321",
+    "slug": "osm-w-348815321",
+    "name": "Eastwest Bank",
+    "municipality": "Mariveles",
+    "category": "bank",
+    "address": "8th Avenue, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.43964,
+    "lng": 120.49764
+  },
+  {
+    "id": "osm-n-1367397055",
+    "slug": "osm-n-1367397055",
+    "name": "EastWest Unibank",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Don Manuel Banzon Avenue, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "eastwest unibank",
+      "atm"
+    ],
+    "lat": 14.68188,
+    "lng": 120.54088
+  },
+  {
+    "id": "osm-w-468594332",
+    "slug": "osm-w-468594332",
+    "name": "Elizabeth Bodega Sales",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Dr. F. Anacleto Avenue, Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.67583,
+    "lng": 120.5236
+  },
+  {
+    "id": "osm-w-109742746",
+    "slug": "osm-w-109742746",
+    "name": "Elizabeth Super Market Dinalupihan",
+    "municipality": "Dinalupihan",
+    "category": "retail_food",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.86591,
+    "lng": 120.46749
+  },
+  {
+    "id": "osm-w-653518965",
+    "slug": "osm-w-653518965",
+    "name": "Elizabeth Super Mart",
+    "municipality": "Orion",
+    "category": "retail_food",
+    "address": "Orion, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.62824,
+    "lng": 120.57608
+  },
+  {
+    "id": "osm-w-108760588",
+    "slug": "osm-w-108760588",
+    "name": "Elizabeth Supermarket",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Capitol Drive, Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.6777,
+    "lng": 120.53835
+  },
+  {
+    "id": "osm-w-1127809932",
+    "slug": "osm-w-1127809932",
+    "name": "FAB Central Terminal",
+    "municipality": "Mariveles",
+    "category": "transport",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.44175,
+    "lng": 120.50185
+  },
+  {
+    "id": "osm-n-1952305571",
+    "slug": "osm-n-1952305571",
+    "name": "FAB Police Station",
+    "municipality": "Mariveles",
+    "category": "gov_agency",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.43998,
+    "lng": 120.49893
+  },
+  {
+    "id": "osm-n-9844680955",
+    "slug": "osm-n-9844680955",
+    "name": "FCV Drugstore",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.68112,
+    "lng": 120.5413
+  },
+  {
+    "id": "osm-n-4939491321",
+    "slug": "osm-n-4939491321",
+    "name": "Food House Bataan Chapter",
+    "municipality": "Bagac",
+    "category": "retail_food",
+    "address": "Bagac, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.60181,
+    "lng": 120.39336
+  },
+  {
+    "id": "osm-n-10218563493",
+    "slug": "osm-n-10218563493",
+    "name": "Foodcourt @ 2nd Floor",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.68245,
+    "lng": 120.53795
+  },
+  {
+    "id": "osm-w-472444016",
+    "slug": "osm-w-472444016",
+    "name": "Gabon Barangay Hall",
+    "municipality": "Abucay",
+    "category": "barangay",
+    "address": "Abucay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.71778,
+    "lng": 120.53119
+  },
+  {
+    "id": "osm-w-108773619",
+    "slug": "osm-w-108773619",
+    "name": "Galeria Victoria",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "mall"
+    ],
+    "lat": 14.67912,
+    "lng": 120.54143
+  },
+  {
+    "id": "osm-w-135278879",
+    "slug": "osm-w-135278879",
+    "name": "Galleria Victoria",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "mall"
+    ],
+    "lat": 14.67908,
+    "lng": 120.54143
+  },
+  {
+    "id": "osm-n-13764196986",
+    "slug": "osm-n-13764196986",
+    "name": "Generika",
+    "municipality": "Morong",
+    "category": "health",
+    "address": "Morong, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67964,
+    "lng": 120.26993
+  },
+  {
+    "id": "osm-n-9887692315",
+    "slug": "osm-n-9887692315",
+    "name": "Generika",
+    "municipality": "Orion",
+    "category": "health",
+    "address": "Layac – Balanga – Mariveles Port Road, Orion, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "generika",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.61993,
+    "lng": 120.57788
+  },
+  {
+    "id": "osm-n-9844620505",
+    "slug": "osm-n-9844620505",
+    "name": "Generika (Balanga City #1)",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "generika",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67954,
+    "lng": 120.54243
+  },
+  {
+    "id": "osm-n-5234782225",
+    "slug": "osm-n-5234782225",
+    "name": "Generika (P. Paterno Street)",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "P. Paterno Street, Balanga City, Bataan",
+    "typicalHours": "Mo-Su 09:00-18:00",
+    "tags": [
+      "pharmacy",
+      "generika",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67888,
+    "lng": 120.54145
+  },
+  {
+    "id": "osm-w-184763815",
+    "slug": "osm-w-184763815",
+    "name": "Genesis Bus Terminal",
+    "municipality": "Mariveles",
+    "category": "transport",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.43405,
+    "lng": 120.48646
+  },
+  {
+    "id": "osm-w-109035485",
+    "slug": "osm-w-109035485",
+    "name": "Genesis Transport Terminal",
+    "municipality": "Balanga City",
+    "category": "transport",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.68585,
+    "lng": 120.53852
+  },
+  {
+    "id": "osm-n-6068264800",
+    "slug": "osm-n-6068264800",
+    "name": "GM Bank",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "General Capinpin Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.67534,
+    "lng": 120.53495
+  },
+  {
+    "id": "osm-n-9310580238",
+    "slug": "osm-n-9310580238",
+    "name": "Grace & Dang Pharmacy",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Kinatawan Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67766,
+    "lng": 120.53046
+  },
+  {
+    "id": "osm-n-11370446324",
+    "slug": "osm-n-11370446324",
+    "name": "GRBank",
+    "municipality": "Orani",
+    "category": "bank",
+    "address": "Old National Road, Orani, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.80158,
+    "lng": 120.53528
+  },
+  {
+    "id": "osm-n-5534899522",
+    "slug": "osm-n-5534899522",
+    "name": "GSO City of Balanga",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "GSO Compound, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.68,
+    "lng": 120.54737
+  },
+  {
+    "id": "osm-n-9303595769",
+    "slug": "osm-n-9303595769",
+    "name": "Health First Pharmacy",
+    "municipality": "Limay",
+    "category": "health",
+    "address": "Old National Road, Limay, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.56231,
+    "lng": 120.59546
+  },
+  {
+    "id": "osm-n-13763416298",
+    "slug": "osm-n-13763416298",
+    "name": "Hermosa Municipal Disaster Risk Reduction and Management Office",
+    "municipality": "Hermosa",
+    "category": "gov_agency",
+    "address": "Old National Road, Hermosa, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.82968,
+    "lng": 120.50915
+  },
+  {
+    "id": "osm-n-4866276921",
+    "slug": "osm-n-4866276921",
+    "name": "Hermosa SS",
+    "municipality": "Dinalupihan",
+    "category": "gov_agency",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.86614,
+    "lng": 120.49324
+  },
+  {
+    "id": "osm-n-6819853885",
+    "slug": "osm-n-6819853885",
+    "name": "Hermosa Van Terminal",
+    "municipality": "Hermosa",
+    "category": "transport",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.84264,
+    "lng": 120.47533
+  },
+  {
+    "id": "osm-w-274219537",
+    "slug": "osm-w-274219537",
+    "name": "Holy Family Clinic",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic"
+    ],
+    "lat": 14.67684,
+    "lng": 120.5363
+  },
+  {
+    "id": "osm-w-225517589",
+    "slug": "osm-w-225517589",
+    "name": "Ibis Barangay Hall",
+    "municipality": "Bagac",
+    "category": "barangay",
+    "address": "Bagac, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.59427,
+    "lng": 120.39689
+  },
+  {
+    "id": "osm-w-474730445",
+    "slug": "osm-w-474730445",
+    "name": "Ilaya Dialysis Center",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic"
+    ],
+    "lat": 14.67918,
+    "lng": 120.53756
+  },
+  {
+    "id": "osm-w-474730440",
+    "slug": "osm-w-474730440",
+    "name": "Ilaya Medical Clinic",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic"
+    ],
+    "lat": 14.67902,
+    "lng": 120.53796
+  },
+  {
+    "id": "osm-w-1074302921",
+    "slug": "osm-w-1074302921",
+    "name": "Imelda Multipurpose Hall",
+    "municipality": "Orani",
+    "category": "city_municipal",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall"
+    ],
+    "lat": 14.78018,
+    "lng": 120.49328
+  },
+  {
+    "id": "osm-w-469279930",
+    "slug": "osm-w-469279930",
+    "name": "Ipag Barangay Hall",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.43065,
+    "lng": 120.48175
+  },
+  {
+    "id": "osm-r-10095989",
+    "slug": "osm-r-10095989",
+    "name": "Isaac Catalina Medical Center",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Calero Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "hospital"
+    ],
+    "lat": 14.68519,
+    "lng": 120.53829
+  },
+  {
+    "id": "osm-n-1248444300",
+    "slug": "osm-n-1248444300",
+    "name": "J2 Fastfood Nook",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Capitol Drive, Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.6782,
+    "lng": 120.53902
+  },
+  {
+    "id": "osm-n-11211735715",
+    "slug": "osm-n-11211735715",
+    "name": "Jacky's Pharmacy",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.68137,
+    "lng": 120.54117
+  },
+  {
+    "id": "osm-n-4451774792",
+    "slug": "osm-n-4451774792",
+    "name": "Jamaica Pharmacy",
+    "municipality": "Dinalupihan",
+    "category": "health",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.8691,
+    "lng": 120.46787
+  },
+  {
+    "id": "osm-n-4934261021",
+    "slug": "osm-n-4934261021",
+    "name": "Jena's",
+    "municipality": "Limay",
+    "category": "retail_food",
+    "address": "Limay, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.56429,
+    "lng": 120.59563
+  },
+  {
+    "id": "osm-n-9865263132",
+    "slug": "osm-n-9865263132",
+    "name": "JFD Dialysis Center",
+    "municipality": "Orani",
+    "category": "health",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic"
+    ],
+    "lat": 14.79076,
+    "lng": 120.53489
+  },
+  {
+    "id": "osm-n-13762430458",
+    "slug": "osm-n-13762430458",
+    "name": "Jhoene's Drugmart",
+    "municipality": "Mariveles",
+    "category": "health",
+    "address": "Cabcaben Road, Mariveles, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.45458,
+    "lng": 120.58972
+  },
+  {
+    "id": "osm-n-1952623369",
+    "slug": "osm-n-1952623369",
+    "name": "Jollibee",
+    "municipality": "Mariveles",
+    "category": "retail_food",
+    "address": "P. Roman Boulevard, Mariveles, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "jollibee"
+    ],
+    "lat": 14.4358,
+    "lng": 120.49069
+  },
+  {
+    "id": "osm-n-4451768291",
+    "slug": "osm-n-4451768291",
+    "name": "Jollibee",
+    "municipality": "Dinalupihan",
+    "category": "retail_food",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "jollibee"
+    ],
+    "lat": 14.86703,
+    "lng": 120.46533
+  },
+  {
+    "id": "osm-w-1008406026",
+    "slug": "osm-w-1008406026",
+    "name": "Jollibee",
+    "municipality": "Limay",
+    "category": "retail_food",
+    "address": "Roman Superhighway, Limay, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "jollibee",
+      "eddie and george foods corporati"
+    ],
+    "lat": 14.55989,
+    "lng": 120.58993
+  },
+  {
+    "id": "osm-w-108932657",
+    "slug": "osm-w-108932657",
+    "name": "Jollibee",
+    "municipality": "Orani",
+    "category": "retail_food",
+    "address": "Old National Road, Orani, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "jollibee"
+    ],
+    "lat": 14.80145,
+    "lng": 120.53591
+  },
+  {
+    "id": "osm-w-448918887",
+    "slug": "osm-w-448918887",
+    "name": "Jollibee",
+    "municipality": "Orion",
+    "category": "retail_food",
+    "address": "Layac – Balanga – Mariveles Port Road, Orion, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.62185,
+    "lng": 120.57719
+  },
+  {
+    "id": "osm-w-833879786",
+    "slug": "osm-w-833879786",
+    "name": "Jollibee",
+    "municipality": "Hermosa",
+    "category": "retail_food",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.84213,
+    "lng": 120.47433
+  },
+  {
+    "id": "osm-n-925517727",
+    "slug": "osm-n-925517727",
+    "name": "Jollibee (Balanga City #1)",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "jollibee"
+    ],
+    "lat": 14.68681,
+    "lng": 120.53901
+  },
+  {
+    "id": "osm-n-3570999564",
+    "slug": "osm-n-3570999564",
+    "name": "Jollibee (Balanga City #2)",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "jollibee"
+    ],
+    "lat": 14.67986,
+    "lng": 120.54119
+  },
+  {
+    "id": "osm-w-351341848",
+    "slug": "osm-w-351341848",
+    "name": "Jollibee (Capitol Drive)",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Capitol Drive, Balanga City, Bataan",
+    "typicalHours": "24/7",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.67706,
+    "lng": 120.53537
+  },
+  {
+    "id": "osm-w-679955242",
+    "slug": "osm-w-679955242",
+    "name": "Jollibee (Roman Superhighway)",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Roman Superhighway, Balanga City, Bataan",
+    "typicalHours": "24/7",
+    "tags": [
+      "fast food",
+      "jollibee"
+    ],
+    "lat": 14.67443,
+    "lng": 120.523
+  },
+  {
+    "id": "osm-n-5257191321",
+    "slug": "osm-n-5257191321",
+    "name": "Kambingan ni Mang Ben",
+    "municipality": "Abucay",
+    "category": "retail_food",
+    "address": "Abucay, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.73123,
+    "lng": 120.51278
+  },
+  {
+    "id": "osm-w-1267659125",
+    "slug": "osm-w-1267659125",
+    "name": "Kaparangan Barangay Hall",
+    "municipality": "Orani",
+    "category": "barangay",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.79273,
+    "lng": 120.54123
+  },
+  {
+    "id": "osm-n-9861014934",
+    "slug": "osm-n-9861014934",
+    "name": "Kapitbahay Kusinero",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.67525,
+    "lng": 120.54565
+  },
+  {
+    "id": "osm-n-5972026285",
+    "slug": "osm-n-5972026285",
+    "name": "KC Grill House",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Don Manuel Banzon Avenue, Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.68168,
+    "lng": 120.54136
+  },
+  {
+    "id": "osm-n-1289101680",
+    "slug": "osm-n-1289101680",
+    "name": "KFC (Balanga City #1)",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "kfc"
+    ],
+    "lat": 14.68121,
+    "lng": 120.54126
+  },
+  {
+    "id": "osm-n-4125082191",
+    "slug": "osm-n-4125082191",
+    "name": "KFC (Balanga City #2)",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "kfc"
+    ],
+    "lat": 14.67924,
+    "lng": 120.54113
+  },
+  {
+    "id": "osm-w-241212411",
+    "slug": "osm-w-241212411",
+    "name": "KFC (Roman Superhighway)",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Roman Superhighway, Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "kfc"
+    ],
+    "lat": 14.6747,
+    "lng": 120.5228
+  },
+  {
+    "id": "osm-n-13762902992",
+    "slug": "osm-n-13762902992",
+    "name": "KiaraRicci Pharmacy",
+    "municipality": "Samal",
+    "category": "health",
+    "address": "Old National Road, Samal, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.76894,
+    "lng": 120.54266
+  },
+  {
+    "id": "osm-n-13763416310",
+    "slug": "osm-n-13763416310",
+    "name": "KindCare Pediatric Clinic",
+    "municipality": "Hermosa",
+    "category": "health",
+    "address": "Old National Road, Hermosa, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "doctors"
+    ],
+    "lat": 14.83223,
+    "lng": 120.50724
+  },
+  {
+    "id": "osm-n-1482170227",
+    "slug": "osm-n-1482170227",
+    "name": "Lab Tech",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Capitol Drive, Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67772,
+    "lng": 120.53811
+  },
+  {
+    "id": "osm-w-475977154",
+    "slug": "osm-w-475977154",
+    "name": "Lalawigan Barangay Hall",
+    "municipality": "Orani",
+    "category": "barangay",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.77886,
+    "lng": 120.54193
+  },
+  {
+    "id": "osm-w-472857388",
+    "slug": "osm-w-472857388",
+    "name": "Lamao Barangay Hall",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "Limay, Bataan",
+    "typicalHours": "24/7",
+    "tags": [
+      "townhall",
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.51387,
+    "lng": 120.60912
+  },
+  {
+    "id": "osm-w-475879385",
+    "slug": "osm-w-475879385",
+    "name": "Landbank",
+    "municipality": "Limay",
+    "category": "bank",
+    "address": "Roman Superhighway, Limay, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.52868,
+    "lng": 120.59373
+  },
+  {
+    "id": "osm-n-1367536346",
+    "slug": "osm-n-1367536346",
+    "name": "Landbank (Balanga - Don M. Banzon)",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "landbank",
+      "atm"
+    ],
+    "lat": 14.68145,
+    "lng": 120.54113
+  },
+  {
+    "id": "osm-n-2697123348",
+    "slug": "osm-n-2697123348",
+    "name": "Landbank (Don Manuel Banzon Avenue)",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Don Manuel Banzon Avenue, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "landbank",
+      "land bank of the philippines",
+      "atm"
+    ],
+    "lat": 14.68263,
+    "lng": 120.54115
+  },
+  {
+    "id": "osm-n-13151994534",
+    "slug": "osm-n-13151994534",
+    "name": "Landing Barangay Disaster Risk Reduction and Management Committee",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.6685,
+    "lng": 120.57023
+  },
+  {
+    "id": "osm-n-13151994532",
+    "slug": "osm-n-13151994532",
+    "name": "Landing Local Government Unit",
+    "municipality": "Pilar",
+    "category": "gov_agency",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.66857,
+    "lng": 120.57025
+  },
+  {
+    "id": "osm-n-5921734086",
+    "slug": "osm-n-5921734086",
+    "name": "LBC",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Capitol Drive, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "post office",
+      "lbc"
+    ],
+    "lat": 14.67729,
+    "lng": 120.5366
+  },
+  {
+    "id": "osm-w-1378020392",
+    "slug": "osm-w-1378020392",
+    "name": "LBC",
+    "municipality": "Dinalupihan",
+    "category": "gov_agency",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "post office",
+      "lbc"
+    ],
+    "lat": 14.86768,
+    "lng": 120.46171
+  },
+  {
+    "id": "osm-w-1078550328",
+    "slug": "osm-w-1078550328",
+    "name": "Legends Supermarket",
+    "municipality": "Orion",
+    "category": "retail_food",
+    "address": "Orion, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.61625,
+    "lng": 120.57834
+  },
+  {
+    "id": "osm-n-13763416325",
+    "slug": "osm-n-13763416325",
+    "name": "Lemon Drugstore",
+    "municipality": "Hermosa",
+    "category": "health",
+    "address": "Old National Road, Hermosa, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.82842,
+    "lng": 120.50981
+  },
+  {
+    "id": "osm-w-1430753749",
+    "slug": "osm-w-1430753749",
+    "name": "Lieutenant Juan Aldaba Memorial Health Center",
+    "municipality": "Pilar",
+    "category": "health",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "doctors",
+      "pilar municipal health office"
+    ],
+    "lat": 14.66982,
+    "lng": 120.55449
+  },
+  {
+    "id": "osm-n-12289923201",
+    "slug": "osm-n-12289923201",
+    "name": "Limay Comelec Office",
+    "municipality": "Limay",
+    "category": "gov_agency",
+    "address": "Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.56236,
+    "lng": 120.59459
+  },
+  {
+    "id": "osm-n-2700713137",
+    "slug": "osm-n-2700713137",
+    "name": "Limay Emergency and birthing Facility",
+    "municipality": "Limay",
+    "category": "health",
+    "address": "Real Street, Poblacion, Limay, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic"
+    ],
+    "lat": 14.5632,
+    "lng": 120.5965
+  },
+  {
+    "id": "osm-n-12290188801",
+    "slug": "osm-n-12290188801",
+    "name": "Limay GSO",
+    "municipality": "Limay",
+    "category": "gov_agency",
+    "address": "Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.54163,
+    "lng": 120.58875
+  },
+  {
+    "id": "osm-n-12289888205",
+    "slug": "osm-n-12289888205",
+    "name": "Limay Police Station",
+    "municipality": "Limay",
+    "category": "gov_agency",
+    "address": "Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.56244,
+    "lng": 120.59455
+  },
+  {
+    "id": "osm-n-2700711073",
+    "slug": "osm-n-2700711073",
+    "name": "Limay rural Bank",
+    "municipality": "Limay",
+    "category": "bank",
+    "address": "Limay, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.55804,
+    "lng": 120.59538
+  },
+  {
+    "id": "osm-n-9844680954",
+    "slug": "osm-n-9844680954",
+    "name": "Lots'a Pizza",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "lots'a pizza"
+    ],
+    "lat": 14.68112,
+    "lng": 120.54162
+  },
+  {
+    "id": "osm-w-797446932",
+    "slug": "osm-w-797446932",
+    "name": "Lourdes Barangay Hall",
+    "municipality": "Hermosa",
+    "category": "barangay",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.89267,
+    "lng": 120.53556
+  },
+  {
+    "id": "osm-w-295057002",
+    "slug": "osm-w-295057002",
+    "name": "Lourdes Health Center",
+    "municipality": "Hermosa",
+    "category": "health",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic",
+      "glenel gutierrez"
+    ],
+    "lat": 14.89273,
+    "lng": 120.53568
+  },
+  {
+    "id": "osm-w-263945947",
+    "slug": "osm-w-263945947",
+    "name": "LTO Bataan",
+    "municipality": "Pilar",
+    "category": "gov_agency",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.65598,
+    "lng": 120.54354
+  },
+  {
+    "id": "osm-n-9844680953",
+    "slug": "osm-n-9844680953",
+    "name": "Lugaw Republic",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.68115,
+    "lng": 120.5416
+  },
+  {
+    "id": "osm-n-14462122966",
+    "slug": "osm-n-14462122966",
+    "name": "Lupong Tagapamayapa ng Balon Anito",
+    "municipality": "Mariveles",
+    "category": "gov_agency",
+    "address": "Mariveles-Bagac Road, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.43645,
+    "lng": 120.47235
+  },
+  {
+    "id": "osm-w-316335028",
+    "slug": "osm-w-316335028",
+    "name": "Luz Barangay Hall",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "Old National Road, Kitang 2 & Luz, Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.551,
+    "lng": 120.59688
+  },
+  {
+    "id": "osm-w-184764270",
+    "slug": "osm-w-184764270",
+    "name": "Maheseco MPC Hospital",
+    "municipality": "Mariveles",
+    "category": "health",
+    "address": "Lakandula Street, Mariveles, Bataan",
+    "typicalHours": "24/7",
+    "tags": [
+      "hospital"
+    ],
+    "lat": 14.4337,
+    "lng": 120.48614
+  },
+  {
+    "id": "osm-w-184845872",
+    "slug": "osm-w-184845872",
+    "name": "Malaya Barangay Hall",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "24/7",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.45307,
+    "lng": 120.49422
+  },
+  {
+    "id": "osm-w-184845873",
+    "slug": "osm-w-184845873",
+    "name": "Maligaya Barangay Hall",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.45147,
+    "lng": 120.49941
+  },
+  {
+    "id": "osm-n-1952241361",
+    "slug": "osm-n-1952241361",
+    "name": "Maligaya Barangay Health Center",
+    "municipality": "Mariveles",
+    "category": "health",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic"
+    ],
+    "lat": 14.45239,
+    "lng": 120.49948
+  },
+  {
+    "id": "osm-n-13541124858",
+    "slug": "osm-n-13541124858",
+    "name": "Mang Inasal",
+    "municipality": "Mariveles",
+    "category": "retail_food",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "mang inasal"
+    ],
+    "lat": 14.44162,
+    "lng": 120.50057
+  },
+  {
+    "id": "osm-n-4125082590",
+    "slug": "osm-n-4125082590",
+    "name": "Mang Inasal",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "mang inasal"
+    ],
+    "lat": 14.67934,
+    "lng": 120.54135
+  },
+  {
+    "id": "osm-n-6521286185",
+    "slug": "osm-n-6521286185",
+    "name": "Mang Inasal",
+    "municipality": "Orani",
+    "category": "retail_food",
+    "address": "Old National Road, Orani, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "mang inasal"
+    ],
+    "lat": 14.80166,
+    "lng": 120.53513
+  },
+  {
+    "id": "osm-n-9279332710",
+    "slug": "osm-n-9279332710",
+    "name": "Mariveles",
+    "municipality": "Mariveles",
+    "category": "transport",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "ferry terminal",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.43597,
+    "lng": 120.49642
+  },
+  {
+    "id": "osm-w-424235667",
+    "slug": "osm-w-424235667",
+    "name": "Mariveles District Hospital",
+    "municipality": "Mariveles",
+    "category": "health",
+    "address": "P. Roman Boulevard, Mariveles, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "hospital",
+      "department of health"
+    ],
+    "lat": 14.43774,
+    "lng": 120.49823
+  },
+  {
+    "id": "osm-w-184765254",
+    "slug": "osm-w-184765254",
+    "name": "Mariveles Mental Hospital",
+    "municipality": "Mariveles",
+    "category": "health",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "hospital"
+    ],
+    "lat": 14.4304,
+    "lng": 120.48427
+  },
+  {
+    "id": "osm-n-14007641179",
+    "slug": "osm-n-14007641179",
+    "name": "Mariveles Mental Wellness and General Hospital",
+    "municipality": "Mariveles",
+    "category": "health",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "hospital"
+    ],
+    "lat": 14.43158,
+    "lng": 120.48466
+  },
+  {
+    "id": "osm-n-14007876496",
+    "slug": "osm-n-14007876496",
+    "name": "Mariveles Municipal Agriculture Office",
+    "municipality": "Mariveles",
+    "category": "gov_agency",
+    "address": "Zalavaria Street, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.436,
+    "lng": 120.48932
+  },
+  {
+    "id": "osm-n-14462101148",
+    "slug": "osm-n-14462101148",
+    "name": "Mariveles Municipal Disaster Risk Reduction and Management Office",
+    "municipality": "Mariveles",
+    "category": "gov_agency",
+    "address": "Zalavaria Street, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.4365,
+    "lng": 120.48916
+  },
+  {
+    "id": "osm-n-14007837357",
+    "slug": "osm-n-14007837357",
+    "name": "Mariveles Municipal Engineering Office",
+    "municipality": "Mariveles",
+    "category": "gov_agency",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.43609,
+    "lng": 120.48986
+  },
+  {
+    "id": "osm-n-14462101154",
+    "slug": "osm-n-14462101154",
+    "name": "Mariveles Municipal Environment and Natural Resource Office",
+    "municipality": "Mariveles",
+    "category": "gov_agency",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.43601,
+    "lng": 120.48931
+  },
+  {
+    "id": "osm-n-14462101169",
+    "slug": "osm-n-14462101169",
+    "name": "Mariveles Municipal Health Office",
+    "municipality": "Mariveles",
+    "category": "gov_agency",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.43624,
+    "lng": 120.49002
+  },
+  {
+    "id": "osm-n-3766903084",
+    "slug": "osm-n-3766903084",
+    "name": "Mariveles Police Station",
+    "municipality": "Mariveles",
+    "category": "gov_agency",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.43617,
+    "lng": 120.49046
+  },
+  {
+    "id": "osm-n-14462101170",
+    "slug": "osm-n-14462101170",
+    "name": "Mariveles Rural Health Unit Ⅰ",
+    "municipality": "Mariveles",
+    "category": "health",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "doctors",
+      "mariveles municipal health offic"
+    ],
+    "lat": 14.43628,
+    "lng": 120.48997
+  },
+  {
+    "id": "osm-w-470112953",
+    "slug": "osm-w-470112953",
+    "name": "Mariveles Rural Health Unit Ⅲ",
+    "municipality": "Mariveles",
+    "category": "health",
+    "address": "Poblacion, Mariveles, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "doctors"
+    ],
+    "lat": 14.43383,
+    "lng": 120.48684
+  },
+  {
+    "id": "osm-w-184845874",
+    "slug": "osm-w-184845874",
+    "name": "Mariveles Shopping Center",
+    "municipality": "Mariveles",
+    "category": "retail_food",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "mall"
+    ],
+    "lat": 14.43666,
+    "lng": 120.48694
+  },
+  {
+    "id": "osm-n-13763416299",
+    "slug": "osm-n-13763416299",
+    "name": "Mayo David Medical Clinic",
+    "municipality": "Hermosa",
+    "category": "health",
+    "address": "Old National Road, Hermosa, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "doctors"
+    ],
+    "lat": 14.82949,
+    "lng": 120.50922
+  },
+  {
+    "id": "osm-n-11716353084",
+    "slug": "osm-n-11716353084",
+    "name": "McDonald's",
+    "municipality": "Mariveles",
+    "category": "retail_food",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "mcdonald's"
+    ],
+    "lat": 14.43636,
+    "lng": 120.49137
+  },
+  {
+    "id": "osm-w-1503984144",
+    "slug": "osm-w-1503984144",
+    "name": "McDonald's",
+    "municipality": "Orani",
+    "category": "retail_food",
+    "address": "Old National Road, Orani, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "mcdonald's"
+    ],
+    "lat": 14.8046,
+    "lng": 120.53143
+  },
+  {
+    "id": "osm-w-476005882",
+    "slug": "osm-w-476005882",
+    "name": "McDonald's",
+    "municipality": "Hermosa",
+    "category": "retail_food",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "mcdonald's"
+    ],
+    "lat": 14.84079,
+    "lng": 120.47504
+  },
+  {
+    "id": "osm-w-476222293",
+    "slug": "osm-w-476222293",
+    "name": "McDonald's",
+    "municipality": "Dinalupihan",
+    "category": "retail_food",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "24/7",
+    "tags": [
+      "fast food",
+      "mcdonald's"
+    ],
+    "lat": 14.86806,
+    "lng": 120.46248
+  },
+  {
+    "id": "osm-w-108775944",
+    "slug": "osm-w-108775944",
+    "name": "McDonald's (Balanga City #1)",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "mcdonald's"
+    ],
+    "lat": 14.68628,
+    "lng": 120.5386
+  },
+  {
+    "id": "osm-n-6897201485",
+    "slug": "osm-n-6897201485",
+    "name": "McDonald's (Capitol Drive)",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Capitol Drive, Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food",
+      "mcdonald's"
+    ],
+    "lat": 14.67756,
+    "lng": 120.5378
+  },
+  {
+    "id": "osm-n-11211735716",
+    "slug": "osm-n-11211735716",
+    "name": "Med Express Drugstore",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.68129,
+    "lng": 120.54153
+  },
+  {
+    "id": "osm-n-13762421265",
+    "slug": "osm-n-13762421265",
+    "name": "MedRight Pharmacy",
+    "municipality": "Limay",
+    "category": "health",
+    "address": "Cabcaben Road, Limay, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.45906,
+    "lng": 120.59502
+  },
+  {
+    "id": "osm-n-9428233858",
+    "slug": "osm-n-9428233858",
+    "name": "Mercury Drug",
+    "municipality": "Pilar",
+    "category": "health",
+    "address": "Roman Superhighway, Pilar, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "mercury drug",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.64633,
+    "lng": 120.5391
+  },
+  {
+    "id": "osm-n-9887759331",
+    "slug": "osm-n-9887759331",
+    "name": "Mercury Drug",
+    "municipality": "Orion",
+    "category": "health",
+    "address": "Orion, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.62211,
+    "lng": 120.5771
+  },
+  {
+    "id": "osm-w-191667817",
+    "slug": "osm-w-191667817",
+    "name": "Mercury Drug",
+    "municipality": "Orani",
+    "category": "health",
+    "address": "Old National Road, Orani, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "mercury drug",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.80149,
+    "lng": 120.53568
+  },
+  {
+    "id": "osm-w-329609970",
+    "slug": "osm-w-329609970",
+    "name": "Mercury Drug",
+    "municipality": "Dinalupihan",
+    "category": "health",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.86793,
+    "lng": 120.46294
+  },
+  {
+    "id": "osm-w-472896414",
+    "slug": "osm-w-472896414",
+    "name": "Mercury Drug",
+    "municipality": "Mariveles",
+    "category": "health",
+    "address": "Lakandula Street, Mariveles, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "mercury drug",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.43499,
+    "lng": 120.4871
+  },
+  {
+    "id": "osm-w-351369769",
+    "slug": "osm-w-351369769",
+    "name": "Mercury Drug (Balanga City #1)",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67518,
+    "lng": 120.53397
+  },
+  {
+    "id": "osm-n-949110908",
+    "slug": "osm-n-949110908",
+    "name": "Mercury Drug (Don Manuel Banzon Avenue)",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Don Manuel Banzon Avenue, Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "mercury drug",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.68,
+    "lng": 120.54197
+  },
+  {
+    "id": "osm-n-1478865411",
+    "slug": "osm-n-1478865411",
+    "name": "Mercury Drug (P. Paterno Street)",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "P. Paterno Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "mercury drug",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67892,
+    "lng": 120.54089
+  },
+  {
+    "id": "osm-n-5358745623",
+    "slug": "osm-n-5358745623",
+    "name": "Mercury Drug (Roman Superhighway)",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Roman Superhighway, Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "mercury drug",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67323,
+    "lng": 120.52321
+  },
+  {
+    "id": "osm-w-476203494",
+    "slug": "osm-w-476203494",
+    "name": "Metrobank",
+    "municipality": "Dinalupihan",
+    "category": "bank",
+    "address": "JASA, Dinalupihan, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "metrobank",
+      "atm"
+    ],
+    "lat": 14.86768,
+    "lng": 120.46181
+  },
+  {
+    "id": "osm-n-2697123351",
+    "slug": "osm-n-2697123351",
+    "name": "Metrobank (Balanga City #1)",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "metrobank",
+      "atm"
+    ],
+    "lat": 14.68348,
+    "lng": 120.54014
+  },
+  {
+    "id": "osm-n-1367403907",
+    "slug": "osm-n-1367403907",
+    "name": "Metrobank (Hugo Banzon Street)",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Hugo Banzon Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "metrobank",
+      "atm"
+    ],
+    "lat": 14.67776,
+    "lng": 120.54202
+  },
+  {
+    "id": "osm-w-155289666",
+    "slug": "osm-w-155289666",
+    "name": "Mike-Len Supermart",
+    "municipality": "Abucay",
+    "category": "retail_food",
+    "address": "Abucay, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.72203,
+    "lng": 120.53588
+  },
+  {
+    "id": "osm-w-112979998",
+    "slug": "osm-w-112979998",
+    "name": "Morong Bus Station",
+    "municipality": "Morong",
+    "category": "transport",
+    "address": "Morong, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.67971,
+    "lng": 120.27276
+  },
+  {
+    "id": "osm-n-800079742",
+    "slug": "osm-n-800079742",
+    "name": "Morong Bus Terminal",
+    "municipality": "Morong",
+    "category": "transport",
+    "address": "Morong, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.67986,
+    "lng": 120.27288
+  },
+  {
+    "id": "osm-n-14253883535",
+    "slug": "osm-n-14253883535",
+    "name": "Morong Municipal Health Office",
+    "municipality": "Morong",
+    "category": "gov_agency",
+    "address": "Morong, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.67842,
+    "lng": 120.26513
+  },
+  {
+    "id": "osm-w-473706197",
+    "slug": "osm-w-473706197",
+    "name": "Morong Municipal Police Station (Morong #1)",
+    "municipality": "Morong",
+    "category": "gov_agency",
+    "address": "Morong, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.68059,
+    "lng": 120.27221
+  },
+  {
+    "id": "osm-w-1504090700",
+    "slug": "osm-w-1504090700",
+    "name": "Morong Municipal Police Station (Morong #2)",
+    "municipality": "Morong",
+    "category": "gov_agency",
+    "address": "Morong, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.67819,
+    "lng": 120.26536
+  },
+  {
+    "id": "osm-w-1022270711",
+    "slug": "osm-w-1022270711",
+    "name": "Mount Samat Medical Center",
+    "municipality": "Pilar",
+    "category": "health",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "hospital"
+    ],
+    "lat": 14.64377,
+    "lng": 120.53955
+  },
+  {
+    "id": "osm-w-1082113544",
+    "slug": "osm-w-1082113544",
+    "name": "Mountain View Barangay Hall",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.45335,
+    "lng": 120.57399
+  },
+  {
+    "id": "osm-n-14462101155",
+    "slug": "osm-n-14462101155",
+    "name": "Municipal Trial Court, Mariveles",
+    "municipality": "Mariveles",
+    "category": "gov_agency",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "supreme court of the philippines"
+    ],
+    "lat": 14.43596,
+    "lng": 120.49052
+  },
+  {
+    "id": "osm-w-1078582921",
+    "slug": "osm-w-1078582921",
+    "name": "Nagwaling Barangay Hall",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.63406,
+    "lng": 120.5238
+  },
+  {
+    "id": "osm-n-6068276088",
+    "slug": "osm-n-6068276088",
+    "name": "National Bureau of Investigation",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Bataan Capitol Roundabout, Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.67637,
+    "lng": 120.52987
+  },
+  {
+    "id": "osm-n-4102726192",
+    "slug": "osm-n-4102726192",
+    "name": "National Food Authority",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.6753,
+    "lng": 120.53118
+  },
+  {
+    "id": "osm-n-4506285789",
+    "slug": "osm-n-4506285789",
+    "name": "National Irrigation Administration",
+    "municipality": "Dinalupihan",
+    "category": "gov_agency",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.86557,
+    "lng": 120.46151
+  },
+  {
+    "id": "osm-w-1127414909",
+    "slug": "osm-w-1127414909",
+    "name": "NFA Balanga",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Roman Superhighway, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.68501,
+    "lng": 120.51761
+  },
+  {
+    "id": "osm-n-13763416205",
+    "slug": "osm-n-13763416205",
+    "name": "Nightingale Pharmacy",
+    "municipality": "Orani",
+    "category": "health",
+    "address": "Old National Road, Orani, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.81078,
+    "lng": 120.52348
+  },
+  {
+    "id": "osm-w-312187008",
+    "slug": "osm-w-312187008",
+    "name": "Novo",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Camacho Avenue, Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.67724,
+    "lng": 120.54367
+  },
+  {
+    "id": "osm-w-225518668",
+    "slug": "osm-w-225518668",
+    "name": "NPC Infirmary Clinic",
+    "municipality": "Bagac",
+    "category": "health",
+    "address": "Bagac, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic"
+    ],
+    "lat": 14.60561,
+    "lng": 120.39646
+  },
+  {
+    "id": "osm-n-13762421264",
+    "slug": "osm-n-13762421264",
+    "name": "O! Save",
+    "municipality": "Limay",
+    "category": "retail_food",
+    "address": "Cabcaben Road, Limay, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.45897,
+    "lng": 120.59479
+  },
+  {
+    "id": "osm-w-108758213",
+    "slug": "osm-w-108758213",
+    "name": "Ocampo's Shopping Mall",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "mall"
+    ],
+    "lat": 14.67978,
+    "lng": 120.53992
+  },
+  {
+    "id": "osm-w-1267659124",
+    "slug": "osm-w-1267659124",
+    "name": "Orani District Hospital",
+    "municipality": "Orani",
+    "category": "health",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "hospital"
+    ],
+    "lat": 14.79003,
+    "lng": 120.53541
+  },
+  {
+    "id": "osm-w-298050565",
+    "slug": "osm-w-298050565",
+    "name": "Orani Municipal Police Station",
+    "municipality": "Orani",
+    "category": "gov_agency",
+    "address": "Old National Road, Orani, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.80658,
+    "lng": 120.52806
+  },
+  {
+    "id": "osm-n-2022545583",
+    "slug": "osm-n-2022545583",
+    "name": "Orani Police Station 2",
+    "municipality": "Orani",
+    "category": "gov_agency",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.80173,
+    "lng": 120.53723
+  },
+  {
+    "id": "osm-n-2022545675",
+    "slug": "osm-n-2022545675",
+    "name": "Orani Post Office",
+    "municipality": "Orani",
+    "category": "gov_agency",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "post office"
+    ],
+    "lat": 14.80237,
+    "lng": 120.53673
+  },
+  {
+    "id": "osm-w-108932177",
+    "slug": "osm-w-108932177",
+    "name": "Orani Town Hall",
+    "municipality": "Orani",
+    "category": "city_municipal",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall"
+    ],
+    "lat": 14.80219,
+    "lng": 120.5367
+  },
+  {
+    "id": "osm-w-442714359",
+    "slug": "osm-w-442714359",
+    "name": "Orion Municipal Building",
+    "municipality": "Orion",
+    "category": "city_municipal",
+    "address": "Orion, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "government"
+    ],
+    "lat": 14.62125,
+    "lng": 120.57648
+  },
+  {
+    "id": "osm-w-442714360",
+    "slug": "osm-w-442714360",
+    "name": "Orion Police Station",
+    "municipality": "Orion",
+    "category": "gov_agency",
+    "address": "Orion, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.62135,
+    "lng": 120.57658
+  },
+  {
+    "id": "osm-w-441086790",
+    "slug": "osm-w-441086790",
+    "name": "Orion Rural Health Unit",
+    "municipality": "Orion",
+    "category": "health",
+    "address": "Orion, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "doctors"
+    ],
+    "lat": 14.62336,
+    "lng": 120.58303
+  },
+  {
+    "id": "osm-w-1058495918",
+    "slug": "osm-w-1058495918",
+    "name": "Orion Saint Michael Hospital",
+    "municipality": "Orion",
+    "category": "health",
+    "address": "Layac – Balanga – Mariveles Port Road, Orion, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "hospital"
+    ],
+    "lat": 14.62007,
+    "lng": 120.57799
+  },
+  {
+    "id": "osm-w-157712043",
+    "slug": "osm-w-157712043",
+    "name": "Pagalanggang Barangay Hall",
+    "municipality": "Dinalupihan",
+    "category": "barangay",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.89331,
+    "lng": 120.46787
+  },
+  {
+    "id": "osm-w-1013926392",
+    "slug": "osm-w-1013926392",
+    "name": "Pamahalaang Bayan ng Abucay",
+    "municipality": "Abucay",
+    "category": "city_municipal",
+    "address": "Abucay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall"
+    ],
+    "lat": 14.72985,
+    "lng": 120.53587
+  },
+  {
+    "id": "osm-n-14462122969",
+    "slug": "osm-n-14462122969",
+    "name": "Pamahalaang Pambarangay ng Balon Anito",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles-Bagac Road, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.43642,
+    "lng": 120.47234
+  },
+  {
+    "id": "osm-n-417246863",
+    "slug": "osm-n-417246863",
+    "name": "Pandatung Barangay Hall",
+    "municipality": "Hermosa",
+    "category": "barangay",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.8233,
+    "lng": 120.46803
+  },
+  {
+    "id": "osm-n-417246864",
+    "slug": "osm-n-417246864",
+    "name": "Pandatung Health Center",
+    "municipality": "Hermosa",
+    "category": "health",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic"
+    ],
+    "lat": 14.82464,
+    "lng": 120.4691
+  },
+  {
+    "id": "osm-n-13151843995",
+    "slug": "osm-n-13151843995",
+    "name": "Panilao Barangay Disaster Risk Reduction and Management Committee",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.67011,
+    "lng": 120.54976
+  },
+  {
+    "id": "osm-n-13151843993",
+    "slug": "osm-n-13151843993",
+    "name": "Panilao Local Government Unit",
+    "municipality": "Pilar",
+    "category": "gov_agency",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.67005,
+    "lng": 120.54983
+  },
+  {
+    "id": "osm-n-13967113630",
+    "slug": "osm-n-13967113630",
+    "name": "Petron Clinic",
+    "municipality": "Limay",
+    "category": "health",
+    "address": "Limay, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic"
+    ],
+    "lat": 14.53044,
+    "lng": 120.59594
+  },
+  {
+    "id": "osm-n-11594469869",
+    "slug": "osm-n-11594469869",
+    "name": "Phil Army",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.68437,
+    "lng": 120.51874
+  },
+  {
+    "id": "osm-n-4102680392",
+    "slug": "osm-n-4102680392",
+    "name": "PhilHealth",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Primrose Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.68377,
+    "lng": 120.5408
+  },
+  {
+    "id": "osm-n-9844725667",
+    "slug": "osm-n-9844725667",
+    "name": "Philippine Business Bank",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Don Manuel Banzon Avenue, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "philippine business bank",
+      "atm"
+    ],
+    "lat": 14.68449,
+    "lng": 120.53997
+  },
+  {
+    "id": "osm-n-6167756586",
+    "slug": "osm-n-6167756586",
+    "name": "Philippine Statistics Authority",
+    "municipality": "Pilar",
+    "category": "gov_agency",
+    "address": "Governor J. J. Linao National Road, Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.65603,
+    "lng": 120.54398
+  },
+  {
+    "id": "osm-n-4102726190",
+    "slug": "osm-n-4102726190",
+    "name": "PhilPost",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "post office",
+      "phlpost"
+    ],
+    "lat": 14.67893,
+    "lng": 120.53995
+  },
+  {
+    "id": "osm-n-13151843936",
+    "slug": "osm-n-13151843936",
+    "name": "Pilar Local Government Unit",
+    "municipality": "Pilar",
+    "category": "gov_agency",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.66867,
+    "lng": 120.5529
+  },
+  {
+    "id": "osm-n-13151843955",
+    "slug": "osm-n-13151843955",
+    "name": "Pilar Municipal Health Office",
+    "municipality": "Pilar",
+    "category": "gov_agency",
+    "address": "Layac – Balanga – Mariveles Port Road, Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.66855,
+    "lng": 120.55305
+  },
+  {
+    "id": "osm-n-4125081791",
+    "slug": "osm-n-4125081791",
+    "name": "Pilar Municipal Police Station",
+    "municipality": "Pilar",
+    "category": "gov_agency",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.66837,
+    "lng": 120.55337
+  },
+  {
+    "id": "osm-n-1248741564",
+    "slug": "osm-n-1248741564",
+    "name": "PNB",
+    "municipality": "Dinalupihan",
+    "category": "bank",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "pnb",
+      "atm"
+    ],
+    "lat": 14.86711,
+    "lng": 120.46524
+  },
+  {
+    "id": "osm-n-1794442792",
+    "slug": "osm-n-1794442792",
+    "name": "PNB",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Zulueta Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "pnb",
+      "atm"
+    ],
+    "lat": 14.67878,
+    "lng": 120.54041
+  },
+  {
+    "id": "osm-w-297130182",
+    "slug": "osm-w-297130182",
+    "name": "PNB",
+    "municipality": "Mariveles",
+    "category": "bank",
+    "address": "P. Roman Boulevard, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "pnb",
+      "philippine national bank",
+      "atm"
+    ],
+    "lat": 14.4384,
+    "lng": 120.49792
+  },
+  {
+    "id": "osm-n-1223276078",
+    "slug": "osm-n-1223276078",
+    "name": "PNB Savings Bank",
+    "municipality": "Orion",
+    "category": "bank",
+    "address": "Layac – Balanga – Mariveles Port Road, Orion, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "philippine national bank",
+      "atm"
+    ],
+    "lat": 14.61955,
+    "lng": 120.57783
+  },
+  {
+    "id": "osm-n-4125082690",
+    "slug": "osm-n-4125082690",
+    "name": "PNP Community Post",
+    "municipality": "Mariveles",
+    "category": "gov_agency",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.44031,
+    "lng": 120.50699
+  },
+  {
+    "id": "osm-n-382838764",
+    "slug": "osm-n-382838764",
+    "name": "PNP Mariveles COMPAC 100",
+    "municipality": "Limay",
+    "category": "gov_agency",
+    "address": "Roman Superhighway, Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.50096,
+    "lng": 120.60164
+  },
+  {
+    "id": "osm-w-473276616",
+    "slug": "osm-w-473276616",
+    "name": "PNP Mariveles COMPAC 200",
+    "municipality": "Mariveles",
+    "category": "gov_agency",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "philippine national police",
+      "pnp"
+    ],
+    "lat": 14.45671,
+    "lng": 120.58802
+  },
+  {
+    "id": "osm-n-12290183101",
+    "slug": "osm-n-12290183101",
+    "name": "Poblacion Barangay Hall",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.56264,
+    "lng": 120.59674
+  },
+  {
+    "id": "osm-w-470112851",
+    "slug": "osm-w-470112851",
+    "name": "Poblacion Barangay Hall",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.43338,
+    "lng": 120.48655
+  },
+  {
+    "id": "osm-w-473506452",
+    "slug": "osm-w-473506452",
+    "name": "Poblacion Barangay Hall",
+    "municipality": "Morong",
+    "category": "barangay",
+    "address": "Morong, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.67804,
+    "lng": 120.26567
+  },
+  {
+    "id": "osm-n-356665681",
+    "slug": "osm-n-356665681",
+    "name": "Police Community Post",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.67543,
+    "lng": 120.52181
+  },
+  {
+    "id": "osm-w-296123315",
+    "slug": "osm-w-296123315",
+    "name": "Prado Siongco Barangay Hall",
+    "municipality": "Dinalupihan",
+    "category": "barangay",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.87972,
+    "lng": 120.51594
+  },
+  {
+    "id": "osm-n-8086621541",
+    "slug": "osm-n-8086621541",
+    "name": "Prado Siongco Health Center",
+    "municipality": "Dinalupihan",
+    "category": "health",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic",
+      "edith desear"
+    ],
+    "lat": 14.87969,
+    "lng": 120.51596
+  },
+  {
+    "id": "osm-n-1367397021",
+    "slug": "osm-n-1367397021",
+    "name": "Producers Bank",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "producers bank",
+      "atm"
+    ],
+    "lat": 14.6829,
+    "lng": 120.54078
+  },
+  {
+    "id": "osm-n-1367397054",
+    "slug": "osm-n-1367397054",
+    "name": "PSBank",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "psbank",
+      "atm"
+    ],
+    "lat": 14.68302,
+    "lng": 120.54042
+  },
+  {
+    "id": "osm-n-2696285651",
+    "slug": "osm-n-2696285651",
+    "name": "Puregold",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket",
+      "puregold"
+    ],
+    "lat": 14.67862,
+    "lng": 120.54019
+  },
+  {
+    "id": "osm-w-419173631",
+    "slug": "osm-w-419173631",
+    "name": "Puregold",
+    "municipality": "Limay",
+    "category": "retail_food",
+    "address": "Limay, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket",
+      "puregold"
+    ],
+    "lat": 14.5637,
+    "lng": 120.59416
+  },
+  {
+    "id": "osm-w-476265051",
+    "slug": "osm-w-476265051",
+    "name": "Puregold",
+    "municipality": "Orani",
+    "category": "retail_food",
+    "address": "Orani, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket",
+      "puregold"
+    ],
+    "lat": 14.80124,
+    "lng": 120.53485
+  },
+  {
+    "id": "osm-w-473506787",
+    "slug": "osm-w-473506787",
+    "name": "Puregold Mariveles",
+    "municipality": "Limay",
+    "category": "retail_food",
+    "address": "Cabcaben Road, Limay, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.45732,
+    "lng": 120.59246
+  },
+  {
+    "id": "osm-w-1203506934",
+    "slug": "osm-w-1203506934",
+    "name": "Puregold Morong",
+    "municipality": "Morong",
+    "category": "retail_food",
+    "address": "Morong, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.68088,
+    "lng": 120.27168
+  },
+  {
+    "id": "osm-w-252223763",
+    "slug": "osm-w-252223763",
+    "name": "Qiu-na Mar Pharmacy",
+    "municipality": "Hermosa",
+    "category": "health",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.8918,
+    "lng": 120.5335
+  },
+  {
+    "id": "osm-n-1367397056",
+    "slug": "osm-n-1367397056",
+    "name": "RCBC",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 09:00-16:00",
+    "tags": [
+      "bank",
+      "rcbc",
+      "atm"
+    ],
+    "lat": 14.68171,
+    "lng": 120.54106
+  },
+  {
+    "id": "osm-w-184720481",
+    "slug": "osm-w-184720481",
+    "name": "RCBC Savings Bank",
+    "municipality": "Mariveles",
+    "category": "bank",
+    "address": "Luzon Avenue, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.44,
+    "lng": 120.49746
+  },
+  {
+    "id": "osm-n-13763127893",
+    "slug": "osm-n-13763127893",
+    "name": "RCP Pharmacy",
+    "municipality": "Orani",
+    "category": "health",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.80126,
+    "lng": 120.5354
+  },
+  {
+    "id": "osm-w-108759325",
+    "slug": "osm-w-108759325",
+    "name": "Recar Commercial Complex",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Capitol Drive, Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "mall"
+    ],
+    "lat": 14.67847,
+    "lng": 120.54005
+  },
+  {
+    "id": "osm-n-4102680391",
+    "slug": "osm-n-4102680391",
+    "name": "Regional Trial Court Mariveles, Bataan",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Bataan Capitol Roundabout, Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 07:30-17:00",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.67495,
+    "lng": 120.52975
+  },
+  {
+    "id": "osm-n-13313281525",
+    "slug": "osm-n-13313281525",
+    "name": "RLR ENTERPRISE",
+    "municipality": "Hermosa",
+    "category": "retail_food",
+    "address": "E020, CENTRO1, Hermosa, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.83834,
+    "lng": 120.48238
+  },
+  {
+    "id": "osm-n-1727257407",
+    "slug": "osm-n-1727257407",
+    "name": "Robinson Supermarket",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.67917,
+    "lng": 120.54141
+  },
+  {
+    "id": "osm-n-9844725670",
+    "slug": "osm-n-9844725670",
+    "name": "Robinsons Bank",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Don Manuel Banzon Avenue, Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 09:00-16:30",
+    "tags": [
+      "bank",
+      "robinsons bank",
+      "atm"
+    ],
+    "lat": 14.68405,
+    "lng": 120.54014
+  },
+  {
+    "id": "osm-w-1104998409",
+    "slug": "osm-w-1104998409",
+    "name": "Robinsons Place Balanga",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "mall"
+    ],
+    "lat": 14.68867,
+    "lng": 120.52064
+  },
+  {
+    "id": "osm-w-1104998410",
+    "slug": "osm-w-1104998410",
+    "name": "Robinsons Place Balanga Public Terminal",
+    "municipality": "Balanga City",
+    "category": "transport",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.68864,
+    "lng": 120.52051
+  },
+  {
+    "id": "osm-n-13891992014",
+    "slug": "osm-n-13891992014",
+    "name": "Robinsons Supermarket",
+    "municipality": "Hermosa",
+    "category": "retail_food",
+    "address": "Roman Superhighway, Hermosa, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket",
+      "robinsons supermarket"
+    ],
+    "lat": 14.8417,
+    "lng": 120.47422
+  },
+  {
+    "id": "osm-n-13763127894",
+    "slug": "osm-n-13763127894",
+    "name": "Romantik Pharmacy",
+    "municipality": "Orani",
+    "category": "health",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.80123,
+    "lng": 120.53555
+  },
+  {
+    "id": "osm-n-11211735714",
+    "slug": "osm-n-11211735714",
+    "name": "Rural Bank of Bagac",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.68263,
+    "lng": 120.54063
+  },
+  {
+    "id": "osm-w-467420838",
+    "slug": "osm-w-467420838",
+    "name": "Rural Bank of Hermosa",
+    "municipality": "Hermosa",
+    "category": "bank",
+    "address": "Burgos-Soliman Street, Hermosa, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.83077,
+    "lng": 120.50869
+  },
+  {
+    "id": "osm-w-134882556",
+    "slug": "osm-w-134882556",
+    "name": "Rural Bank of Pilar",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "J. P. Rizal Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.67887,
+    "lng": 120.53972
+  },
+  {
+    "id": "osm-w-472460940",
+    "slug": "osm-w-472460940",
+    "name": "Rural Bank of Pilar (Bataan)",
+    "municipality": "Samal",
+    "category": "bank",
+    "address": "Samal, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.76941,
+    "lng": 120.54315
+  },
+  {
+    "id": "osm-w-471421899",
+    "slug": "osm-w-471421899",
+    "name": "Rural Bank of Pilar (Bataan) (Cabcaben Road)",
+    "municipality": "Mariveles",
+    "category": "bank",
+    "address": "Cabcaben Road, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.45531,
+    "lng": 120.59013
+  },
+  {
+    "id": "osm-n-13253926987",
+    "slug": "osm-n-13253926987",
+    "name": "Rural Bank of Pilar (Bataan) (Lakandula Street)",
+    "municipality": "Mariveles",
+    "category": "bank",
+    "address": "Lakandula Street, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.4347,
+    "lng": 120.48676
+  },
+  {
+    "id": "osm-n-9861054343",
+    "slug": "osm-n-9861054343",
+    "name": "Rural Bank of Pilar (Bataan) Inc.",
+    "municipality": "Pilar",
+    "category": "bank",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.66721,
+    "lng": 120.55366
+  },
+  {
+    "id": "osm-w-294792903",
+    "slug": "osm-w-294792903",
+    "name": "Rural Health Unit III",
+    "municipality": "Dinalupihan",
+    "category": "health",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic",
+      "dr. reynaldo alipio"
+    ],
+    "lat": 14.88575,
+    "lng": 120.52195
+  },
+  {
+    "id": "osm-n-6068264788",
+    "slug": "osm-n-6068264788",
+    "name": "Saguing Barangay Hall",
+    "municipality": "Dinalupihan",
+    "category": "barangay",
+    "address": "Jose Abad Santos Avenue, Dinalupihan, Bataan",
+    "typicalHours": "24/7",
+    "tags": [
+      "townhall",
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.86173,
+    "lng": 120.43998
+  },
+  {
+    "id": "osm-n-9887759336",
+    "slug": "osm-n-9887759336",
+    "name": "Saint Joseph Drug",
+    "municipality": "Orion",
+    "category": "health",
+    "address": "Orion, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.62091,
+    "lng": 120.57706
+  },
+  {
+    "id": "osm-w-351394776",
+    "slug": "osm-w-351394776",
+    "name": "Saint Nicholas Dialysis Center",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic"
+    ],
+    "lat": 14.67494,
+    "lng": 120.53544
+  },
+  {
+    "id": "osm-n-6008696186",
+    "slug": "osm-n-6008696186",
+    "name": "Salian Barangay Hall",
+    "municipality": "Abucay",
+    "category": "barangay",
+    "address": "Decena Avenue, Abucay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.71681,
+    "lng": 120.5308
+  },
+  {
+    "id": "osm-w-471714962",
+    "slug": "osm-w-471714962",
+    "name": "Samal Dialysis Center",
+    "municipality": "Samal",
+    "category": "health",
+    "address": "Samal, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic"
+    ],
+    "lat": 14.76958,
+    "lng": 120.54179
+  },
+  {
+    "id": "osm-w-472476197",
+    "slug": "osm-w-472476197",
+    "name": "Samal Municipal Police Station",
+    "municipality": "Samal",
+    "category": "gov_agency",
+    "address": "Samal, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.76834,
+    "lng": 120.54434
+  },
+  {
+    "id": "osm-n-9917540981",
+    "slug": "osm-n-9917540981",
+    "name": "San Carlos Barangay Hall",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.43679,
+    "lng": 120.48809
+  },
+  {
+    "id": "osm-w-295044907",
+    "slug": "osm-w-295044907",
+    "name": "San Isidro Barangay Hall",
+    "municipality": "Hermosa",
+    "category": "barangay",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.88473,
+    "lng": 120.52323
+  },
+  {
+    "id": "osm-w-447144853",
+    "slug": "osm-w-447144853",
+    "name": "San Isidro Barangay Hall",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles-Bagac Road, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.43361,
+    "lng": 120.48338
+  },
+  {
+    "id": "osm-w-295782519",
+    "slug": "osm-w-295782519",
+    "name": "San Rafael (Baruya) Barangay Hall",
+    "municipality": "Hermosa",
+    "category": "barangay",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.87227,
+    "lng": 120.53525
+  },
+  {
+    "id": "osm-w-794785406",
+    "slug": "osm-w-794785406",
+    "name": "San Rafael (Baruya) Health Center",
+    "municipality": "Hermosa",
+    "category": "health",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic"
+    ],
+    "lat": 14.87566,
+    "lng": 120.53297
+  },
+  {
+    "id": "osm-w-472460917",
+    "slug": "osm-w-472460917",
+    "name": "San Roque Barangay Hall",
+    "municipality": "Samal",
+    "category": "barangay",
+    "address": "Samal, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.77269,
+    "lng": 120.54311
+  },
+  {
+    "id": "osm-n-4125081494",
+    "slug": "osm-n-4125081494",
+    "name": "Sangguniang Barangay ng Batangas Ⅱ",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "Limay, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.50048,
+    "lng": 120.60015
+  },
+  {
+    "id": "osm-n-9451694946",
+    "slug": "osm-n-9451694946",
+    "name": "Sangguniang Barangay ng Lamao",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "Limay, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.51383,
+    "lng": 120.60906
+  },
+  {
+    "id": "osm-n-9398469316",
+    "slug": "osm-n-9398469316",
+    "name": "Sangguniang Barangay ng Malaya",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.453,
+    "lng": 120.4942
+  },
+  {
+    "id": "osm-n-9451574098",
+    "slug": "osm-n-9451574098",
+    "name": "Sangguniang Barangay ng San Isidro",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles-Bagac Road, Mariveles, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.43361,
+    "lng": 120.48333
+  },
+  {
+    "id": "osm-n-9451564229",
+    "slug": "osm-n-9451564229",
+    "name": "Sangguniang Barangay ng Sisiman",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Sampaguita Street, Mariveles, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.42703,
+    "lng": 120.51814
+  },
+  {
+    "id": "osm-n-13910947060",
+    "slug": "osm-n-13910947060",
+    "name": "Sangguniang Kabataan ng A. Rivera",
+    "municipality": "Hermosa",
+    "category": "barangay",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.83087,
+    "lng": 120.51165
+  },
+  {
+    "id": "osm-n-12672525948",
+    "slug": "osm-n-12672525948",
+    "name": "Sangguniang Kabataan ng Balon Anito",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles-Bagac Road, Mariveles, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.43649,
+    "lng": 120.47243
+  },
+  {
+    "id": "osm-n-13151999822",
+    "slug": "osm-n-13151999822",
+    "name": "Sangguniang Kabataan ng Balut Ⅰ",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "H. de Leon Road, Balut Ⅰ, Pilar, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.68602,
+    "lng": 120.55748
+  },
+  {
+    "id": "osm-n-13151962291",
+    "slug": "osm-n-13151962291",
+    "name": "Sangguniang Kabataan ng Balut Ⅱ",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Acacia Street, Balut Ⅱ, Pilar, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.68846,
+    "lng": 120.55987
+  },
+  {
+    "id": "osm-n-13966669402",
+    "slug": "osm-n-13966669402",
+    "name": "Sangguniang Kabataan ng Barrio Luz",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "Old National Road, Kitang 2 & Luz, Limay, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.55096,
+    "lng": 120.59685
+  },
+  {
+    "id": "osm-n-13151994533",
+    "slug": "osm-n-13151994533",
+    "name": "Sangguniang Kabataan ng Landing",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.66852,
+    "lng": 120.57022
+  },
+  {
+    "id": "osm-n-13151843994",
+    "slug": "osm-n-13151843994",
+    "name": "Sangguniang Kabataan ng Panilao",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.6701,
+    "lng": 120.54977
+  },
+  {
+    "id": "osm-n-12491939183",
+    "slug": "osm-n-12491939183",
+    "name": "Sangguniang Kabataan ng Poblacion",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.43342,
+    "lng": 120.48659
+  },
+  {
+    "id": "osm-n-13151831278",
+    "slug": "osm-n-13151831278",
+    "name": "Sangguniang Kabataan ng Santa Rosa",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.6751,
+    "lng": 120.54799
+  },
+  {
+    "id": "osm-n-13966639018",
+    "slug": "osm-n-13966639018",
+    "name": "Sangguniang Kabataan ng Townsite",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "P. Enriquez Street, Townsite, Limay, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.55951,
+    "lng": 120.59342
+  },
+  {
+    "id": "osm-n-13151965435",
+    "slug": "osm-n-13151965435",
+    "name": "Sangguniang Kabataan ng Wawa",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.67324,
+    "lng": 120.56372
+  },
+  {
+    "id": "osm-n-13966558700",
+    "slug": "osm-n-13966558700",
+    "name": "Sangguniang Kabataan ng Wawa",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "Rizal Street, Wawa, Limay, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.56055,
+    "lng": 120.59931
+  },
+  {
+    "id": "osm-n-13910947059",
+    "slug": "osm-n-13910947059",
+    "name": "Sangguniang Pambarangay ng A. Rivera",
+    "municipality": "Hermosa",
+    "category": "barangay",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.83088,
+    "lng": 120.51165
+  },
+  {
+    "id": "osm-n-9726064215",
+    "slug": "osm-n-9726064215",
+    "name": "Sangguniang Pambarangay ng Atilano Ricardo",
+    "municipality": "Bagac",
+    "category": "barangay",
+    "address": "Bagac, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.60588,
+    "lng": 120.39881
+  },
+  {
+    "id": "osm-n-11057876905",
+    "slug": "osm-n-11057876905",
+    "name": "Sangguniang Pambarangay ng Bagumbayan",
+    "municipality": "Orion",
+    "category": "barangay",
+    "address": "Orion, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.62207,
+    "lng": 120.5806
+  },
+  {
+    "id": "osm-n-4125082789",
+    "slug": "osm-n-4125082789",
+    "name": "Sangguniang Pambarangay ng Balon Anito",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles-Bagac Road, Mariveles, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.43647,
+    "lng": 120.47242
+  },
+  {
+    "id": "osm-n-11058020767",
+    "slug": "osm-n-11058020767",
+    "name": "Sangguniang Pambarangay ng Balut",
+    "municipality": "Orion",
+    "category": "barangay",
+    "address": "Orion, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.62274,
+    "lng": 120.58043
+  },
+  {
+    "id": "osm-n-13151999824",
+    "slug": "osm-n-13151999824",
+    "name": "Sangguniang Pambarangay ng Balut Ⅰ",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "H. de Leon Road, Balut Ⅰ, Pilar, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.68605,
+    "lng": 120.55746
+  },
+  {
+    "id": "osm-n-13151962294",
+    "slug": "osm-n-13151962294",
+    "name": "Sangguniang Pambarangay ng Balut Ⅱ",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Acacia Street, Balut Ⅱ, Pilar, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.68848,
+    "lng": 120.55987
+  },
+  {
+    "id": "osm-n-13966669401",
+    "slug": "osm-n-13966669401",
+    "name": "Sangguniang Pambarangay ng Barrio Luz",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "Old National Road, Kitang 2 & Luz, Limay, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.55096,
+    "lng": 120.59687
+  },
+  {
+    "id": "osm-n-10309758780",
+    "slug": "osm-n-10309758780",
+    "name": "Sangguniang Pambarangay ng Doña Francisca Barangay Hall",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "Gumamela Street, Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.68338,
+    "lng": 120.54327
+  },
+  {
+    "id": "osm-n-9748239992",
+    "slug": "osm-n-9748239992",
+    "name": "Sangguniang Pambarangay ng Landing",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.66849,
+    "lng": 120.57024
+  },
+  {
+    "id": "osm-n-13151843996",
+    "slug": "osm-n-13151843996",
+    "name": "Sangguniang Pambarangay ng Panilao",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.67012,
+    "lng": 120.54974
+  },
+  {
+    "id": "osm-n-9731370510",
+    "slug": "osm-n-9731370510",
+    "name": "Sangguniang Pambarangay ng Pantalan Bago",
+    "municipality": "Orani",
+    "category": "barangay",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.80347,
+    "lng": 120.54211
+  },
+  {
+    "id": "osm-n-12491939184",
+    "slug": "osm-n-12491939184",
+    "name": "Sangguniang Pambarangay ng Poblacion",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.4334,
+    "lng": 120.4866
+  },
+  {
+    "id": "osm-n-6068264814",
+    "slug": "osm-n-6068264814",
+    "name": "Sangguniang Pambarangay ng Puerto Rivas Ibaba",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "J. Dizon Street, Puerto Rivas Ibaba, Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.69164,
+    "lng": 120.55822
+  },
+  {
+    "id": "osm-n-6068264813",
+    "slug": "osm-n-6068264813",
+    "name": "Sangguniang Pambarangay ng Puerto Rivas Itaas",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "J. P. Rizal Street, Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.6903,
+    "lng": 120.55703
+  },
+  {
+    "id": "osm-n-9728840762",
+    "slug": "osm-n-9728840762",
+    "name": "Sangguniang Pambarangay ng San Jose",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "Sampaguita Street, Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.67578,
+    "lng": 120.5359
+  },
+  {
+    "id": "osm-n-13151831279",
+    "slug": "osm-n-13151831279",
+    "name": "Sangguniang Pambarangay ng Santa Rosa",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.67513,
+    "lng": 120.54798
+  },
+  {
+    "id": "osm-n-10309937514",
+    "slug": "osm-n-10309937514",
+    "name": "Sangguniang Pambarangay ng Tortugas",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "M. Delos Reyes Street, Balanga City, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.69164,
+    "lng": 120.56013
+  },
+  {
+    "id": "osm-n-11832440211",
+    "slug": "osm-n-11832440211",
+    "name": "Sangguniang Pambarangay ng Tucop",
+    "municipality": "Dinalupihan",
+    "category": "barangay",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.90264,
+    "lng": 120.47681
+  },
+  {
+    "id": "osm-n-13151965437",
+    "slug": "osm-n-13151965437",
+    "name": "Sangguniang Pambarangay ng Wawa",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.67327,
+    "lng": 120.56372
+  },
+  {
+    "id": "osm-n-13966563101",
+    "slug": "osm-n-13966563101",
+    "name": "Sangguniang Pambarangay ng Wawa",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "Rizal Street, Wawa, Limay, Bataan",
+    "typicalHours": "Mo-Fr 08:00-17:00",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.56056,
+    "lng": 120.59931
+  },
+  {
+    "id": "osm-n-5689266021",
+    "slug": "osm-n-5689266021",
+    "name": "Santa Rosa Barangay Disaster Risk Reduction and Management Committee",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.67511,
+    "lng": 120.54798
+  },
+  {
+    "id": "osm-n-13151831280",
+    "slug": "osm-n-13151831280",
+    "name": "Santa Rosa Local Government Unit",
+    "municipality": "Pilar",
+    "category": "gov_agency",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.67517,
+    "lng": 120.54806
+  },
+  {
+    "id": "osm-w-243258895",
+    "slug": "osm-w-243258895",
+    "name": "Santiago Barangay Hall",
+    "municipality": "Dinalupihan",
+    "category": "barangay",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.89796,
+    "lng": 120.52071
+  },
+  {
+    "id": "osm-w-867602742",
+    "slug": "osm-w-867602742",
+    "name": "Santiago Health Center",
+    "municipality": "Dinalupihan",
+    "category": "health",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "clinic",
+      "leila moreno"
+    ],
+    "lat": 14.89773,
+    "lng": 120.52056
+  },
+  {
+    "id": "osm-w-441383698",
+    "slug": "osm-w-441383698",
+    "name": "Santo Domingo Barangay Hall",
+    "municipality": "Orion",
+    "category": "barangay",
+    "address": "Orion, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.63373,
+    "lng": 120.57345
+  },
+  {
+    "id": "osm-n-1511759866",
+    "slug": "osm-n-1511759866",
+    "name": "Saulog Transit Stop Over",
+    "municipality": "Hermosa",
+    "category": "transport",
+    "address": "Hermosa, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.88815,
+    "lng": 120.52697
+  },
+  {
+    "id": "osm-n-8570303717",
+    "slug": "osm-n-8570303717",
+    "name": "Security Bank (Balanga City #1)",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.6765,
+    "lng": 120.5353
+  },
+  {
+    "id": "osm-n-4125081994",
+    "slug": "osm-n-4125081994",
+    "name": "Security Bank (P. Paterno Street)",
+    "municipality": "Balanga City",
+    "category": "bank",
+    "address": "P. Paterno Street, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "security bank",
+      "atm"
+    ],
+    "lat": 14.67882,
+    "lng": 120.54129
+  },
+  {
+    "id": "osm-n-4910657421",
+    "slug": "osm-n-4910657421",
+    "name": "Shakeys",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.68953,
+    "lng": 120.51769
+  },
+  {
+    "id": "osm-w-797214753",
+    "slug": "osm-w-797214753",
+    "name": "Sisiman Barangay Hall",
+    "municipality": "Mariveles",
+    "category": "barangay",
+    "address": "Sampaguita Street, Mariveles, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.42702,
+    "lng": 120.5182
+  },
+  {
+    "id": "osm-n-1458879296",
+    "slug": "osm-n-1458879296",
+    "name": "Skin Clinic",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Capitol Drive, Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67707,
+    "lng": 120.53585
+  },
+  {
+    "id": "osm-w-316334791",
+    "slug": "osm-w-316334791",
+    "name": "Slaughter house",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.67113,
+    "lng": 120.52818
+  },
+  {
+    "id": "osm-w-902774644",
+    "slug": "osm-w-902774644",
+    "name": "SM City Bataan",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Calero Street, Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "mall",
+      "sm supermalls"
+    ],
+    "lat": 14.68303,
+    "lng": 120.53736
+  },
+  {
+    "id": "osm-w-1076755844",
+    "slug": "osm-w-1076755844",
+    "name": "SM City Bataan Transport Terminal",
+    "municipality": "Balanga City",
+    "category": "transport",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 5:00 AM – 9:00 PM",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.68171,
+    "lng": 120.53765
+  },
+  {
+    "id": "osm-n-10218563491",
+    "slug": "osm-n-10218563491",
+    "name": "SM Supermarket",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.68233,
+    "lng": 120.53777
+  },
+  {
+    "id": "osm-n-4104075289",
+    "slug": "osm-n-4104075289",
+    "name": "Social Security System",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Rotary Avenue, Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "social security system"
+    ],
+    "lat": 14.6773,
+    "lng": 120.52786
+  },
+  {
+    "id": "osm-n-13763416300",
+    "slug": "osm-n-13763416300",
+    "name": "South Emerald Supermarket",
+    "municipality": "Hermosa",
+    "category": "retail_food",
+    "address": "Old National Road, Hermosa, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.82975,
+    "lng": 120.50893
+  },
+  {
+    "id": "osm-n-2022540214",
+    "slug": "osm-n-2022540214",
+    "name": "South Emerald Supermarket",
+    "municipality": "Orani",
+    "category": "retail_food",
+    "address": "Orani, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.78986,
+    "lng": 120.539
+  },
+  {
+    "id": "osm-n-6760862186",
+    "slug": "osm-n-6760862186",
+    "name": "Super 8",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Capitol Drive, Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.67771,
+    "lng": 120.53948
+  },
+  {
+    "id": "osm-n-11750265528",
+    "slug": "osm-n-11750265528",
+    "name": "Tabing Ilog Barangay Hall",
+    "municipality": "Samal",
+    "category": "barangay",
+    "address": "Samal, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.7709,
+    "lng": 120.54331
+  },
+  {
+    "id": "osm-w-351393058",
+    "slug": "osm-w-351393058",
+    "name": "Talisay Barangay Hall",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.68192,
+    "lng": 120.54524
+  },
+  {
+    "id": "osm-n-12290186702",
+    "slug": "osm-n-12290186702",
+    "name": "TESDA Limay",
+    "municipality": "Limay",
+    "category": "gov_agency",
+    "address": "Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.54108,
+    "lng": 120.58797
+  },
+  {
+    "id": "osm-w-312187009",
+    "slug": "osm-w-312187009",
+    "name": "TESS",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.67899,
+    "lng": 120.54206
+  },
+  {
+    "id": "osm-n-13763416318",
+    "slug": "osm-n-13763416318",
+    "name": "TGP",
+    "municipality": "Hermosa",
+    "category": "health",
+    "address": "Old National Road, Hermosa, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "the generics pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.83161,
+    "lng": 120.50775
+  },
+  {
+    "id": "osm-n-9861035409",
+    "slug": "osm-n-9861035409",
+    "name": "TGP",
+    "municipality": "Pilar",
+    "category": "health",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67009,
+    "lng": 120.55098
+  },
+  {
+    "id": "osm-n-9917345820",
+    "slug": "osm-n-9917345820",
+    "name": "TGP",
+    "municipality": "Mariveles",
+    "category": "health",
+    "address": "Mariveles, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.45763,
+    "lng": 120.5626
+  },
+  {
+    "id": "osm-n-9844543518",
+    "slug": "osm-n-9844543518",
+    "name": "TGP (Balanga City #1)",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67501,
+    "lng": 120.53377
+  },
+  {
+    "id": "osm-n-9844620506",
+    "slug": "osm-n-9844620506",
+    "name": "TGP (Balanga City #2)",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "the generics pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.68029,
+    "lng": 120.54183
+  },
+  {
+    "id": "osm-n-9860860103",
+    "slug": "osm-n-9860860103",
+    "name": "TGP (Balanga City #3)",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67296,
+    "lng": 120.52328
+  },
+  {
+    "id": "osm-n-13764196949",
+    "slug": "osm-n-13764196949",
+    "name": "TGP (Morong #1)",
+    "municipality": "Morong",
+    "category": "health",
+    "address": "Morong, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "the generics pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67911,
+    "lng": 120.26583
+  },
+  {
+    "id": "osm-n-13764196994",
+    "slug": "osm-n-13764196994",
+    "name": "TGP (Morong #2)",
+    "municipality": "Morong",
+    "category": "health",
+    "address": "Morong, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "the generics pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67996,
+    "lng": 120.26877
+  },
+  {
+    "id": "osm-n-13966639019",
+    "slug": "osm-n-13966639019",
+    "name": "Townsite Barangay Disaster Risk Reduction and Management Committee",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "P. Enriquez Street, Townsite, Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.55952,
+    "lng": 120.59342
+  },
+  {
+    "id": "osm-n-13966639021",
+    "slug": "osm-n-13966639021",
+    "name": "Townsite Local Government Unit",
+    "municipality": "Limay",
+    "category": "gov_agency",
+    "address": "P. Enriquez Street, Townsite, Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.55957,
+    "lng": 120.59344
+  },
+  {
+    "id": "osm-n-9865263724",
+    "slug": "osm-n-9865263724",
+    "name": "Tugatog Barangay Hall",
+    "municipality": "Orani",
+    "category": "barangay",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.80145,
+    "lng": 120.52858
+  },
+  {
+    "id": "osm-n-9168694803",
+    "slug": "osm-n-9168694803",
+    "name": "Tuyo Barangay Hall",
+    "municipality": "Balanga City",
+    "category": "barangay",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "townhall",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.69469,
+    "lng": 120.53768
+  },
+  {
+    "id": "osm-n-1367393023",
+    "slug": "osm-n-1367393023",
+    "name": "Tuyo Community Police",
+    "municipality": "Balanga City",
+    "category": "gov_agency",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "police",
+      "pnp"
+    ],
+    "lat": 14.69581,
+    "lng": 120.53833
+  },
+  {
+    "id": "osm-w-108871849",
+    "slug": "osm-w-108871849",
+    "name": "Vercon's Supermarket",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.67958,
+    "lng": 120.54201
+  },
+  {
+    "id": "osm-n-12289927401",
+    "slug": "osm-n-12289927401",
+    "name": "Vergara Supermarket",
+    "municipality": "Limay",
+    "category": "retail_food",
+    "address": "Limay, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.56394,
+    "lng": 120.59336
+  },
+  {
+    "id": "osm-w-108945941",
+    "slug": "osm-w-108945941",
+    "name": "Vergara Supermarket",
+    "municipality": "Dinalupihan",
+    "category": "retail_food",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "supermarket"
+    ],
+    "lat": 14.86651,
+    "lng": 120.46648
+  },
+  {
+    "id": "osm-w-109035595",
+    "slug": "osm-w-109035595",
+    "name": "Victory Liner",
+    "municipality": "Balanga City",
+    "category": "transport",
+    "address": "Don Manuel Banzon Avenue, Balanga City, Bataan",
+    "typicalHours": "Mo-Su 03:00-22:00",
+    "tags": [
+      "bus station",
+      "terminal",
+      "commute"
+    ],
+    "lat": 14.6851,
+    "lng": 120.53912
+  },
+  {
+    "id": "osm-w-191668198",
+    "slug": "osm-w-191668198",
+    "name": "Village Bank",
+    "municipality": "Orani",
+    "category": "bank",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.80204,
+    "lng": 120.53618
+  },
+  {
+    "id": "osm-w-476023728",
+    "slug": "osm-w-476023728",
+    "name": "Village Savings Bank",
+    "municipality": "Orion",
+    "category": "bank",
+    "address": "Orion, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.62174,
+    "lng": 120.57721
+  },
+  {
+    "id": "osm-w-830769838",
+    "slug": "osm-w-830769838",
+    "name": "WalterMart",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Roman Superhighway, Balanga City, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "mall"
+    ],
+    "lat": 14.67146,
+    "lng": 120.52316
+  },
+  {
+    "id": "osm-n-10805478775",
+    "slug": "osm-n-10805478775",
+    "name": "Watsons",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "watsons",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.68258,
+    "lng": 120.53694
+  },
+  {
+    "id": "osm-n-12756959530",
+    "slug": "osm-n-12756959530",
+    "name": "Watsons",
+    "municipality": "Dinalupihan",
+    "category": "health",
+    "address": "JASA, Dinalupihan, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "watsons",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.86772,
+    "lng": 120.46195
+  },
+  {
+    "id": "osm-n-13763130708",
+    "slug": "osm-n-13763130708",
+    "name": "Watsons",
+    "municipality": "Orani",
+    "category": "health",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "watsons",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.80083,
+    "lng": 120.53639
+  },
+  {
+    "id": "osm-n-13151965436",
+    "slug": "osm-n-13151965436",
+    "name": "Wawa Barangay Disaster Risk Reduction and Management Committee",
+    "municipality": "Pilar",
+    "category": "barangay",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.67325,
+    "lng": 120.56372
+  },
+  {
+    "id": "osm-n-13966563102",
+    "slug": "osm-n-13966563102",
+    "name": "Wawa Barangay Disaster Risk Reduction and Management Committee",
+    "municipality": "Limay",
+    "category": "barangay",
+    "address": "Rizal Street, Wawa, Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government",
+      "barangay",
+      "brgy"
+    ],
+    "lat": 14.5606,
+    "lng": 120.59932
+  },
+  {
+    "id": "osm-n-12290186501",
+    "slug": "osm-n-12290186501",
+    "name": "Wawa Local Government Unit",
+    "municipality": "Limay",
+    "category": "gov_agency",
+    "address": "Rizal Street, Wawa, Limay, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.56062,
+    "lng": 120.59925
+  },
+  {
+    "id": "osm-n-13151965438",
+    "slug": "osm-n-13151965438",
+    "name": "Wawa Local Government Unit",
+    "municipality": "Pilar",
+    "category": "gov_agency",
+    "address": "Pilar, Bataan",
+    "typicalHours": "Mon–Fri 8:00 AM – 5:00 PM",
+    "tags": [
+      "government"
+    ],
+    "lat": 14.6732,
+    "lng": 120.56373
+  },
+  {
+    "id": "osm-n-13253926988",
+    "slug": "osm-n-13253926988",
+    "name": "We Care Drug",
+    "municipality": "Mariveles",
+    "category": "health",
+    "address": "Lakandula Street, Mariveles, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.43472,
+    "lng": 120.48713
+  },
+  {
+    "id": "osm-n-13763130702",
+    "slug": "osm-n-13763130702",
+    "name": "We Care Drug",
+    "municipality": "Orani",
+    "category": "health",
+    "address": "Orani, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.80104,
+    "lng": 120.53645
+  },
+  {
+    "id": "osm-n-9887759330",
+    "slug": "osm-n-9887759330",
+    "name": "We Care Drug",
+    "municipality": "Orion",
+    "category": "health",
+    "address": "Orion, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.62237,
+    "lng": 120.57674
+  },
+  {
+    "id": "osm-n-9844543519",
+    "slug": "osm-n-9844543519",
+    "name": "We Care Drug (Balanga City #1)",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67501,
+    "lng": 120.53386
+  },
+  {
+    "id": "osm-n-9844570002",
+    "slug": "osm-n-9844570002",
+    "name": "We Care Drug (Balanga City #2)",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67864,
+    "lng": 120.54115
+  },
+  {
+    "id": "osm-n-9844680957",
+    "slug": "osm-n-9844680957",
+    "name": "We Care Drug (Balanga City #3)",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.68057,
+    "lng": 120.54166
+  },
+  {
+    "id": "osm-n-9861014932",
+    "slug": "osm-n-9861014932",
+    "name": "We Care Drug (Balanga City #4)",
+    "municipality": "Balanga City",
+    "category": "health",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "Mon–Sat 8:00 AM – 5:00 PM",
+    "tags": [
+      "pharmacy",
+      "drugstore",
+      "medicine"
+    ],
+    "lat": 14.67476,
+    "lng": 120.54629
+  },
+  {
+    "id": "osm-n-2598598950",
+    "slug": "osm-n-2598598950",
+    "name": "Wooden Kitchenette",
+    "municipality": "Dinalupihan",
+    "category": "retail_food",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Daily 8:00 AM – 9:00 PM",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.86806,
+    "lng": 120.46136
+  },
+  {
+    "id": "osm-n-9844622928",
+    "slug": "osm-n-9844622928",
+    "name": "YKCAMSFood to Go",
+    "municipality": "Balanga City",
+    "category": "retail_food",
+    "address": "Balanga City, Bataan",
+    "typicalHours": "24/7",
+    "tags": [
+      "fast food"
+    ],
+    "lat": 14.67813,
+    "lng": 120.54285
+  },
+  {
+    "id": "osm-w-329609973",
+    "slug": "osm-w-329609973",
+    "name": "Zambank",
+    "municipality": "Dinalupihan",
+    "category": "bank",
+    "address": "Dinalupihan, Bataan",
+    "typicalHours": "Mon–Fri 9:00 AM – 3:00 PM",
+    "tags": [
+      "bank",
+      "atm"
+    ],
+    "lat": 14.86791,
+    "lng": 120.46288
+  }
+]

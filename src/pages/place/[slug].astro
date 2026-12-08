@@ -2,7 +2,11 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { PlaceDetailView } from '@/components/PlaceDetailView';
 import { getPlaceSnapshotBySlug } from '@/domain/store';
-import { OPERATIONAL_BLOCKER_LABELS, QUEUE_STATUS_META } from '@/domain/types';
+import {
+  OPERATIONAL_BLOCKER_LABELS,
+  QUEUE_STATUS_META,
+  type PlaceCategory,
+} from '@/domain/types';
 
 const slug = Astro.params.slug || '';
 const nowMs = Date.now();
@@ -36,12 +40,18 @@ if (placeSnapshot.latestNote) {
 }
 const description = descriptionParts.join(' ');
 
-const schemaType =
-  placeSnapshot.place.category === 'health'
-    ? 'MedicalClinic'
-    : placeSnapshot.place.category === 'popup'
-      ? 'Event'
-      : 'GovernmentOffice';
+const SCHEMA_TYPE_BY_CATEGORY: Record<PlaceCategory, string> = {
+  health: 'MedicalClinic',
+  gov_agency: 'GovernmentOffice',
+  city_municipal: 'GovernmentOffice',
+  barangay: 'GovernmentOffice',
+  popup: 'Event',
+  bank: 'BankOrCreditUnion',
+  retail_food: 'LocalBusiness',
+  transport: 'BusStation',
+};
+
+const schemaType = SCHEMA_TYPE_BY_CATEGORY[placeSnapshot.place.category];
 
 const jsonLd: Record<string, unknown> = {
   '@context': 'https://schema.org',

@@ -5,6 +5,8 @@ export const REPORT_COOLDOWN_MS = 30 * 60 * 1000;
 export const SUBNET_BURST_WINDOW_MS = 10 * 60 * 1000;
 export const DAILY_PLACE_CREATION_LIMIT = 2;
 export const DAILY_SUBNET_PLACE_CREATION_LIMIT = 5;
+export const DAILY_OSM_PROMOTION_LIMIT = 5;
+export const DAILY_SUBNET_OSM_PROMOTION_LIMIT = 15;
 export const MIN_REPORT_WEIGHT = 0.25;
 export const MAX_REPORT_WEIGHT = 1.0;
 export const MAX_AGENT_REPORT_WEIGHT = 0.75;
@@ -228,6 +230,41 @@ export function checkDailyPlaceCreationCap(
   if (
     createdByDeviceToday >= DAILY_PLACE_CREATION_LIMIT ||
     createdBySubnetToday >= DAILY_SUBNET_PLACE_CREATION_LIMIT
+  ) {
+    return { allowed: false, remainingToday: 0 };
+  }
+
+  return { allowed: true };
+}
+
+export function checkDailyOsmPromotionCap(
+  existingPlaces: readonly Place[],
+  deviceHash: string,
+  nowMs: number,
+  subnetHash?: string,
+): { allowed: true } | { allowed: false; remainingToday: 0 } {
+  const todayKey = getUtcDayKey(nowMs);
+  let promotedByDeviceToday = 0;
+  let promotedBySubnetToday = 0;
+
+  for (const place of existingPlaces) {
+    if (
+      place.source !== "osm" ||
+      getUtcDayKey(place.createdAtMs) !== todayKey
+    ) {
+      continue;
+    }
+    if (place.createdByHash === deviceHash) {
+      promotedByDeviceToday += 1;
+    }
+    if (subnetHash && place.createdBySubnetHash === subnetHash) {
+      promotedBySubnetToday += 1;
+    }
+  }
+
+  if (
+    promotedByDeviceToday >= DAILY_OSM_PROMOTION_LIMIT ||
+    promotedBySubnetToday >= DAILY_SUBNET_OSM_PROMOTION_LIMIT
   ) {
     return { allowed: false, remainingToday: 0 };
   }

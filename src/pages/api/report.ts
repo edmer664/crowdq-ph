@@ -90,7 +90,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       extractClientIp(request, clientAddress),
     );
     if (!result.ok) {
-      const status = result.code === "COOLDOWN" ? 429 : 404;
+      const status =
+        result.code === "COOLDOWN" || result.code === "DAILY_LIMIT" ? 429 : 404;
       return new Response(JSON.stringify(result), {
         status,
         headers: {

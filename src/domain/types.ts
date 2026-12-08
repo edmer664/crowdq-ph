@@ -23,16 +23,22 @@ export const PLACE_CATEGORIES = [
   "city_municipal",
   "barangay",
   "popup",
+  "bank",
+  "retail_food",
+  "transport",
 ] as const;
 
 export type PlaceCategory = (typeof PLACE_CATEGORIES)[number];
 
 export const PLACE_CATEGORY_LABELS: Record<PlaceCategory, string> = {
-  health: "Health & Clinics",
+  health: "Health & Pharmacies",
   gov_agency: "Gov Agencies",
   city_municipal: "City & Municipal",
   barangay: "Barangay Halls",
   popup: "Pop-Up & Releases",
+  bank: "Banks & ATMs",
+  retail_food: "Groceries & Food",
+  transport: "Transport Hubs",
 };
 
 export const QUEUE_STATUSES = ["short", "moderate", "long", "cutoff"] as const;
@@ -105,7 +111,7 @@ export interface PublicPlace {
   tags: string[];
   lat?: number;
   lng?: number;
-  source: "seeded" | "community";
+  source: "seeded" | "community" | "osm";
   isVerified?: boolean;
   createdAtMs: number;
 }

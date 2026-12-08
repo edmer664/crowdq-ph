@@ -10,7 +10,7 @@ export const GET: APIRoute = async ({ url }) => {
   const lines: string[] = [
     "# CrowdQ PH",
     "",
-    "> Real-time crowdsourced queue lengths and service availability board for Bataan, Philippines (hospitals, animal bite clinics, NBI, police clearance, SSS, LTO, PSA, municipal/barangay halls, and pop-up releases).",
+    "> Real-time crowdsourced queue lengths and service availability board for Bataan, Philippines (hospitals, clinics, pharmacies, NBI, police clearance, SSS, LTO, PSA, municipal/barangay halls, banks, groceries, transport hubs, and pop-up releases).",
     "",
     `Updated: ${new Date(snapshot.generatedAtMs).toISOString()}`,
     `Active reports (last 90m): ${snapshot.totalActiveReports}`,
@@ -19,6 +19,7 @@ export const GET: APIRoute = async ({ url }) => {
     "## Machine-Readable Endpoints",
     `- Full live directory (plain text): ${origin}/llms-full.txt`,
     `- JSON board snapshot: ${origin}/api/snapshot`,
+    `- Nearby OpenStreetMap Bataan catalog: ${origin}/api/nearby`,
     `- MCP discovery manifest: ${origin}/.well-known/mcp.json`,
     `- MCP Streamable HTTP endpoint (JSON-RPC 2.0): ${origin}/api/mcp`,
     "",
