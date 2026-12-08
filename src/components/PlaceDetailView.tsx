@@ -227,11 +227,9 @@ export function PlaceDetailView({
             )}
           </section>
 
-          <section className="detail-info-grid" aria-label="Location details">
-            <div className="info-tile">
-              <span className="info-tile-icon" aria-hidden="true">
-                <MapPin size={15} />
-              </span>
+          <section className="detail-info-card" aria-label="Location details">
+            <div className="detail-info-cell">
+              <MapPin size={15} className="info-cell-icon" aria-hidden="true" />
               <div>
                 <div className="meta-label">Address / Landmark</div>
                 <div className="meta-value">
@@ -240,20 +238,16 @@ export function PlaceDetailView({
               </div>
             </div>
 
-            <div className="info-tile">
-              <span className="info-tile-icon" aria-hidden="true">
-                <Clock size={15} />
-              </span>
+            <div className="detail-info-cell">
+              <Clock size={15} className="info-cell-icon" aria-hidden="true" />
               <div>
                 <div className="meta-label">Typical Hours</div>
                 <div className="meta-value">{place.typicalHours}</div>
               </div>
             </div>
 
-            <div className="info-tile">
-              <span className="info-tile-icon" aria-hidden="true">
-                <Flame size={15} />
-              </span>
+            <div className="detail-info-cell">
+              <Flame size={15} className="info-cell-icon" aria-hidden="true" />
               <div>
                 <div className="meta-label">Usual Peak Window</div>
                 <div className="meta-value">{place.typicalPeak}</div>
@@ -261,10 +255,8 @@ export function PlaceDetailView({
             </div>
 
             {place.notes && (
-              <div className="info-tile">
-                <span className="info-tile-icon" aria-hidden="true">
-                  <Info size={15} />
-                </span>
+              <div className="detail-info-cell">
+                <Info size={15} className="info-cell-icon" aria-hidden="true" />
                 <div>
                   <div className="meta-label">Helpful Reminder</div>
                   <div className="meta-value">{place.notes}</div>

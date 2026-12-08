@@ -1,12 +1,5 @@
 ---
-import {
-  ArrowRight,
-  Clock,
-  Compass,
-  ShieldAlert,
-  Smartphone,
-  Zap,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import {
   BlockerChip,
@@ -62,6 +55,25 @@ const jsonLd = {
     'query-input': 'required name=search_term_string',
   },
 };
+
+const principles = [
+  {
+    title: 'Spot cut-offs before commuting',
+    body: 'See live advisories like No stock, System offline, Staff out, or Cut-off before spending fare and hours on a closed counter.',
+  },
+  {
+    title: 'Two taps from the line, no login',
+    body: 'No accounts, passwords, or modal forms. Open any row, tap Short, Moderate, Long, or Cut-off, and help everyone behind you.',
+  },
+  {
+    title: 'Freshness enforced every 90 minutes',
+    body: 'Stale reports expire automatically after 90 minutes. Newer updates carry more weight and conflicting reports show a mixed flag.',
+  },
+  {
+    title: 'Lightweight for mobile data',
+    body: 'Zero heavy map tiles, installable offline shell, on-device GPS sorting, and one-tap Google Maps directions when you head out.',
+  },
+];
 
 const workflowSteps = [
   {
@@ -133,20 +145,13 @@ const workflowSteps = [
             <a href="#how-it-works" class="btn btn-lg">How it works</a>
           </div>
 
-          <dl class="landing-metrics">
-            <div class="landing-metric">
-              <dt>Listed locations</dt>
-              <dd class="num">{coverage.totalPlaces}</dd>
-            </div>
-            <div class="landing-metric">
-              <dt>Bataan towns</dt>
-              <dd class="num">{coverage.coveredMunicipalities}</dd>
-            </div>
-            <div class="landing-metric">
-              <dt>Auto-expiry</dt>
-              <dd class="num">90m</dd>
-            </div>
-          </dl>
+          <div class="hero-fact-strip num">
+            <span><strong>{coverage.totalPlaces}</strong> locations</span>
+            <span class="sep">·</span>
+            <span><strong>{coverage.coveredMunicipalities}</strong> Bataan towns</span>
+            <span class="sep">·</span>
+            <span><strong>90m</strong> auto-expiry</span>
+          </div>
         </div>
 
         <aside
@@ -225,59 +230,15 @@ const workflowSteps = [
           </div>
         </div>
 
-        <div class="bento-grid-2">
-          <div class="feature-card">
-            <span class="feature-icon-tile" aria-hidden="true">
-              <ShieldAlert size={18} />
-            </span>
-            <div>
-              <h3 class="feature-title">Spot cut-offs before commuting</h3>
-              <p class="feature-text">
-                See live advisories like No stock, System offline, Staff out, or
-                Cut-off before spending fare and hours on a closed counter.
-              </p>
-            </div>
-          </div>
-
-          <div class="feature-card">
-            <span class="feature-icon-tile" aria-hidden="true">
-              <Zap size={18} />
-            </span>
-            <div>
-              <h3 class="feature-title">Two taps from the line, no login</h3>
-              <p class="feature-text">
-                No accounts, passwords, or modal forms. Open any row, tap Short,
-                Moderate, Long, or Cut-off, and help everyone behind you.
-              </p>
-            </div>
-          </div>
-
-          <div class="feature-card">
-            <span class="feature-icon-tile" aria-hidden="true">
-              <Clock size={18} />
-            </span>
-            <div>
-              <h3 class="feature-title">Freshness enforced every 90 minutes</h3>
-              <p class="feature-text">
-                Stale reports expire automatically after 90 minutes. Newer
-                updates carry more weight and conflicting reports show a mixed
-                flag.
-              </p>
-            </div>
-          </div>
-
-          <div class="feature-card">
-            <span class="feature-icon-tile" aria-hidden="true">
-              <Smartphone size={18} />
-            </span>
-            <div>
-              <h3 class="feature-title">Lightweight for mobile data</h3>
-              <p class="feature-text">
-                Zero heavy map tiles, installable offline shell, on-device GPS
-                sorting, and one-tap Google Maps directions when you head out.
-              </p>
-            </div>
-          </div>
+        <div class="principle-grid">
+          {
+            principles.map((item) => (
+              <div class="principle-item">
+                <h3 class="principle-title">{item.title}</h3>
+                <p class="principle-text">{item.body}</p>
+              </div>
+            ))
+          }
         </div>
       </section>
 
@@ -291,12 +252,12 @@ const workflowSteps = [
           <span class="section-head-note">No account required</span>
         </div>
 
-        <ol class="workflow-grid">
+        <ol class="workflow-strip">
           {
             workflowSteps.map((item) => (
-              <li class="workflow-card">
+              <li class="workflow-step">
                 <div class="workflow-step-head">
-                  <span class="workflow-step-badge num">{item.step}</span>
+                  <span class="workflow-step-num num">{item.step}.</span>
                   <h3 class="workflow-step-title">{item.title}</h3>
                 </div>
                 <p class="workflow-step-body">{item.body}</p>
@@ -305,15 +266,15 @@ const workflowSteps = [
           }
         </ol>
 
-        <div class="signal-reference-card">
-          <div>
+        <div class="signal-legend">
+          <div class="signal-legend-col">
             <h3 class="signal-ref-title">Queue status signals</h3>
-            <div class="signal-ref-grid">
+            <div class="signal-ref-list">
               {
                 QUEUE_STATUSES.map((status) => {
                   const meta = QUEUE_STATUS_META[status];
                   return (
-                    <div class="signal-ref-item">
+                    <div class="signal-ref-row">
                       <StatusPill status={status} showMeter />
                       <span class="signal-ref-desc">{meta.description}</span>
                     </div>
@@ -323,7 +284,7 @@ const workflowSteps = [
             </div>
           </div>
 
-          <div>
+          <div class="signal-legend-col">
             <h3 class="signal-ref-title">Operational advisories</h3>
             <div class="advisory-ref-list">
               {
@@ -371,7 +332,7 @@ const workflowSteps = [
                         {row.examples.join(' · ')}
                       </span>
                     </div>
-                    <span class="coverage-count-pill num">{row.count}</span>
+                    <span class="coverage-count num">{row.count}</span>
                   </a>
                 ))
               }
@@ -391,7 +352,7 @@ const workflowSteps = [
                     class="town-ledger-link"
                   >
                     <span class="town-ledger-name">{row.municipality}</span>
-                    <span class="coverage-count-pill num">{row.count}</span>
+                    <span class="coverage-count num">{row.count}</span>
                   </a>
                 ))
               }
@@ -417,16 +378,9 @@ const workflowSteps = [
               tools.
             </p>
             <div class="open-endpoints">
-              <a href="/llms.txt" class="btn btn-sm">
-                <Compass size={13} aria-hidden="true" />
-                <span>AI Index (llms.txt)</span>
-              </a>
-              <a href="/.well-known/mcp.json" class="btn btn-sm">
-                <span>MCP Manifest</span>
-              </a>
-              <a href="/api/snapshot" class="btn btn-sm">
-                <span>JSON Snapshot</span>
-              </a>
+              <a href="/llms.txt" class="text-link-accent">AI Index (llms.txt)</a>
+              <a href="/.well-known/mcp.json" class="text-link-accent">MCP Manifest</a>
+              <a href="/api/snapshot" class="text-link-accent">JSON Snapshot</a>
             </div>
           </div>
 
@@ -481,22 +435,22 @@ const workflowSteps = [
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="landing-closing-card">
-          <div>
-            <h2 class="landing-closing-title">
-              Heading out for an errand today?
-            </h2>
-            <p class="landing-closing-copy">
-              Check the queue in seconds, or post a quick update from the line
-              to help the next neighbor in Bataan.
-            </p>
-          </div>
-          <a href="/board" class="btn btn-primary btn-lg">
-            <span>Open Live Board</span>
-            <ArrowRight size={15} aria-hidden="true" />
-          </a>
+      <section class="landing-closing" aria-label="Open live queue board">
+        <div>
+          <h2 class="landing-closing-title">
+            Heading out for an errand today?
+          </h2>
+          <p class="landing-closing-copy">
+            Check the queue in seconds, or post a quick update from the line to
+            help the next neighbor in Bataan.
+          </p>
         </div>
+        <a href="/board" class="btn btn-primary btn-lg">
+          <span>Open Live Board</span>
+          <ArrowRight size={15} aria-hidden="true" />
+        </a>
       </section>
     </main>
 

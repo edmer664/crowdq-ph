@@ -163,7 +163,7 @@ export function AddPlaceModal({
         <div className="modal-header">
           <div className="modal-title-group">
             <span
-              className="cat-badge cat-badge-sm cat-tone-health"
+              className="cat-badge cat-badge-sm cat-tone-neutral"
               aria-hidden="true"
             >
               <MapPinPlus size={14} strokeWidth={2} />

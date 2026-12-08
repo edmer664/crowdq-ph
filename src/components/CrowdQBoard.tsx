@@ -488,7 +488,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
             <div className="row-actions-inline">
               <button
                 type="button"
-                className="row-action-btn"
+                className="row-action-link"
                 aria-expanded={isExpanded}
                 onClick={() =>
                   setExpandedPlaceId((current) =>
@@ -503,7 +503,7 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
                 href={buildDirectionsUrl(item.place)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="row-action-btn row-action-btn-muted"
+                className="row-action-link row-action-link-muted"
               >
                 <Navigation size={12} />
                 <span>Directions</span>
@@ -586,12 +586,12 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
       <div className="page-shell">
         <main id="main-content">
           <section
-            className="board-controls-card"
+            className="board-controls"
             aria-label="Search queues in Bataan"
           >
             <div className="board-header-row">
               <h1 className="board-heading">Bataan Live Queue Board</h1>
-              <span className="board-pulse-badge num">
+              <span className="board-meta-line num">
                 <span
                   className={`pulse-dot ${totalLiveCount === 0 ? "pulse-dot-idle" : ""}`}
                   aria-hidden="true"

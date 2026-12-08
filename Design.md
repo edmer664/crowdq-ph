@@ -66,7 +66,7 @@ The CrowdQ PH brand mark is a 1-bit architectural monogram (**Counter-Stub Q**) 
 
 ## Visual Cue System
 
-- **Category Icon Tiles (`src/components/visual-cues.tsx`)**: Every place category renders a soft-tinted rounded icon tile (`HeartPulse`, `Landmark`, `Building2`, `Users`, `Megaphone`, `CreditCard`, `ShoppingBag`, `Bus`) using non-purple, accessible pastel tints so residents identify place types at a glance.
+- **Category Icon Tiles (`src/components/visual-cues.tsx`)**: Every place category renders a calm neutral icon tile (`#F1F5F9` surface, `#52525B` icon) using distinct vector glyphs (`HeartPulse`, `Landmark`, `Building2`, `Users`, `Megaphone`, `CreditCard`, `ShoppingBag`, `Bus`) so color stays reserved exclusively for semantic queue signals and the Civic Teal primary accent.
 - **Status Pills & 3-Bar Wait Meter**: Every queue status renders a pill badge combining a semantic icon, concise label, and a 3-bar fill meter (`1` for Short, `2` for Moderate, `3` for Long).
 - **Operational Advisory Chips**: Every blocker displays a dedicated icon (`UserX`, `Clock`, `WifiOff`, `PackageX`, `UtensilsCrossed`) in a compact pill chip.
 
@@ -80,7 +80,8 @@ The CrowdQ PH brand mark is a 1-bit architectural monogram (**Counter-Stub Q**) 
 ## Standard UI/UX & Accessibility Rules
 
 - Sticky `56px` navigation header with `1px solid #E5E7EB` hairline and skip-to-content link
-- Grouped white list cards (`14px` radius) with subtle internal row dividers (`#EEF0F4`) and 3-column scannable row layout (`[Category Icon] [Identity & Actions] [Status Pill & Time]`)
+- Flat editorial landing sections and hairline-divided metadata panels — zero nested cards, zero hero-metric boxes, and zero repetitive icon-plus-text card grids
+- Underline category tabs on `/board` with unboxed search/filter controls above grouped white list cards (`14px` radius, `#EEF0F4` row dividers)
 - Inline 2-tap reporting shelf directly beneath any row with icon-backed status tiles and advisory toggles
 - Universal intent search with clear (`X`) button, optional status filter chips, client-side GPS proximity, and saved town anchor
 - Outbound Google Maps directions link per location (zero heavy map tiles)

@@ -6,7 +6,7 @@ CrowdQ PH is a real-time, crowdsourced queue and service availability board for 
 
 ### 1. Live Queue Board & Universal Discovery
 
-- **Landing page & live preview (`/`)**: Soft minimalist landing page with sticky navigation, live server-rendered Bataan board preview with category icons and status pills, 4-card bento overview, 3-step workflow, visual queue signal and advisory reference, province-wide category/municipality coverage cards, and Counter-Stub Q brand specimen; redirects legacy `/?q=...` queries to `/board?q=...`.
+- **Landing page & live preview (`/`)**: Soft minimalist landing page with sticky navigation, live server-rendered Bataan board preview with category icons and status pills, flat hairline-divided feature principles and 3-step workflow, unified signal and advisory legend, province-wide category/municipality coverage cards, and Counter-Stub Q brand specimen; redirects legacy `/?q=...` queries to `/board?q=...`.
 - **Board view (`/board`)**: Compact card-grouped live queue board grouped into **Live Now** (places with reports in the last 90 minutes) and **Bataan Locations** (remaining directory), supporting `?q=`, `?town=`, and `?category=` deep links, quick queue-status filter chips, and search clear control.
 - **Universal intent search**: Matches queries across place name, municipality, address, category label, service tags (e.g., `rabies`, `nbi`, `police clearance`, `sss`, `ayuda`), and latest crowd note.
 - **Location & town filtering**:

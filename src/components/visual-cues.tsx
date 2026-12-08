@@ -39,14 +39,14 @@ export const CATEGORY_ICON_MAP: Record<PlaceCategory, LucideIcon> = {
 };
 
 export const CATEGORY_TONE_CLASS: Record<PlaceCategory, string> = {
-  health: "cat-tone-health",
-  gov_agency: "cat-tone-gov",
-  city_municipal: "cat-tone-municipal",
-  barangay: "cat-tone-barangay",
-  popup: "cat-tone-popup",
-  bank: "cat-tone-bank",
-  retail_food: "cat-tone-retail",
-  transport: "cat-tone-transport",
+  health: "cat-tone-neutral",
+  gov_agency: "cat-tone-neutral",
+  city_municipal: "cat-tone-neutral",
+  barangay: "cat-tone-neutral",
+  popup: "cat-tone-neutral",
+  bank: "cat-tone-neutral",
+  retail_food: "cat-tone-neutral",
+  transport: "cat-tone-neutral",
 };
 
 export const STATUS_ICON_MAP: Record<ResolvedQueueStatus, LucideIcon> = {
@@ -87,7 +87,7 @@ export function CategoryIconBadge({
       className={`cat-badge cat-badge-${size} ${CATEGORY_TONE_CLASS[category]}`}
       aria-hidden="true"
     >
-      <Icon size={iconPx} strokeWidth={2} />
+      <Icon size={iconPx} strokeWidth={1.9} />
     </span>
   );
 }
