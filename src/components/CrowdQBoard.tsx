@@ -35,6 +35,7 @@ import {
 } from "@/domain/types";
 import { AddPlaceModal } from "./AddPlaceModal";
 import { InlineReportShelf } from "./InlineReportShelf";
+import { PeakHoursSparkline } from "./PeakHoursChart";
 import { formatRelativeTime } from "./client-utils";
 import {
   BlockerChip,
@@ -503,11 +504,19 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
           </div>
         </div>
 
+        {item.activeReportCount === 0 &&
+          item.peakHours &&
+          item.peakHours.totalSampleCount > 0 && (
+            <PeakHoursSparkline peakHours={item.peakHours} nowMs={nowMs} />
+          )}
+
         <div className="place-card-foot">
           <span className="signal-time num">
             {item.activeReportCount > 0
               ? `Updated ${formatRelativeTime(item.lastReportedAtMs, nowMs)} · ${item.activeReportCount} report${item.activeReportCount === 1 ? "" : "s"}`
-              : "No updates in 90m"}
+              : item.peakHours && item.peakHours.totalSampleCount > 0
+                ? "No live updates in 90m"
+                : "No updates in 90m · No past data yet"}
           </span>
 
           <div className="place-card-actions">

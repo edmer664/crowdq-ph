@@ -2,6 +2,7 @@ import { z } from "zod";
 import { aggregatePlaceSnapshot } from "./consensus";
 import { buildDirectionsUrl, formatDistanceKm, haversineKm } from "./geo";
 import { BATAAN_OSM_CATALOG } from "./osm-catalog";
+import { DAY_OF_WEEK_FULL_LABELS, formatHourLabel } from "./peak-hours";
 import {
   getBoardSnapshot,
   getPlaceSnapshotBySlug,
@@ -327,6 +328,42 @@ export async function handleMcpRequest(
         };
       }
 
+      const peakHoursSummary =
+        found.peakHours && found.peakHours.totalSampleCount > 0
+          ? {
+              totalSampleCount: found.peakHours.totalSampleCount,
+              windowDays: found.peakHours.windowDays,
+              busiestHour: found.peakHours.busiestHour
+                ? {
+                    hourLabel: formatHourLabel(
+                      found.peakHours.busiestHour.hour,
+                    ),
+                    typicalStatus: found.peakHours.busiestHour.typicalStatus,
+                    sampleCount: found.peakHours.busiestHour.sampleCount,
+                  }
+                : null,
+              currentTimeInsight:
+                found.peakHours.currentSlotInsight.scope === "none"
+                  ? "No past data available yet for this time of day."
+                  : {
+                      scope: found.peakHours.currentSlotInsight.scope,
+                      day: DAY_OF_WEEK_FULL_LABELS[
+                        found.peakHours.currentSlotInsight.dayOfWeek
+                      ],
+                      hourLabel: formatHourLabel(
+                        found.peakHours.currentSlotInsight.hour,
+                      ),
+                      typicalStatus:
+                        found.peakHours.currentSlotInsight.typicalStatus,
+                      sampleCount:
+                        found.peakHours.currentSlotInsight.sampleCount,
+                    },
+            }
+          : {
+              totalSampleCount: 0,
+              note: "No peak hours data available yet.",
+            };
+
       return {
         jsonrpc: "2.0",
         id,
@@ -349,6 +386,7 @@ export async function handleMcpRequest(
                     (b) => OPERATIONAL_BLOCKER_LABELS[b],
                   ),
                   recentReports: found.recentReports,
+                  peakHours: peakHoursSummary,
                   url: `${origin}/place/${found.place.slug}`,
                   directionsUrl: buildDirectionsUrl(found.place),
                 },

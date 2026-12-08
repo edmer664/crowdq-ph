@@ -35,10 +35,11 @@ CrowdQ PH is a real-time, crowdsourced queue and service availability board for 
 
 ### 4. Place Detail & Sharing
 
-- **Dedicated place pages**: Server-rendered `/place/:slug` pages with live status, active advisories, inline reporting, location metadata (address, typical hours, usual peak window, helpful reminders), and a 90-minute recent crowd reports timeline; resolves both active board places and unpromoted OpenStreetMap catalog slugs seamlessly.
+- **Dedicated place pages**: Server-rendered `/place/:slug` pages with live status, active advisories, inline reporting, derived Peak Hours area line graph (`PeakHoursCard`), location metadata (address, typical hours, usual peak window, helpful reminders), and a 90-minute recent crowd reports timeline; resolves both active board places and unpromoted OpenStreetMap catalog slugs seamlessly.
+- **Peak hours area line graph & quiet-time fallback**: Strictly derives hourly and day-of-week queue patterns in Philippine Time (`UTC+8`) from recorded past reports over a 30-day window without guessing or interpolating missing hours; displays interactive contiguous-segment SVG area line graphs on `/place/:slug` (with `All days` and `Sun`–`Sat` tabs, current-hour reference marker, and explicit `"No peak hours data available yet"` / `"No data available yet for this hour"` states) plus compact sparkline strips (`PeakHoursSparkline`) on quiet `/board` cards when past data exists.
 - **Native & clipboard sharing**: Uses Web Share API with clipboard copy fallback for Messenger/Facebook sharing.
 - **SEO, Open Graph & structured data**: Dynamic status-aware `<title>`, normalized `<link rel="canonical">`, `robots` and geo metadata (`PH-BAN`), `1200x630` Open Graph (`og:image`, `og:locale`) and `summary_large_image` Twitter Cards, dynamic `/robots.txt` and `/sitemap.xml`, plus Schema.org JSON-LD (`MedicalClinic`, `Event`, `GovernmentOffice`, `BankOrCreditUnion`, `LocalBusiness`, or `BusStation` with `GeoCoordinates` and `BreadcrumbList`).
-- **Files**: `src/pages/place/[slug].astro`, `src/components/PlaceDetailView.tsx`, `src/layouts/BaseLayout.astro`, `src/domain/metadata.ts`, `src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts`
+- **Files**: `src/pages/place/[slug].astro`, `src/components/PlaceDetailView.tsx`, `src/components/PeakHoursChart.tsx`, `src/domain/peak-hours.ts`, `src/layouts/BaseLayout.astro`, `src/domain/metadata.ts`, `src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts`
 
 ## Domain Engine & Guardrails
 
@@ -49,7 +50,8 @@ CrowdQ PH is a real-time, crowdsourced queue and service availability board for 
 - **Disputed status detection**: Flags `Mixed reports` when at least 3 active reports exist and a polarized status (2+ severity steps away) reaches at least 60% of the winner's score.
 - **Blocker aggregation**: Surfaces operational blockers with combined weight `>= 0.2`, sorted by weight.
 - **Curated Bataan seed directory & OSM nearby index**: 33 pre-seeded Bataan locations with coordinates, service tags, hours, and peak windows, paired with a 472-place offline-synced OpenStreetMap Bataan catalog (`npm run sync:osm` via `scripts/sync-osm-bataan.mjs`) that dynamically promotes establishments into the active board on first queue report.
-- **Files**: `src/domain/consensus.ts`, `src/domain/bataan-seed.ts`, `src/domain/osm-catalog.ts`, `src/domain/bataan-osm-pois.json`, `src/domain/types.ts`
+- **30-day historical peak hours aggregation**: Computes per-place `PeakHoursProfile` from up to 30 days of recorded reports (`HISTORY_WINDOW_MS`) in Philippine Time (`UTC+8`), respecting anti-abuse report weights and exposing current day-of-week / time-of-day fallback insights (`day_and_hour`, `all_days_hour`, or `none`) without fabricating missing slots.
+- **Files**: `src/domain/consensus.ts`, `src/domain/peak-hours.ts`, `src/domain/bataan-seed.ts`, `src/domain/osm-catalog.ts`, `src/domain/bataan-osm-pois.json`, `src/domain/types.ts`
 
 ### 6. Zero-PII Anti-Abuse & Rate Limiting
 
@@ -67,7 +69,7 @@ CrowdQ PH is a real-time, crowdsourced queue and service availability board for 
 
 - **MCP Streamable HTTP endpoint (`POST /api/mcp`, `GET /api/mcp`)**: JSON-RPC 2.0 server supporting `initialize`, `tools/list`, and `tools/call` with three tools:
   - `search_queues`: Keyword, municipality, category, optional `includeNearby` OSM catalog search, and optional `lat`/`lng` proximity search.
-  - `get_place_status`: Full live status, advisories, recent reports, hours, and directions for a place slug.
+  - `get_place_status`: Full live status, advisories, recent reports, 30-day derived peak hours insight, hours, and directions for a place slug.
   - `report_queue_status`: Rate-limited queue submission with `0.75` agent weight cap.
 - **Discovery manifest (`GET /.well-known/mcp.json`)**: Advertises MCP transport, available tools, guardrails, and AEO links.
 - **Plain-text LLM indexes (`GET /llms.txt`, `GET /llms-full.txt`)**: Live summary and complete Bataan directory formatted for AI crawlers and assistants.
@@ -86,8 +88,8 @@ CrowdQ PH is a real-time, crowdsourced queue and service availability board for 
 
 - **PWA shell, favicons & social preview**: Installable web manifest (`public/manifest.webmanifest`) with separate standard and maskable `192x192`/`512x512` PNG icons and app shortcuts, full favicon suite (`public/favicon.ico`, `public/favicon-16x16.png`, `public/favicon-32x32.png`, `public/apple-touch-icon.png`, `public/icon.svg`), editorial `1200x630` Open Graph image (`public/og-image.png`), and same-origin network-first service worker (`public/sw.js`) caching shell assets while bypassing `/api/*`.
 - **Design system**: Warm organic stone canvas (`#F3F2EC`), generously rounded white cards (`24px`), warm-sand active pills (`#E7E5D9`), lime active highlights (`#B8F338`), floating bottom pill navigation dock, Awwwards editorial landing typography, shared visual cue registry (`src/components/visual-cues.tsx`), and accessible focus states.
-- **Formal verification & CI**: Property-based (`fast-check`) and contract tests via Vitest covering anti-abuse, consensus, geo/MCP invariants, PWA/favicon/SEO/OG metadata contracts, feature-map drift, zero code comments, and minimal Markdown documentation guardrails; enforced in Netlify builds and GitHub Actions CI (`npm run verify && npm run build`).
-- **Files**: `public/manifest.webmanifest`, `public/sw.js`, `public/icon.svg`, `public/logo-mark.svg`, `public/favicon.ico`, `public/favicon-16x16.png`, `public/favicon-32x32.png`, `public/apple-touch-icon.png`, `public/icon-192.png`, `public/icon-512.png`, `public/icon-maskable-192.png`, `public/icon-maskable-512.png`, `public/og-image.png`, `Design.md`, `src/styles/global.css`, `src/verification/formal.test.ts`, `src/verification/geo-mcp.test.ts`, `src/verification/osm-nearby.test.ts`, `src/verification/landing-brand.test.ts`, `src/verification/pwa-seo.test.ts`, `src/verification/feature-map.test.ts`, `astro.config.mjs`, `netlify.toml`, `.github/workflows/ci.yml`, `vitest.config.ts`
+- **Formal verification & CI**: Property-based (`fast-check`) and contract tests via Vitest covering anti-abuse, consensus, peak hours derivation & zero-fabrication invariants, geo/MCP invariants, PWA/favicon/SEO/OG metadata contracts, feature-map drift, zero code comments, and minimal Markdown documentation guardrails; enforced in Netlify builds and GitHub Actions CI (`npm run verify && npm run build`).
+- **Files**: `public/manifest.webmanifest`, `public/sw.js`, `public/icon.svg`, `public/logo-mark.svg`, `public/favicon.ico`, `public/favicon-16x16.png`, `public/favicon-32x32.png`, `public/apple-touch-icon.png`, `public/icon-192.png`, `public/icon-512.png`, `public/icon-maskable-192.png`, `public/icon-maskable-512.png`, `public/og-image.png`, `Design.md`, `src/styles/global.css`, `src/verification/formal.test.ts`, `src/verification/peak-hours.test.ts`, `src/verification/geo-mcp.test.ts`, `src/verification/osm-nearby.test.ts`, `src/verification/landing-brand.test.ts`, `src/verification/pwa-seo.test.ts`, `src/verification/feature-map.test.ts`, `astro.config.mjs`, `netlify.toml`, `.github/workflows/ci.yml`, `vitest.config.ts`
 
 ## Route & Endpoint Index
 

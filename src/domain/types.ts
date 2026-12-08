@@ -143,6 +143,31 @@ export interface PublicQueueReport {
   createdAtMs: number;
 }
 
+export interface PeakHourPoint {
+  hour: number;
+  busynessScore: number;
+  typicalStatus: QueueStatus;
+  sampleCount: number;
+}
+
+export interface PeakHoursInsight {
+  scope: "day_and_hour" | "all_days_hour" | "none";
+  dayOfWeek: number;
+  hour: number;
+  typicalStatus: QueueStatus | null;
+  busynessScore: number | null;
+  sampleCount: number;
+}
+
+export interface PeakHoursProfile {
+  totalSampleCount: number;
+  windowDays: number;
+  allDays: PeakHourPoint[];
+  byDayOfWeek: Record<string, PeakHourPoint[]>;
+  busiestHour: PeakHourPoint | null;
+  currentSlotInsight: PeakHoursInsight;
+}
+
 export interface PlaceSnapshot {
   place: PublicPlace;
   resolvedStatus: ResolvedQueueStatus;
@@ -153,6 +178,7 @@ export interface PlaceSnapshot {
   latestNote: string | null;
   lastReportedAtMs: number | null;
   recentReports: PublicQueueReport[];
+  peakHours?: PeakHoursProfile;
 }
 
 export interface BoardSnapshot {

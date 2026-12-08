@@ -21,6 +21,7 @@ import {
   type PlaceSnapshot,
 } from "@/domain/types";
 import { InlineReportShelf } from "./InlineReportShelf";
+import { PeakHoursCard } from "./PeakHoursChart";
 import { formatRelativeTime } from "./client-utils";
 import {
   BlockerChip,
@@ -231,6 +232,12 @@ export function PlaceDetailView({
               />
             )}
           </section>
+
+          <PeakHoursCard
+            peakHours={placeSnapshot.peakHours}
+            resolvedStatus={placeSnapshot.resolvedStatus}
+            nowMs={nowMs}
+          />
 
           <section className="detail-info-card" aria-label="Location details">
             <div className="detail-info-cell">

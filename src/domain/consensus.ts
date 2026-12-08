@@ -1,3 +1,4 @@
+import { buildPeakHoursProfile } from "./peak-hours";
 import {
   QUEUE_STATUSES,
   type BoardSnapshot,
@@ -199,6 +200,7 @@ export function aggregatePlaceSnapshot(
 
   const publicPlace = toPublicPlace(place);
   const isCommunityUnverified = !isCommunityPlaceVerified(place, sortedAll);
+  const peakHours = buildPeakHoursProfile(sortedAll, nowMs);
 
   if (activeReports.length === 0) {
     return {
@@ -211,6 +213,7 @@ export function aggregatePlaceSnapshot(
       latestNote: null,
       lastReportedAtMs: sortedAll[0]?.createdAtMs ?? null,
       recentReports: [],
+      peakHours,
     };
   }
 
@@ -283,6 +286,7 @@ export function aggregatePlaceSnapshot(
     latestNote: latestWithNote?.note ?? null,
     lastReportedAtMs: activeReports[0].createdAtMs,
     recentReports,
+    peakHours,
   };
 }
 

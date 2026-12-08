@@ -2233,3 +2233,354 @@ textarea:focus-visible {
   color: var(--ink);
   max-width: 16ch;
 }
+
+.peak-card {
+  margin-top: 14px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.peak-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.peak-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.peak-card-sub {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.peak-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--surface-sand);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.peak-insight-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 13px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.peak-insight-fallback {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--ink);
+}
+
+.peak-insight-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.peak-day-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+  scrollbar-width: none;
+}
+
+.peak-day-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.peak-day-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.peak-day-pill:hover {
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
+}
+
+.peak-day-pill.no-data {
+  color: var(--ink-muted);
+}
+
+.peak-day-pill.active {
+  background: var(--surface-sand);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.peak-day-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+}
+
+.peak-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  font-size: 0.78rem;
+}
+
+.peak-readout-time {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.peak-readout-data {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.peak-readout-count,
+.peak-readout-empty {
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+}
+
+.peak-chart-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.peak-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.peak-grid-line {
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.peak-axis-base {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.peak-axis-label {
+  fill: var(--ink-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.peak-now-line {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 2.5 2.5;
+  stroke-opacity: 0.45;
+}
+
+.peak-now-label {
+  fill: var(--ink);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.peak-area-fill {
+  fill: var(--accent);
+  fill-opacity: 0.14;
+}
+
+.peak-area-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.peak-single-stem {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-opacity: 0.55;
+  stroke-linecap: round;
+}
+
+.peak-point-dot {
+  stroke: var(--surface);
+  stroke-width: 1.75;
+}
+
+.peak-point-short {
+  fill: var(--sig-short);
+}
+
+.peak-point-moderate {
+  fill: var(--sig-moderate);
+}
+
+.peak-point-long {
+  fill: var(--sig-long);
+}
+
+.peak-point-cutoff {
+  fill: var(--sig-cutoff);
+}
+
+.peak-point-dot.active {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.peak-hit-target {
+  cursor: pointer;
+}
+
+.peak-hit-target:focus-visible {
+  outline: none;
+}
+
+.peak-footnote {
+  margin: 10px 0 0;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.peak-empty-state {
+  padding: 24px 16px;
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.peak-empty-compact {
+  padding: 18px 14px;
+}
+
+.peak-empty-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.peak-empty-title {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.peak-empty-desc {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.card-peak-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.card-peak-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.card-peak-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  line-height: 1.3;
+}
+
+.card-peak-meta {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.card-peak-svg {
+  width: 104px;
+  height: 28px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.peak-spark-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.peak-spark-dot {
+  fill: var(--accent);
+}

@@ -25,6 +25,7 @@ import {
 } from "./consensus";
 import { haversineKm } from "./geo";
 import { findOsmCatalogPlaceByIdOrSlug } from "./osm-catalog";
+import { HISTORY_WINDOW_MS } from "./peak-hours";
 import type {
   BoardSnapshot,
   CreatePlaceInput,
@@ -44,9 +45,10 @@ interface PersistedState {
 }
 
 const BLOB_STORE_NAME = "crowdq-ph-snapshots";
-const BLOB_BOARD_KEY = "board-snapshot-v2";
+const BLOB_BOARD_KEY = "board-snapshot-v3";
 const BLOB_STATE_KEY = "state-fallback-v1";
 const SNAPSHOT_TTL_MS = 60_000;
+const FALLBACK_HISTORY_REPORT_CAP = 5000;
 
 let schemaPromise: Promise<void> | null = null;
 let memoryFallbackState: PersistedState = { communityPlaces: [], reports: [] };
@@ -217,7 +219,7 @@ async function loadAllPlacesAndReports(nowMs: number): Promise<{
   rawState: PersistedState;
 }> {
   const dbUrl = getDatabaseUrl();
-  const recentCutoffMs = nowMs - 24 * 60 * 60 * 1000;
+  const historyCutoffMs = nowMs - HISTORY_WINDOW_MS;
 
   if (dbUrl) {
     const sql = neon(dbUrl);
@@ -232,9 +234,9 @@ async function loadAllPlacesAndReports(nowMs: number): Promise<{
     const reportRows = (await sql`
       SELECT id, place_id, status, blockers, note, device_hash, subnet_hash, weight, created_at_ms
       FROM reports
-      WHERE created_at_ms >= ${recentCutoffMs}
+      WHERE created_at_ms >= ${historyCutoffMs}
       ORDER BY created_at_ms DESC
-      LIMIT 2000
+      LIMIT 5000
     `) as Record<string, unknown>[];
 
     const communityPlaces: Place[] = placeRows.map((row) => ({
@@ -291,15 +293,15 @@ async function loadAllPlacesAndReports(nowMs: number): Promise<{
 
   const blobState = await readBlobPersistedState();
   const state = blobState ?? readLocalFileState();
-  const recentReports = state.reports.filter(
-    (report) => report.createdAtMs >= recentCutoffMs,
+  const historicalReports = state.reports.filter(
+    (report) => report.createdAtMs >= historyCutoffMs,
   );
   return {
     places: mergeSeededAndCommunityPlaces(state.communityPlaces),
-    reports: recentReports,
+    reports: historicalReports,
     rawState: {
       communityPlaces: state.communityPlaces,
-      reports: recentReports,
+      reports: historicalReports,
     },
   };
 }
@@ -593,7 +595,10 @@ export async function submitQueueReport(
       : baseCommunityPlaces;
   const nextState: PersistedState = {
     communityPlaces: nextCommunityPlaces,
-    reports: [newReport, ...rawState.reports].slice(0, 1500),
+    reports: [newReport, ...rawState.reports].slice(
+      0,
+      FALLBACK_HISTORY_REPORT_CAP,
+    ),
   };
 
   const wroteBlob = await writeBlobPersistedState(nextState);
@@ -769,7 +774,7 @@ export async function createCommunityPlace(
   const nextState: PersistedState = {
     communityPlaces: [newPlace, ...rawState.communityPlaces],
     reports: newReport
-      ? [newReport, ...rawState.reports].slice(0, 1500)
+      ? [newReport, ...rawState.reports].slice(0, FALLBACK_HISTORY_REPORT_CAP)
       : rawState.reports,
   };
 
