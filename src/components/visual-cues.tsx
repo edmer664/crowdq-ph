@@ -3,9 +3,12 @@ import {
   Ban,
   Building2,
   Bus,
+  CalendarOff,
   CheckCircle2,
   Clock,
   CreditCard,
+  DoorClosed,
+  Flame,
   HeartPulse,
   Hourglass,
   Landmark,
@@ -19,6 +22,7 @@ import {
   WifiOff,
   type LucideIcon,
 } from "lucide-react";
+import type { ScheduleAssessment, ScheduleState } from "@/domain/schedule";
 import {
   OPERATIONAL_BLOCKER_LABELS,
   QUEUE_STATUS_META,
@@ -54,6 +58,7 @@ export const STATUS_ICON_MAP: Record<ResolvedQueueStatus, LucideIcon> = {
   moderate: Clock,
   long: Hourglass,
   cutoff: Ban,
+  closed: DoorClosed,
   no_recent: MinusCircle,
 };
 
@@ -63,6 +68,17 @@ export const STATUS_METER_LEVEL: Record<ResolvedQueueStatus, number> = {
   moderate: 2,
   long: 3,
   cutoff: 0,
+  closed: 0,
+};
+
+export const SCHEDULE_ICON_MAP: Record<ScheduleState, LucideIcon> = {
+  open_24h: CheckCircle2,
+  open_light: CheckCircle2,
+  open_busy: Flame,
+  lunch_break: UtensilsCrossed,
+  closing_soon: Clock,
+  closed: DoorClosed,
+  holiday_closed: CalendarOff,
 };
 
 export const BLOCKER_ICON_MAP: Record<OperationalBlocker, LucideIcon> = {
@@ -116,6 +132,20 @@ export function StatusPill({
           <span className={`meter-bar ${level >= 3 ? "filled" : ""}`} />
         </span>
       )}
+    </span>
+  );
+}
+
+export function ScheduleStatusPill({
+  assessment,
+}: {
+  assessment: ScheduleAssessment;
+}) {
+  const Icon = SCHEDULE_ICON_MAP[assessment.state];
+  return (
+    <span className={`status-pill schedule-pill-${assessment.state}`}>
+      <Icon size={13} strokeWidth={2.2} aria-hidden="true" />
+      <span>{assessment.badgeLabel}</span>
     </span>
   );
 }

@@ -36,6 +36,7 @@ export const STATUS_BUSYNESS_SCORE: Record<QueueStatus, number> = {
   moderate: 55,
   long: 85,
   cutoff: 100,
+  closed: 0,
 };
 
 const STATUS_SEVERITY_RANK: Record<QueueStatus, number> = {
@@ -43,6 +44,7 @@ const STATUS_SEVERITY_RANK: Record<QueueStatus, number> = {
   moderate: 1,
   long: 2,
   cutoff: 3,
+  closed: 4,
 };
 
 interface BucketAccumulator {
@@ -62,6 +64,7 @@ function createEmptyAccumulator(): BucketAccumulator {
       moderate: 0,
       long: 0,
       cutoff: 0,
+      closed: 0,
     },
   };
 }

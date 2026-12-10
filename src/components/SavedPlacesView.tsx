@@ -16,6 +16,7 @@ import {
   haversineKm,
 } from "@/domain/geo";
 import { resolveSavedPlaceSnapshots } from "@/domain/saved-places";
+import { evaluatePlaceSchedule } from "@/domain/schedule";
 import {
   PLACE_CATEGORY_LABELS,
   QUEUE_STATUS_META,
@@ -34,6 +35,7 @@ import {
   BlockerChip,
   CategoryIconBadge,
   DisputedChip,
+  ScheduleStatusPill,
   StatusPill,
 } from "./visual-cues";
 
@@ -123,6 +125,7 @@ export function SavedPlacesView({ initialSnapshot }: SavedPlacesViewProps) {
       moderate: 0,
       long: 0,
       cutoff: 0,
+      closed: 0,
     };
     let total = 0;
     for (const item of savedSnapshots) {
@@ -191,6 +194,11 @@ export function SavedPlacesView({ initialSnapshot }: SavedPlacesViewProps) {
   }) {
     const { item, distanceKm } = entry;
     const isExpanded = expandedPlaceId === item.place.id;
+    const hasLiveSignal =
+      item.activeReportCount > 0 && item.resolvedStatus !== "no_recent";
+    const schedule = hasLiveSignal
+      ? null
+      : evaluatePlaceSchedule(item.place, nowMs);
 
     return (
       <article key={item.place.id} className="place-card">
@@ -253,7 +261,16 @@ export function SavedPlacesView({ initialSnapshot }: SavedPlacesViewProps) {
           </div>
 
           <div className="place-card-right">
-            <StatusPill status={item.resolvedStatus} showMeter />
+            {hasLiveSignal ? (
+              <StatusPill status={item.resolvedStatus} showMeter />
+            ) : (
+              schedule && (
+                <>
+                  <ScheduleStatusPill assessment={schedule} />
+                  <span className="schedule-source-tag">Schedule</span>
+                </>
+              )
+            )}
             {item.isDisputed && <DisputedChip />}
           </div>
         </div>
@@ -266,11 +283,11 @@ export function SavedPlacesView({ initialSnapshot }: SavedPlacesViewProps) {
 
         <div className="place-card-foot">
           <span className="signal-time num">
-            {item.activeReportCount > 0
+            {hasLiveSignal
               ? `Updated ${formatRelativeTime(item.lastReportedAtMs, nowMs)} · ${item.activeReportCount} report${item.activeReportCount === 1 ? "" : "s"}`
-              : item.peakHours && item.peakHours.totalSampleCount > 0
-                ? "No live updates in 90m"
-                : "No updates in 90m · No past data yet"}
+              : schedule
+                ? schedule.detailText
+                : "Tap Report to post live status"}
           </span>
 
           <div className="place-card-actions">

@@ -30,9 +30,12 @@
   --sig-long: #be123c;
   --sig-long-bg: #fdecef;
   --sig-long-border: #f9cbd4;
-  --sig-cutoff: #475569;
-  --sig-cutoff-bg: #eceef2;
-  --sig-cutoff-border: #d2d7e0;
+  --sig-cutoff: #9a3412;
+  --sig-cutoff-bg: #ffedd5;
+  --sig-cutoff-border: #fdba74;
+  --sig-closed: #334155;
+  --sig-closed-bg: #e8ecf1;
+  --sig-closed-border: #cbd5e1;
   --sig-quiet: #6b6a63;
   --sig-quiet-bg: #f1f0ea;
   --sig-quiet-border: #e0ded4;
@@ -420,6 +423,45 @@ textarea:focus-visible {
   color: var(--sig-cutoff);
   background: var(--sig-cutoff-bg);
   border-color: var(--sig-cutoff-border);
+}
+
+.signal-pill-closed {
+  color: var(--sig-closed);
+  background: var(--sig-closed-bg);
+  border-color: var(--sig-closed-border);
+}
+
+.schedule-pill-open_24h,
+.schedule-pill-open_light {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.schedule-pill-open_busy {
+  color: var(--sig-moderate);
+  background: var(--sig-moderate-bg);
+  border-color: var(--sig-moderate-border);
+}
+
+.schedule-pill-lunch_break,
+.schedule-pill-closing_soon {
+  color: var(--sig-disputed);
+  background: var(--sig-disputed-bg);
+  border-color: var(--sig-disputed-border);
+}
+
+.schedule-pill-closed,
+.schedule-pill-holiday_closed {
+  color: var(--sig-closed);
+  background: var(--sig-closed-bg);
+  border-color: var(--sig-closed-border);
+}
+
+.schedule-source-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-muted);
 }
 
 .signal-pill-no_recent {
@@ -839,7 +881,11 @@ textarea:focus-visible {
 }
 
 .fill-cutoff {
-  background: #94a3b8;
+  background: #ea580c;
+}
+
+.fill-closed {
+  background: #64748b;
 }
 
 .status-bar-pill {
@@ -868,6 +914,11 @@ textarea:focus-visible {
 .pill-cutoff {
   background: var(--sig-cutoff-bg);
   color: var(--sig-cutoff);
+}
+
+.pill-closed {
+  background: var(--sig-closed-bg);
+  color: var(--sig-closed);
 }
 
 .ledger-section {
@@ -1218,6 +1269,15 @@ textarea:focus-visible {
 
 .status-choice.selected-cutoff .status-choice-top {
   color: var(--sig-cutoff);
+}
+
+.status-choice.selected-closed {
+  border-color: var(--sig-closed);
+  background: var(--sig-closed-bg);
+}
+
+.status-choice.selected-closed .status-choice-top {
+  color: var(--sig-closed);
 }
 
 .blocker-row {
@@ -1655,6 +1715,10 @@ textarea:focus-visible {
 
 .timeline-dot-cutoff {
   background: var(--sig-cutoff);
+}
+
+.timeline-dot-closed {
+  background: var(--sig-closed);
 }
 
 .timeline-row-top {
@@ -2594,6 +2658,10 @@ textarea:focus-visible {
 
 .peak-point-cutoff {
   fill: var(--sig-cutoff);
+}
+
+.peak-point-closed {
+  fill: var(--sig-closed);
 }
 
 .peak-point-dot.active {

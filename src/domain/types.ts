@@ -41,7 +41,13 @@ export const PLACE_CATEGORY_LABELS: Record<PlaceCategory, string> = {
   transport: "Transport Hubs",
 };
 
-export const QUEUE_STATUSES = ["short", "moderate", "long", "cutoff"] as const;
+export const QUEUE_STATUSES = [
+  "short",
+  "moderate",
+  "long",
+  "cutoff",
+  "closed",
+] as const;
 
 export type QueueStatus = (typeof QUEUE_STATUSES)[number];
 
@@ -67,9 +73,14 @@ export const QUEUE_STATUS_META: Record<
     description: "Over 1h wait",
   },
   cutoff: {
-    label: "Cut-off / Unavailable",
+    label: "Cut-off / Full",
     shortLabel: "Cut-off",
-    description: "Closed or full",
+    description: "Reached daily limit",
+  },
+  closed: {
+    label: "Closed",
+    shortLabel: "Closed",
+    description: "Office or branch closed",
   },
   no_recent: {
     label: "No Recent Reports",

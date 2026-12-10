@@ -22,6 +22,7 @@ import {
   haversineKm,
 } from "@/domain/geo";
 import { resolveSavedPlaceSnapshots } from "@/domain/saved-places";
+import { evaluatePlaceSchedule } from "@/domain/schedule";
 import {
   BATAAN_MUNICIPALITIES,
   PLACE_CATEGORIES,
@@ -44,6 +45,7 @@ import {
   CATEGORY_ICON_MAP,
   CategoryIconBadge,
   DisputedChip,
+  ScheduleStatusPill,
   StatusPill,
 } from "./visual-cues";
 
@@ -564,6 +566,11 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
     const { item, distanceKm } = entry;
     const isExpanded = expandedPlaceId === item.place.id;
     const saved = isSaved(item.place.id);
+    const hasLiveSignal =
+      item.activeReportCount > 0 && item.resolvedStatus !== "no_recent";
+    const schedule = hasLiveSignal
+      ? null
+      : evaluatePlaceSchedule(item.place, nowMs);
 
     return (
       <article key={item.place.id} className="place-card">
@@ -635,7 +642,16 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
           </div>
 
           <div className="place-card-right">
-            <StatusPill status={item.resolvedStatus} showMeter />
+            {hasLiveSignal ? (
+              <StatusPill status={item.resolvedStatus} showMeter />
+            ) : (
+              schedule && (
+                <>
+                  <ScheduleStatusPill assessment={schedule} />
+                  <span className="schedule-source-tag">Schedule</span>
+                </>
+              )
+            )}
             {item.isDisputed && <DisputedChip />}
           </div>
         </div>
@@ -648,11 +664,11 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
 
         <div className="place-card-foot">
           <span className="signal-time num">
-            {item.activeReportCount > 0
+            {hasLiveSignal
               ? `Updated ${formatRelativeTime(item.lastReportedAtMs, nowMs)} · ${item.activeReportCount} report${item.activeReportCount === 1 ? "" : "s"}`
-              : item.peakHours && item.peakHours.totalSampleCount > 0
-                ? "No live updates in 90m"
-                : "No updates in 90m · No past data yet"}
+              : schedule
+                ? schedule.detailText
+                : "Tap Report to post live status"}
           </span>
 
           <div className="place-card-actions">

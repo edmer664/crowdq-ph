@@ -14,6 +14,7 @@ import {
   Share2,
 } from "lucide-react";
 import { buildDirectionsUrl } from "@/domain/geo";
+import { evaluatePlaceSchedule } from "@/domain/schedule";
 import {
   PLACE_CATEGORY_LABELS,
   QUEUE_STATUS_META,
@@ -30,6 +31,7 @@ import {
   BlockerChip,
   CategoryIconBadge,
   DisputedChip,
+  ScheduleStatusPill,
   StatusPill,
 } from "./visual-cues";
 
@@ -53,6 +55,10 @@ export function PlaceDetailView({
   const meta = QUEUE_STATUS_META[placeSnapshot.resolvedStatus];
   const place = placeSnapshot.place;
   const saved = isSaved(place.id);
+  const hasLiveSignal =
+    placeSnapshot.activeReportCount > 0 &&
+    placeSnapshot.resolvedStatus !== "no_recent";
+  const schedule = hasLiveSignal ? null : evaluatePlaceSchedule(place, nowMs);
 
   useEffect(() => {
     setNowMs(Math.max(Date.now(), generatedAtMs));
@@ -183,16 +189,22 @@ export function PlaceDetailView({
             </div>
 
             <div className="detail-status-strip">
-              <StatusPill
-                status={placeSnapshot.resolvedStatus}
-                variant="full"
-                showMeter
-              />
+              {hasLiveSignal ? (
+                <StatusPill
+                  status={placeSnapshot.resolvedStatus}
+                  variant="full"
+                  showMeter
+                />
+              ) : (
+                schedule && <ScheduleStatusPill assessment={schedule} />
+              )}
               {placeSnapshot.isDisputed && <DisputedChip />}
               <span className="signal-time num">
-                {placeSnapshot.activeReportCount > 0
+                {hasLiveSignal
                   ? `${placeSnapshot.activeReportCount} report${placeSnapshot.activeReportCount === 1 ? "" : "s"} · updated ${formatRelativeTime(placeSnapshot.lastReportedAtMs, nowMs)}`
-                  : "No updates in the last 90 minutes"}
+                  : schedule
+                    ? `Schedule estimate · ${schedule.detailText}`
+                    : "No updates in the last 90 minutes"}
               </span>
             </div>
 

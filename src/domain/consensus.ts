@@ -23,6 +23,7 @@ const STATUS_SEVERITY_RANK: Record<QueueStatus, number> = {
   moderate: 1,
   long: 2,
   cutoff: 3,
+  closed: 4,
 };
 
 const STOP_WORDS = new Set([
@@ -222,6 +223,7 @@ export function aggregatePlaceSnapshot(
     moderate: 0,
     long: 0,
     cutoff: 0,
+    closed: 0,
   };
 
   const blockerWeights = new Map<OperationalBlocker, number>();
