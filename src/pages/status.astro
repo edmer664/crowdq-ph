@@ -1,6 +1,7 @@
 ---
 import { ArrowLeft, ArrowUpRight, Activity, Building2, MapPin } from 'lucide-react';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BottomDock } from '@/components/BottomDock';
 import { computeCoverageStats } from '@/domain/landing';
 import { BATAAN_OSM_CATALOG } from '@/domain/osm-catalog';
 import { getBoardSnapshot } from '@/domain/store';
@@ -173,4 +174,6 @@ const jsonLd = {
       </div>
     </footer>
   </div>
+
+  <BottomDock client:load activePage="status" />
 </BaseLayout>

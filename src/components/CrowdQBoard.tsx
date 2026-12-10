@@ -5,7 +5,6 @@ import {
   Building2,
   Check,
   ChevronDown,
-  LayoutGrid,
   LocateFixed,
   MapPin,
   MessageSquarePlus,
@@ -109,6 +108,11 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
     const paramQuery = params.get("q");
     const paramTown = params.get("town");
     const paramCategory = params.get("category");
+    const paramAdd = params.get("add");
+
+    if (paramAdd === "1") {
+      setShowAddPlaceModal(true);
+    }
 
     if (paramQuery && paramQuery.trim().length > 0) {
       setQuery(paramQuery.trim());
@@ -1082,47 +1086,18 @@ export function CrowdQBoard({ initialSnapshot }: CrowdQBoardProps) {
         </footer>
       </div>
 
-      <BottomDock>
-        <button
-          type="button"
-          className={`dock-item ${!userCoords ? "active" : ""}`}
-          onClick={() => {
-            setUserCoords(null);
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-          aria-label="Live Board"
-        >
-          <LayoutGrid size={19} />
-        </button>
-        <a href="/saved" className="dock-item" aria-label="Saved places">
-          <Bookmark size={18} />
-        </a>
-        <button
-          type="button"
-          className={`dock-item ${userCoords ? "active" : ""}`}
-          onClick={handleToggleNearMe}
-          aria-label="Sort by nearest places"
-        >
-          <LocateFixed size={19} />
-        </button>
-        <button
-          type="button"
-          className="dock-item"
-          onClick={() => setShowAddPlaceModal(true)}
-          aria-label="Add place"
-        >
-          <Plus size={20} />
-        </button>
-        <button
-          type="button"
-          className="dock-item"
-          onClick={refreshSnapshot}
-          disabled={refreshing}
-          aria-label="Sync live board"
-        >
-          <RefreshCw size={18} className={refreshing ? "spin" : ""} />
-        </button>
-      </BottomDock>
+      <BottomDock
+        activePage="board"
+        nearMeActive={Boolean(userCoords)}
+        onBoardClick={() => {
+          setUserCoords(null);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+        onNearMeClick={handleToggleNearMe}
+        onAddPlaceClick={() => setShowAddPlaceModal(true)}
+        onRefreshClick={refreshSnapshot}
+        refreshing={refreshing}
+      />
 
       {showAddPlaceModal && (
         <AddPlaceModal

@@ -541,28 +541,11 @@ export function SavedPlacesView({ initialSnapshot }: SavedPlacesViewProps) {
         </footer>
       </div>
 
-      <BottomDock>
-        <a href="/board" className="dock-item" aria-label="Live Board">
-          <LayoutGrid size={19} />
-        </a>
-        <a
-          href="/saved"
-          className="dock-item active"
-          aria-label="Saved places"
-          aria-current="page"
-        >
-          <Bookmark size={18} />
-        </a>
-        <button
-          type="button"
-          className="dock-item"
-          onClick={refreshSnapshot}
-          disabled={refreshing}
-          aria-label="Sync saved places"
-        >
-          <RefreshCw size={18} className={refreshing ? "spin" : ""} />
-        </button>
-      </BottomDock>
+      <BottomDock
+        activePage="saved"
+        onRefreshClick={refreshSnapshot}
+        refreshing={refreshing}
+      />
     </>
   );
 }
